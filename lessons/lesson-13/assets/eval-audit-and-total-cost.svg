@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="840" viewBox="0 0 1600 840" role="img" aria-labelledby="title desc">
+  <title id="title">评价证据反查、全成本核算与采用边界</title>
+  <desc id="desc">左栏从汇总反查原始证据，先用开发材料选优，冻结选择后用独立材料做最终评价。RSI 等质量情境 K 等于 64 时，历史乐观偏差为正 0.1882，最终成功率为 0.6508。中栏分别按执行次数、美元费用与人工时间核算全成本。右栏根据效果、成本、失败和适用范围作出采用、有条件修订、退回或停止的决定。</desc>
+  <rect width="1600" height="840" fill="#FBF9F6"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#1F2937">
+    <text x="52" y="70" font-size="42" font-weight="700" fill="#7A0C16">评价证据反查、全成本核算与采用边界</text>
+    <text x="54" y="112" font-size="23" fill="#4B5563">从关键汇总回查原始输入、输出与判据，再判断改进是否值得采用</text>
+
+    <!-- Evidence roles and result -->
+    <rect x="52" y="148" width="422" height="614" rx="16" fill="#FFFFFF" stroke="#D8D0C5" stroke-width="2"/>
+    <text x="82" y="198" font-size="29" font-weight="700" fill="#1E3A5F">证据独立性防线</text>
+    <rect x="80" y="225" width="366" height="113" rx="12" fill="#F4EFEA"/>
+    <text x="108" y="263" font-size="24" font-weight="700" fill="#1E3A5F">开发与选优</text>
+    <text x="108" y="301" font-size="22">历史观察与新增验证</text>
+    <text x="263" y="374" text-anchor="middle" font-size="21" font-weight="700" fill="#1E3A5F">↓ 冻结选择</text>
+    <rect x="80" y="394" width="366" height="113" rx="12" fill="#ECFDF5"/>
+    <text x="108" y="432" font-size="24" font-weight="700" fill="#1E6B4B">独立最终评价</text>
+    <text x="108" y="470" font-size="22">使用未参与选优的证据</text>
+    <line x1="80" y1="536" x2="446" y2="536" stroke="#D8D0C5" stroke-width="2"/>
+    <text x="82" y="575" font-size="22" font-weight="700" fill="#1E3A5F">RSI 等质量池  K=64</text>
+    <text x="82" y="621" font-size="22">历史乐观偏差</text>
+    <text x="444" y="621" text-anchor="end" font-size="30" font-weight="700" fill="#B45309">+0.1882</text>
+    <text x="82" y="667" font-size="22">独立最终成功率</text>
+    <text x="444" y="667" text-anchor="end" font-size="30" font-weight="700" fill="#1E6B4B">0.6508</text>
+    <text x="82" y="719" font-size="21" fill="#4B5563">等质量候选的选择损失为零</text>
+
+    <!-- Three disjoint cost units -->
+    <rect x="498" y="148" width="562" height="614" rx="16" fill="#FFFFFF" stroke="#D8D0C5" stroke-width="2"/>
+    <text x="528" y="198" font-size="29" font-weight="700" fill="#1E3A5F">全成本分账</text>
+    <rect x="526" y="225" width="506" height="138" rx="12" fill="#F4EFEA"/>
+    <text x="554" y="261" font-size="23" font-weight="700" fill="#1E3A5F">执行次数单位（次）</text>
+    <text x="554" y="301" font-size="22">RSI 均匀与随机各新增 32×K 次</text>
+    <text x="554" y="334" font-size="21">整批按唯一记录计数，跨 K 不相加</text>
+    <rect x="526" y="381" width="506" height="170" rx="12" fill="#FEF3C7"/>
+    <text x="554" y="417" font-size="23" font-weight="700" fill="#B45309">美元（USD）与固定／可变分界</text>
+    <text x="554" y="454" font-size="22">HotPotQA 可变费用降低 53%／41%</text>
+    <text x="554" y="486" font-size="21">计入固定优化费，约 1,350 次任务后</text>
+    <text x="554" y="518" font-size="21">总费用低于默认 DSPy</text>
+    <rect x="526" y="569" width="506" height="163" rx="12" fill="#F4EFEA"/>
+    <text x="554" y="606" font-size="23" font-weight="700" fill="#1E3A5F">整批开发与人工核验时间（分钟）</text>
+    <text x="554" y="643" font-size="21">整批分钟数含编写、试跑与失败处理</text>
+    <text x="554" y="677" font-size="21">另列单次运行耗时与人工核验耗时</text>
+    <text x="554" y="711" font-size="21" fill="#4B5563">用日志核对，未知项保留</text>
+
+    <!-- Decision conditions -->
+    <rect x="1084" y="148" width="464" height="614" rx="16" fill="#FFFFFF" stroke="#D8D0C5" stroke-width="2"/>
+    <text x="1114" y="198" font-size="29" font-weight="700" fill="#1E3A5F">采用决定</text>
+    <rect x="1112" y="225" width="408" height="103" rx="12" fill="#ECFDF5"/>
+    <text x="1140" y="262" font-size="23" font-weight="700" fill="#1E6B4B">采用</text>
+    <text x="1140" y="298" font-size="21">效果与成本满足使用条件</text>
+    <rect x="1112" y="346" width="408" height="103" rx="12" fill="#FEF3C7"/>
+    <text x="1140" y="383" font-size="23" font-weight="700" fill="#B45309">有条件修订</text>
+    <text x="1140" y="419" font-size="21">定位缺口，修订并复核后决定</text>
+    <rect x="1112" y="467" width="408" height="103" rx="12" fill="#F4EFEA"/>
+    <text x="1140" y="504" font-size="23" font-weight="700" fill="#7A0C16">退回或停止</text>
+    <text x="1140" y="540" font-size="21">证据不足或投入不合算</text>
+    <line x1="1112" y1="602" x2="1520" y2="602" stroke="#D8D0C5" stroke-width="2"/>
+    <text x="1114" y="645" font-size="22" font-weight="700" fill="#1E6B4B">无改善仍可通过验证门</text>
+    <text x="1114" y="687" font-size="22" font-weight="700" fill="#7A0C16">隐瞒失败或漏算成本不能通过</text>
+    <text x="1114" y="725" font-size="20" fill="#4B5563">按完整门条件核对原始记录</text>
+
+    <rect y="796" width="1600" height="44" fill="#F4EFEA"/>
+    <text x="52" y="825" font-size="19" fill="#4B5563">来源｜RSI 固定候选池 CPU 实跑、Kapoor 等 arXiv:2407.01502v1 Fig. 2、课程验证门条件。各处数据沿用各自任务与核算口径。</text>
+  </g>
+</svg>

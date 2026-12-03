@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="840" viewBox="0 0 1600 840" role="img" aria-labelledby="title desc">
+  <title id="title">下一项检查值得继续吗？</title>
+  <desc id="desc">先看小检查能否区分解释、预算上界是否经验证、中断是否留有可核对的状态。条件齐备时继续小检查，否则审计后停止，不重启已停止的实验。右栏对照 Pi 首轮因预算上界无法认证而关闭，以及独立新批在修复校验器后复用已完成输出而不重复计数。</desc>
+  <rect width="1600" height="840" fill="#FBF9F6"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#1F2937">
+    <text x="60" y="69" font-size="43" font-weight="700" fill="#7A0C16">下一项检查值得继续吗？</text>
+    <text x="60" y="109" font-size="25" fill="#4B5563">用实际记录核对信息价值、预算上界与可恢复状态</text>
+    <path d="M60 127 H1540" stroke="#D8D0C5" stroke-width="2"/>
+
+    <rect x="60" y="146" width="930" height="618" rx="16" fill="#FFFFFF" stroke="#D8D0C5" stroke-width="2"/>
+    <text x="90" y="186" font-size="28" font-weight="700" fill="#1E3A5F">做决定前的三项核对</text>
+
+    <g>
+      <rect x="88" y="207" width="874" height="46" rx="8" fill="#F4EFEA"/>
+      <text x="116" y="237" font-size="23" font-weight="700">能否区分解释？</text>
+      <text x="450" y="237" font-size="22" fill="#4B5563">什么结果会改变决定？</text>
+
+      <rect x="88" y="260" width="874" height="46" rx="8" fill="#F4EFEA"/>
+      <text x="116" y="290" font-size="23" font-weight="700">预算上界经验证吗？</text>
+      <text x="450" y="290" font-size="22" fill="#4B5563">下一步最坏用量是否仍在额度内？</text>
+
+      <rect x="88" y="313" width="874" height="46" rx="8" fill="#F4EFEA"/>
+      <text x="116" y="343" font-size="23" font-weight="700">中断是否留痕？</text>
+      <text x="450" y="343" font-size="22" fill="#4B5563">能否查清已完成项、待办与版本？</text>
+    </g>
+
+    <line x1="525" y1="360" x2="525" y2="374" stroke="#1E3A5F" stroke-width="3"/>
+    <polygon points="519,372 531,372 525,382" fill="#1E3A5F"/>
+    <path d="M525 383 L745 430 L525 477 L305 430 Z" fill="#1E3A5F"/>
+    <text x="525" y="425" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">三项都有</text>
+    <text x="525" y="452" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">可核对的依据？</text>
+
+    <g stroke="#1E3A5F" stroke-width="3" stroke-linecap="round">
+      <line x1="414" y1="453" x2="414" y2="506"/>
+      <line x1="414" y1="506" x2="302" y2="506"/>
+      <line x1="302" y1="506" x2="302" y2="542"/>
+      <line x1="636" y1="453" x2="636" y2="506"/>
+      <line x1="636" y1="506" x2="748" y2="506"/>
+      <line x1="748" y1="506" x2="748" y2="542"/>
+    </g>
+    <polygon points="295,540 309,540 302,552" fill="#1E3A5F"/>
+    <polygon points="741,540 755,540 748,552" fill="#1E3A5F"/>
+    <text x="270" y="534" text-anchor="end" font-size="20" font-weight="700" fill="#1E6B4B">齐备</text>
+    <text x="780" y="534" font-size="20" font-weight="700" fill="#B45309">仍有缺口</text>
+
+    <rect x="88" y="554" width="427" height="178" rx="12" fill="#ECFDF5" stroke="#1E6B4B" stroke-width="2"/>
+    <text x="116" y="593" font-size="25" font-weight="700" fill="#1E6B4B">路径 A · 继续小检查</text>
+    <text x="116" y="631" font-size="22">做能区分解释的小动作</text>
+    <text x="116" y="663" font-size="22">保存检查点，从待办续接</text>
+    <text x="116" y="695" font-size="22">依据新证据决定下一步</text>
+
+    <rect x="535" y="554" width="427" height="178" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+    <text x="563" y="593" font-size="25" font-weight="700" fill="#B45309">路径 B · 审计后停止</text>
+    <text x="563" y="631" font-size="22">查已有证据、预算与未决项</text>
+    <text x="563" y="663" font-size="22">记录停止依据与重新开启条件</text>
+    <text x="563" y="695" font-size="22">可续接审计，实验保持关闭</text>
+
+    <rect x="1022" y="146" width="518" height="618" rx="16" fill="#F4EFEA" stroke="#D8D0C5" stroke-width="2"/>
+    <text x="1050" y="186" font-size="28" font-weight="700" fill="#1E3A5F">关闭与恢复的两条依据</text>
+
+    <rect x="1050" y="207" width="462" height="248" rx="12" fill="#FFFFFF" stroke="#D8D0C5" stroke-width="2"/>
+    <text x="1078" y="246" font-size="25" font-weight="700" fill="#7A0C16">2026-10-21 Pi 试点关闭</text>
+    <text x="1078" y="288" font-size="22">4,096 token 是估算预留</text>
+    <text x="1078" y="325" font-size="22">65,536 token 是后端输出上限</text>
+    <text x="1078" y="362" font-size="22">无法认证 250,000 token 总上限</text>
+    <text x="1078" y="410" font-size="22" font-weight="700" fill="#7A0C16">立即关闭，未知用量保留</text>
+
+    <rect x="1050" y="480" width="462" height="252" rx="12" fill="#FFFFFF" stroke="#D8D0C5" stroke-width="2"/>
+    <text x="1078" y="520" font-size="25" font-weight="700" fill="#1E3A5F">独立新批次 · 断点复用</text>
+    <text x="1078" y="563" font-size="22">校验修复后核对输出指纹</text>
+    <text x="1078" y="600" font-size="22">复用已完成输出，从待办继续</text>
+    <text x="1078" y="637" font-size="22">原调用和失败仍在账内</text>
+    <text x="1078" y="684" font-size="22" font-weight="700" fill="#1E6B4B">复用不重复计运行或成本</text>
+
+    <rect x="0" y="796" width="1600" height="44" fill="#F4EFEA"/>
+    <text x="60" y="825" font-size="19" fill="#4B5563">课程自绘｜依据 2026-10-21 Pi 首轮关闭审计与 2026-10-22 Codex 独立冻结批次开发记录</text>
+  </g>
+</svg>
