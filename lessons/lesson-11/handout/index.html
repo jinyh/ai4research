@@ -1538,7 +1538,7 @@
 <tr>
 <td><strong>AI Scientist · Template-free</strong>（无模板树搜索，无 Aider 与起始模板）</td>
 <td>LLM 驱动<strong>四阶段</strong> agentic tree search（基线实现 → 超参调优 → 研究议程树搜索 → 消融实验）；Fig. 3a 给流程，Fig. 3b 给一次实跑的树</td>
-<td>树内节点扩展依据节点执行状态、性能、训练动态与图表质量等评价；Fig. 3c 另行展示实验节点预算扩至 <code>n = 30</code> 时<strong>生成稿件的论文自动评审分</strong>上升趋势</td>
+<td>树内节点扩展依据节点执行状态、性能、训练动态与图表质量等评价；Fig. 3c 另行展示实验节点预算由 4 扩至 32（四档各样本量 <code>n = 30</code>）时<strong>生成稿件的论文自动评审分</strong>上升趋势</td>
 </tr>
 <tr>
 <td><strong>AutoResearch</strong>（commit <code>228791f</code>）</td>
@@ -1547,11 +1547,11 @@
 </tr>
 </tbody>
 </table>
-<p><strong>先判断。</strong> ① 单次超时（7,200 s）与 Aider 调试重试上限（4 轮）分别约束哪一层？加上实验日志，能据此算出整条研究线的总账吗？② 对照 AutoResearch 的两项时间规则（5 分钟训练、10 分钟单轮超时），如果每轮都按时返回，它们能让系统停止启动下一轮吗？整条研究线还需要什么停止规则？③ Fig. 3c 中生成稿件的论文自动评审分随节点预算扩至 <code>n = 30</code> 上升，它与树内节点评价有何不同？要判断稿件是否适合投稿，还需要谁查什么？</p>
+<p><strong>先判断。</strong> ① 单次超时（7,200 s）与 Aider 调试重试上限（4 轮）分别约束哪一层？加上实验日志，能据此算出整条研究线的总账吗？② 对照 AutoResearch 的两项时间规则（5 分钟训练、10 分钟单轮超时），如果每轮都按时返回，它们能让系统停止启动下一轮吗？整条研究线还需要什么停止规则？③ Fig. 3c 中生成稿件的论文自动评审分随实验节点预算增至 32（四档各 <code>n = 30</code>）上升，它与树内节点评价有何不同？要判断稿件是否适合投稿，还需要谁查什么？</p>
 <details>
 <summary>展开系统案例分析</summary>
 <p><strong>单次限制、阶段搜索与整轮停止各有作用域。</strong> 模板模式中的调试上限（4 轮）限制为同一实验做多少轮修复，执行超时（7,200 s）限制单次执行的等待，两者都不核算整条研究线的总账。无模板模式把基线、超参调优、研究议程树搜索和消融组织为四阶段树搜索，树内节点扩展依据节点自身的执行状态、性能、训练动态与图表质量等评价推进；要核算整条研究线，还需计入节点与阶段范围、失败与重试、模型调用以及人工筛选付出的资源。AutoResearch 将单步训练预算（5 分钟）与单轮进程超时（10 分钟）分开，便于横向比较候选并拦住单次卡死，但其外层 <code>program.md</code> 指令写明持续循环（<code>NEVER STOP</code>），没有自动停机条件，何时收工完全交由人工手动停止；移植到已有总预算的项目时，必须为“是否启动下一步”另设可核查的准入与停止规则。</p>
-<p><strong>论文自动评审分不等于树内节点评价，投稿还经过人工筛选与会场口径对照。</strong> Fig. 3c 衡量的是不同实验节点预算（至 <code>n = 30</code>）下<strong>生成稿件</strong>的自动评审分趋势，而非树搜索每一步扩展的直接判据。作者在<strong>各阶段人工筛选</strong>最有前景的产出，并说明即便省略筛选仍会生成这些稿件，同时会有更多其他稿件、总成本更高。作者按三条标准选出 <strong>3 篇</strong>投 ICLR 2025 ICBINB workshop：<strong>主题契合 workshop、代码正确实现思路且无错运行、排版格式正确</strong>。论文报告该 workshop 的整体录用率为 <strong>70%</strong>，ICLR 2025 主会为 <strong>32%</strong>。作者据投稿结果指出，该系统尚达不到顶会标准，也未能稳定达到 workshop 标准。见 <a href="https://www.nature.com/articles/s41586-026-10265-5">Lu et al. 正文与补充材料 A.4</a>。</p>
+<p><strong>论文自动评审分不等于树内节点评价，投稿还经过人工筛选与会场口径对照。</strong> Fig. 3c 衡量的是不同实验节点预算（4、8、16、32 节点，每档样本量 <code>n = 30</code>）下<strong>生成稿件</strong>的自动评审分趋势，而非树搜索每一步扩展的直接判据。作者在<strong>各阶段人工筛选</strong>最有前景的产出，并说明即便省略筛选仍会生成这些稿件，同时会有更多其他稿件、总成本更高。作者按三条标准选出 <strong>3 篇</strong>投 ICLR 2025 ICBINB workshop：<strong>主题契合 workshop、代码正确实现思路且无错运行、排版格式正确</strong>。论文报告该 workshop 的整体录用率为 <strong>70%</strong>，ICLR 2025 主会为 <strong>32%</strong>。作者据投稿结果指出，该系统尚达不到顶会标准，也未能稳定达到 workshop 标准。见 <a href="https://www.nature.com/articles/s41586-026-10265-5">Lu et al. 正文与补充材料 A.4</a>。</p>
 <p><strong>读日志要保留状态。</strong> AutoResearch 的 <code>crash</code> 行以 <code>0</code> 占位表示缺少有效评价，不能拿占位值和正常 <code>val_bpb</code> 比较。回退候选时仍须保留这次尝试及其开销。用于本人项目时，先冻结指标定义、输入范围及保留规则，再查技术故障或协议问题是否影响了计分。</p>
 <p><img alt="单步、树搜索与整条研究线：各条控制规则管哪一层？" src="../assets/research-control-scopes.svg" /></p>
 </details>

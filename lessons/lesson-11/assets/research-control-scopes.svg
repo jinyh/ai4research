@@ -133,7 +133,7 @@
     <text x="1060" y="323" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">Fig. 3c · 树外论文自动评审</text>
     <rect x="1308" y="304" width="198" height="28" rx="14" fill="#FDE8E8" stroke="#D9A3A8" stroke-width="1.5"/>
     <text x="1407" y="323" text-anchor="middle" font-size="14" font-weight="700" fill="#7A0C16">单向评估 · 不回指树内</text>
-    <text x="932" y="362" font-size="18" font-weight="700" fill="#26323C">节点预算至 n=30，生成稿件自动评审分呈上升趋势</text>
+    <text x="932" y="362" font-size="17.5" font-weight="700" fill="#26323C">节点预算 4→32（各档 n=30），生成稿件自动评审分上升</text>
     <text x="932" y="388" font-size="15" fill="#56616B">箭头到此为止：衡量生成稿件评审趋势，并非树内扩展判据</text>
 
     <!-- 右侧并列 1：投稿筛选框 -->
