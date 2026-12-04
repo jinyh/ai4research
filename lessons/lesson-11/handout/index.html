@@ -1515,7 +1515,7 @@
 </ol>
 <h2 id="paper-case">案例一：单步能停，整条研究线由谁决定是否继续？<a class="headerlink" href="#paper-case" title="Permanent link">&para;</a></h2>
 <h3 id="systems">AI Scientist 与 AutoResearch 的运行控制<a class="headerlink" href="#systems" title="Permanent link">&para;</a></h3>
-<p><strong>关键输入与数据。</strong> Lu 等人的 <em>Towards end-to-end automation of AI research</em>（<a href="https://www.nature.com/articles/s41586-026-10265-5">Lu et al., <em>Nature</em> 651, 914–919 (2026)，Fig. 3 与 Methods</a>）报告了 AI Scientist 的两种运行模式；短对照是 Karpathy 的 <strong>AutoResearch</strong>（固定版本 commit <code>228791f</code>，见 <a href="https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md"><code>program.md</code></a>）。</p>
+<p><strong>关键输入与数据。</strong> Lu 等人的 <em>Towards end-to-end automation of AI research</em>（<a href="https://www.nature.com/articles/s41586-026-10265-5">Lu et al., <em>Nature</em> 651, 914–919 (2026)，Fig. 3 与 Methods</a>）在同一篇论文中报告了 AI Scientist 的两种执行模式：<strong>Template-based</strong>（从人类起始代码模板出发，对应早期发布的 AI Scientist v1）与 <strong>Template-free</strong>（由系统生成起始代码并组织树搜索，对应 AI Scientist-v2，见论文 <code>Code availability</code>）；短对照是 Karpathy 的 <strong>AutoResearch</strong>（固定版本 commit <code>228791f</code>，见 <a href="https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md"><code>program.md</code></a>）。</p>
 <p><strong>先读懂术语与设置：</strong>
 - <strong><code>Aider</code></strong>：一款能自动读取并修改代码文件的命令行编程 Agent（在 AI Scientist 模板模式中用于根据报错改写实验代码）。
 - <strong><code>agentic tree search</code> 与消融</strong>：把每套实验方案当作树上的一个节点，按执行和结果表现决定从哪个节点继续分叉尝试；<strong>消融（ablation）</strong>指去掉一个组件后再测以确认其作用。
@@ -1556,6 +1556,7 @@
 <p><img alt="单步、树搜索与整条研究线：各条控制规则管哪一层？" src="../assets/research-control-scopes.svg" /></p>
 </details>
 <p><strong>方法与边界。</strong> 把每条控制规则绑回它真正管的那一层——一次执行、一个候选、一轮搜索或整条研究线。判断能否继续时，同时核对本轮还能区分什么解释、整轮额度是否足以覆盖下一步、失败后是否有可追踪状态。同批投稿稿件中的具体质量缺陷将在<a href="../../lesson-14/handout/">第 14 课</a>结合同一系统进一步检查。</p>
+<p><strong>后续进展｜AI Scientist-v3。</strong> 后续系统 <em>The Agentic Scientist</em>（<code>AI-Scientist-v3</code>）把各研究步骤交给通用编程 Agent（如 Claude Code、Codex、OpenCode、Pi 等），由上层控制器在隔离环境中协调并行 Agent，并按各阶段的核验准则检查产出——工具更通用、运行链更长，反而让单步以外的预算上界、停止与恢复规则更关键（一手出处见文末延伸阅读）。</p>
 <h2 id="recovery-stop-case">案例二：Pi 首轮完成了前向计算，下一步该续接还是关闭？<a class="headerlink" href="#recovery-stop-case" title="Permanent link">&para;</a></h2>
 <p><strong>关键输入与数据。</strong> 以下是 <strong>2026-10-21 Pi 首轮试点记录</strong>的脱敏摘录，身份为<strong>课程内部开发记录（教学分析材料）</strong>。团队累计启动 <strong>6 次 Pi（执行研究的 Agent）研究执行、3 次 Codex 改进会话</strong>，对被测模型（<code>GPT-2 small</code>）完成 <strong>180 次</strong>真实模型前向计算，却只换回 <strong>0 份</strong>完整研究笔记。</p>
 <p><strong>先读懂任务代号与预算冲突（非 MI 方向可按通用科研任务读表）：</strong>
@@ -1774,6 +1775,7 @@
 <ul>
 <li><strong>核心选读</strong>。Sandve et al., <em>Ten Simple Rules for Reproducible Computational Research</em>，重点读保存原始结果、记录程序版本和随机性相关规则，对照本人结果到脚本、参数、输入和种子的追踪链。见 <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285">PLOS Computational Biology (2013)</a>。</li>
 <li><strong>Agent 实验评价</strong>。比较任务目标、成功标准与失败轨迹的覆盖。见 <a href="https://proceedings.mlr.press/v235/huang24y.html">Huang et al., <em>MLAgentBench</em>, ICML 2024</a>。</li>
+<li><strong>AI Scientist-v3（按需选读）</strong>。Lange 等人的 <em>The Agentic Scientist</em> 介绍了上层控制器如何协调通用编程 Agent 并逐阶段核验；可结合官方 README 对照其阶段核验、容器隔离与密封终评各自检查什么（仅作架构设计对照，正文实验结果另行核验）。见 <a href="https://arxiv.org/abs/2610.18933v1">arXiv 预印本摘要（<code>arXiv:2610.18933v1</code>）</a>与<a href="https://github.com/SakanaAI/AI-Scientist-v3#readme">官方 README（<code>SakanaAI/AI-Scientist-v3</code>）</a>。</li>
 <li><strong>Prime Agent 对照</strong>。按需查固定版本的 <code>/autonomous</code> 如何声明预算和质量门，哪里保存状态和回退依据。仓库说明可用于分析设计，执行效果另需运行证据。见 <a href="https://github.com/PrimeIntellect-ai/prime-agent/tree/965941c750ff816cc4d68d18a5fcea5e0b4c120b">Prime Agent，commit <code>965941c7</code></a>与 <a href="https://arxiv.org/abs/2605.09998">Karten et al., <em>Continual Harness</em>（预印本）</a>。</li>
 <li><strong>序贯停止与推断</strong>。按需了解停止规则和统计分析如何配套。见 <a href="https://arxiv.org/abs/1810.08240">Howard et al., <em>Time-uniform, nonparametric, nonasymptotic confidence sequences</em></a>。</li>
 </ul>
