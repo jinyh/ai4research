@@ -1564,17 +1564,21 @@
 </ol>
 <h2 id="paper-case">案例一：分数与单次成本都好，工作流就值得采用吗？<a class="headerlink" href="#paper-case" title="Permanent link">&para;</a></h2>
 <p><strong>关键输入与数据。</strong> Kapoor 等人的 <em>AI Agents That Matter</em> 从推理成本、开发成本与留出范围三个角度审计 Agent 评价：代码生成采用补齐示例测试的 HumanEval（164 题，每配置跑 5 次取准确率与美元总成本均值），多跳检索采用 HotPotQA，并系统核查了 17 个主流 Agent 基准。见 <a href="https://arxiv.org/html/2407.01502v1#S2">arXiv:2407.01502v1，§§2–3、§5</a>。</p>
+<p><strong>先读懂对照角色与术语：</strong>
+- <strong>任务背景</strong>：<code>HumanEval</code> 是函数级代码生成题，<code>HotPotQA</code> 是多跳检索问答（该实验按是否找齐所需文档计分）。
+- <strong>复杂框架 vs 朴素三基线</strong>：<code>Reflexion / LDB / LATS</code> 是带自我反思、逐行调试或树搜索的复杂多步 Agent 框架；<code>retry / warming / escalation</code> 则是三种极简基线（失败直接重跑／调高采样温度再试／失败后升级更贵模型）。
+- <strong>前期联合优化与 Pareto 比较</strong>：<code>DSPy + Optuna</code> 是在开发集搜索示例、采样温度和格式设置，联合评价检索成功率与成本；<strong>Pareto 比较</strong>同时看质量与成本二维平面，问有没有方案在质量不更差的前提下花更少钱（或同花费更准）。</p>
 <table>
 <thead>
 <tr>
 <th>审计维度与设置</th>
-<th>实测对照证据（<code>arXiv:2407.01502v1</code>）</th>
+<th>比较对象与公开设置（<code>arXiv:2407.01502v1</code>）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>重试与运行成本</strong>（HumanEval 164 题×5 次，§2.3）</td>
-<td><code>Reflexion</code> 与 <code>LDB</code> 比简单基线 <code>warming</code> 贵超 <strong>50%</strong>，<code>LATS</code> 贵超 <strong>50 倍</strong>；<code>escalation</code> 准确率高于 <code>LDB (GPT-3.5)</code> 且成本不到其一半</td>
+<td>在同一批题上同屏比较复杂框架（<code>Reflexion</code>、<code>LDB</code>、<code>LATS</code>）与简单基线（<code>retry</code>、<code>warming</code>、<code>escalation</code>）的准确率与美元总成本（成对结果见折叠分析）</td>
 </tr>
 <tr>
 <td><strong>固定开发成本 vs 单次可变成本</strong>（HotPotQA，§3.2）</td>
@@ -1582,21 +1586,21 @@
 </tr>
 <tr>
 <td><strong>留出层级审计</strong>（17 个 Agent 基准，§5）</td>
-<td>按特定分布／特定任务／域内通用／跨域通用四层核查，宣称通用者大多数缺少相称留出集</td>
+<td>按特定分布／特定任务／域内通用／跨域通用四层核查，检验各基准是否设置与其泛化主张相称的留出集</td>
 </tr>
 </tbody>
 </table>
-<p><strong>先判断。</strong> 对照上表三项反差，先回答三个问题：</p>
+<p><strong>先判断。</strong> 对照上表三项审计维度，先回答三个问题：</p>
 <ol>
-<li>复杂工作流（<code>Reflexion</code>、<code>LDB</code>、<code>LATS</code>）比 <code>warming</code> 贵超 50% 乃至 50 倍，简单基线 <code>escalation</code> 却以不到一半成本胜过 <code>LDB (GPT-3.5)</code>。要判断收益来自工作流设计还是额外重试与筛选机会，必须补看什么对照？</li>
+<li>在 HumanEval 比较复杂工作流（<code>Reflexion</code>、<code>LDB</code>、<code>LATS</code>）与简单基线（<code>retry</code>、<code>warming</code>、<code>escalation</code>）时，为什么不能只看最高准确率？要判断收益来自工作流设计还是额外重试与筛选机会，必须补看什么对照？</li>
 <li><code>DSPy + Optuna</code> 已把单次可变成本压低 41%–53%，但前期联合优化花了一笔固定开发费。仅凭表中的单次降幅，能算出跑几十次和跑上千次各自的采用决定吗？你还需要追问哪一笔账？</li>
-<li>既然多数宣称“通用”的基准都缺少相称留出集，如果一个工作流主张可迁移到新任务，只留出同一任务的新样本能检验这项主张吗？</li>
+<li>核查 17 个主流 Agent 基准的留出层级时，如果一个工作流主张可迁移到新任务，只留出同一任务的新样本能检验这项主张吗？</li>
 </ol>
 <details>
 <summary>展开分析：重试、总成本与留出层级</summary>
-<p><strong>重试机会本身可以提高分数。</strong> §2 转述的 AlphaCode 结果按 top-10 命中计，零样本近 <strong>0%</strong>，重试 <strong>1,000</strong> 次后 <strong>&gt;15%</strong>，重试 <strong>100 万</strong>次后 <strong>&gt;30%</strong>。要识别复杂设计带来的增益，先给可比的简单基线相称的执行和选择机会。见 <a href="https://arxiv.org/html/2407.01502v1#S2.SS1">§2.1</a>。</p>
+<p><strong>重试机会本身可以提高分数。</strong> §2 转述的 AlphaCode（独立竞赛编程例）结果按 top-10 命中计，零样本近 <strong>0%</strong>，重试 <strong>1,000</strong> 次后 <strong>&gt;15%</strong>，重试 <strong>100 万</strong>次后 <strong>&gt;30%</strong>。要识别复杂设计带来的增益，先给可比的简单基线相称的执行和选择机会。见 <a href="https://arxiv.org/html/2407.01502v1#S2.SS1">§2.1</a>。</p>
 <p><strong>质量与金额构成二维比较。</strong> Pareto 比较要问，有没有另一个配置能在质量和成本上都不差，且至少一项更好。作者还在附录中用误差条呈现估计的不确定性。简单基线包括 <code>retry</code>（失败后重试）、<code>warming</code>（重试时提高采样温度）和 <code>escalation</code>（失败后换用更贵的模型）。这一组基线在 §2.3 Fig. 1 中相对多个当时的 SOTA Agent 提供了 Pareto 改进。相近准确率的运行成本可差近两个数量级：<code>Reflexion</code> 与 <code>LDB</code> 比 <code>warming</code> 贵超 <strong>50%</strong>，<code>LATS</code> 贵超 <strong>50 倍</strong>；<code>escalation</code> 的准确率高于 <code>LDB (GPT-3.5)</code>，成本不到其一半。见 <a href="https://arxiv.org/html/2407.01502v1#S2.SS2">§2.2–2.3、Fig. 1</a>。</p>
-<p><strong>固定投入决定何时回本。</strong> §3 用 <code>DSPy + Optuna</code> 在 HotPotQA 联合优化，在维持相近准确率时将单次可变成本降低 <strong>53%</strong>（<code>GPT-3.5</code>）和 <strong>41%</strong>（<code>Llama-3-70B</code>）。计入前期优化的固定成本后，两种模型都在约 <strong>1,350</strong> 次任务之后才比默认 DSPy 的总成本低。这个交点属于论文的任务和费用设置。见 <a href="https://arxiv.org/html/2407.01502v1#S3.SS2">§3.2、Fig. 2</a>。</p>
+<p><strong>固定投入决定何时回本。</strong> §3 用 <code>DSPy + Optuna</code> 在 HotPotQA 联合优化，在维持相近准确率时将单次可变成本降低 <strong>53%</strong>（<code>GPT-3.5</code>）和 <strong>41%</strong>（<code>Llama-3-70B</code>）。计入前期优化的固定成本后，正文概括两种模型均在约 <strong>1,350</strong> 次任务之后总成本低于默认 DSPy（Appendix B Fig. A6 另分别报告两个模型各自的交点：<code>GPT-3.5</code> 约 <strong>1,275</strong> 次、<code>Llama-3-70B</code> 约 <strong>1,332</strong> 次）。这些交点均属于论文的任务和费用设置。见 <a href="https://arxiv.org/html/2407.01502v1#S3.SS2">§3.2、Fig. 2</a> 与 <a href="https://arxiv.org/html/2407.01502v1#A2">Appendix B Fig. A6</a>。</p>
 <p><strong>主张迁移到哪里，就在哪一层留出。</strong> 作者审计了 17 个 Agent 基准。表中分子依论文口径，包含已有相称留出集或明确表示要设置这种留出集的基准。作者也指出，评价脚本及任务集合缺少标准化会使结果难以复现。见 <a href="https://arxiv.org/html/2407.01502v1#S5">§5、Table 1 与 §6</a>。</p>
 <table>
 <thead>
@@ -1629,12 +1633,17 @@
 </tr>
 </tbody>
 </table>
+<p><img alt="工作流评价的三道比较：成本前沿、回本交点与留出层级" src="../assets/agent-cost-and-holdout.svg" /></p>
 </details>
 <p><strong>带回本人项目。</strong> 用这篇 2024 年论文学习评价框架与成本–留出审计方法，历史结果不作当前模型排名。评价本人工作流时，要把开发搜索、失败和人工编写、调试、核验时间也计入总成本；即使单次调用省钱，预期使用量能否抵销整批开发投入，仍须核对自己的账。</p>
 <h2 id="audit-case">案例二：反复选优后，历史最高分还能作最终证据吗？<a class="headerlink" href="#audit-case" title="Permanent link">&para;</a></h2>
 <p><a href="../../lesson-09/handout/#codex-case">第 9 课案例二</a>已公开 Codex 重分析的研究调用小计：全部任务、候选和失败共 <strong>≥ 294,128 已知 token</strong>，另有 <strong>3 次调用用量未知</strong>（原审计另列接入检查 <code>39,027</code> 已知 token，组织会话用量也未知）；选中版本的一次运行只是其中一小部分。</p>
-<p>本课转向另一项核心审计：候选都能正常运行时，<strong>选优本身</strong>会怎样改变可报告的证据？<a href="../../lesson-11/assets/rsi-selection-case/">RSI 公开实跑包</a>在固定 Bernoulli 模拟环境中拆解选择偏差（真实 RSI 系统的迁移效果另作验证）。</p>
+<p>本课转向另一项核心审计：候选都能正常运行时，<strong>选优本身</strong>会怎样改变可报告的证据？<a href="../../lesson-11/assets/rsi-selection-case/">递归自我改进（RSI）公开实跑包</a>在固定 Bernoulli 模拟环境中拆解选择偏差（真实 RSI 系统的迁移效果另作验证）。</p>
 <p><strong>协议设定。</strong> 固定池共有 <strong>64 个候选</strong>，比较可见候选数 $K=1,4,16,64$。等质量 A 的候选真实成功率全为 <code>0.65</code>；异质量 B 的候选真值等距分布在 <code>0.55–0.75</code>。</p>
+<p><strong>先读懂模拟实验在测什么（无需 MI 或复杂统计背景）：</strong>
+- <strong>为什么用“抛硬币式”模拟（Bernoulli 试验）？</strong> 真实科研里看不到每个候选工作流的“上帝真值”，很难拆清高分里有多少是挑出来的水分；这里把每个候选设成已知真实成功概率的二元试验（每次只记成功／失败），专门用来裸露<strong>选择偏差</strong>。
+- <strong>场景 A vs 场景 B 各自检验什么？</strong> 场景 A 里 64 个候选真实水平完全相同（全是 <code>0.65</code>），而有限次历史观测仍会随机波动，用来检验从波动中挑最高分会发生什么；场景 B 里 64 个候选确有真优劣（<code>0.55–0.75</code>），用于同时看“池子变大能否捞到更好候选”与“离池内最佳真值还差多少（<strong>参考选择损失</strong> = 可见池内最佳真值 − 选中者真值）”。
+- <strong>开发挑人 vs 闭卷终考</strong>：<code>历史</code> 与 <code>新增验证</code> 都用来挑候选（开发期）；<code>独立最终评价</code> 是在选择冻结后，对所选候选和父版本各评 512 次，同一候选的最终记录按协议共享（终考成绩）。</p>
 <table>
 <thead>
 <tr>

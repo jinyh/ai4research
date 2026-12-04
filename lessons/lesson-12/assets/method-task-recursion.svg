@@ -1,18 +1,159 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="510" viewBox="0 0 900 510" role="img" aria-labelledby="title desc">
-<title id="title">研究任务怎样检验并修订方法</title><desc id="desc">讲义方法进入执行Harness，Codex在固定研究任务上执行并留下轨迹；Pi用于后续课堂演示。改进Harness根据轨迹提案、试跑与组合，保存完整采用版本和经验。比较批次结束后，分别决定是否回写讲义与后续执行。</desc>
-<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#516274" stroke-width="1.6"/></marker></defs>
-<rect width="900" height="510" fill="#fff"/>
-<g font-family="system-ui,Microsoft YaHei,sans-serif" fill="#263442">
-<text x="32" y="36" font-size="24" font-weight="600">方法进入执行，研究证据推动修订</text>
-<rect x="35" y="70" width="315" height="120" rx="8" fill="#faf4f5" stroke="#a6192e"/>
-<text x="55" y="104" font-size="23" font-weight="600">M · 16课方法讲义</text><text x="55" y="137" font-size="18">原理、推理、条件与验证</text><text x="55" y="165" font-size="18">教学工作稿与实验M0分别保存</text>
-<rect x="545" y="70" width="320" height="120" rx="8" fill="#f2f6fa" stroke="#516274"/>
-<text x="565" y="104" font-size="23" font-weight="600">H · 本任务执行Harness</text><text x="565" y="137" font-size="18">相关方法片段与执行约定</text><text x="565" y="165" font-size="18">固定工具、模型、权限和预算</text>
-<rect x="545" y="310" width="320" height="120" rx="8" fill="#f3f7f3" stroke="#607b66"/>
-<text x="565" y="344" font-size="23" font-weight="600">T · 具体研究任务</text><text x="565" y="377" font-size="18">MI的问题、证据与判断</text><text x="565" y="405" font-size="18">保存实际动作、交付和成本</text>
-<rect x="35" y="310" width="315" height="120" rx="8" fill="#f6f4f8" stroke="#786885"/>
-<text x="55" y="344" font-size="23" font-weight="600">I · 改进Harness</text><text x="55" y="377" font-size="18">根据轨迹提案、试跑、组合</text><text x="55" y="405" font-size="18">历史完整版本＋有依据的经验</text>
-<g fill="none" stroke="#516274" stroke-width="2" marker-end="url(#arrow)"><path d="M350 130H540"/><path d="M705 190V305"/><path d="M545 370H355"/><path d="M192 310V195"/><path d="M350 325L540 180"/></g>
-<g font-size="17"><text x="388" y="115">冻结方法映射</text><text x="724" y="252">Codex执行</text><text x="391" y="354">轨迹与缺口</text><text x="42" y="236">批次后分别决定</text><text x="42" y="262">正文回写与采用</text><text x="395" y="258">候选实际试跑</text></g>
-<text x="35" y="477" font-size="18">任务内：固定T，比较H。跨任务：保留采用版本与经验，指导下一任务的改进。</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="840" viewBox="0 0 1600 840" role="img" aria-labelledby="title desc">
+  <title id="title">研究任务怎样检验并修订工作流：框架路径 vs 本批实证</title>
+  <desc id="desc">上半区展示通用的四对象框架：冻结方法库 M0 映射到执行 Harness H，在固定研究任务 T 上执行并落盘动作、交付与成本，由改进 Harness I 依据轨迹提案、试跑、组合，在采用后完成反思并获准归档为经验 I1，批次后再分别决定是否写入单列的后续方法稿 M（不改写冻结 M0）。下半区对齐 2026-10-22 Codex 开发审计的三条实际落点：T0 动作不变且 Hc 超时缺交付而未形成 I1；T1 中 H2 将核查参照分母写入指引并在当次补算，证据止于单次任务内行为变化；T1-C 以红色断开虚线标注缺少 I1 与足够名额而未运行，无跨任务递归实证。</desc>
+  <defs>
+    <marker id="arrow-navy" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#182C40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-slate" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#56616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#7A0C16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="840" fill="#FFFFFF"/>
+
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#26323C">
+    <!-- Title & Subtitle -->
+    <text x="60" y="54" font-size="36" font-weight="700" fill="#7A0C16">研究任务怎样检验并修订工作流：框架路径 vs 本批实证</text>
+    <text x="60" y="92" font-size="19.5" fill="#56616B">上半区为通用四对象框架（T / M / H / I，不绑定特定学科）；下半区对齐 2026-10-22 开发审计的三条实证落点</text>
+
+    <!-- UPPER HALF: Generic Four-Object Framework -->
+    <rect x="60" y="114" width="1480" height="326" rx="16" fill="#F9FAFB" stroke="#D7DCE1" stroke-width="2"/>
+    <rect x="86" y="132" width="320" height="32" rx="16" fill="#182C40"/>
+    <text x="246" y="154" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">上半区 · 通用四对象框架（任意科研任务）</text>
+    <text x="1514" y="154" text-anchor="end" font-size="16.5" font-weight="700" fill="#56616B">任务内：固定 T 比较 H ｜ 跨任务：获准经验 I1 能否改进下一轮 I</text>
+
+    <!-- Node 1: M0 -->
+    <rect x="86" y="184" width="286" height="162" rx="14" fill="#FFF7F7" stroke="#7A0C16" stroke-width="2"/>
+    <rect x="106" y="202" width="174" height="30" rx="15" fill="#7A0C16"/>
+    <text x="193" y="223" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">M0 · 冻结方法库</text>
+    <text x="106" y="262" font-size="17.5" font-weight="700" fill="#182C40">可解释研究方法与基线</text>
+    <text x="106" y="292" font-size="15.5" fill="#56616B">原理、条件与核验规则</text>
+    <text x="106" y="318" font-size="15.5" fill="#56616B">工作稿与实验 M0 分开保存</text>
+
+    <!-- Arrow M -> H -->
+    <line x1="372" y1="265" x2="424" y2="265" stroke="#182C40" stroke-width="2.4" marker-end="url(#arrow-navy)"/>
+    <text x="398" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#182C40">映射</text>
+
+    <!-- Node 2: H -->
+    <rect x="430" y="184" width="320" height="162" rx="14" fill="#F5F7FA" stroke="#182C40" stroke-width="2"/>
+    <rect x="450" y="202" width="184" height="30" rx="15" fill="#182C40"/>
+    <text x="542" y="223" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">H · 执行 Harness</text>
+    <text x="450" y="262" font-size="17.5" font-weight="700" fill="#182C40">可执行指引、工具与权限</text>
+    <text x="450" y="292" font-size="15.5" fill="#56616B">固定上下文、模型与预算</text>
+    <text x="450" y="318" font-size="15.5" fill="#56616B">同任务对比原版与候选版本</text>
+
+    <!-- Arrow H -> T -->
+    <line x1="750" y1="265" x2="802" y2="265" stroke="#182C40" stroke-width="2.4" marker-end="url(#arrow-navy)"/>
+    <text x="776" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#182C40">执行</text>
+
+    <!-- Node 3: T -->
+    <rect x="808" y="184" width="320" height="162" rx="14" fill="#F1F7F4" stroke="#245440" stroke-width="2"/>
+    <rect x="828" y="202" width="184" height="30" rx="15" fill="#245440"/>
+    <text x="920" y="223" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">T · 固定研究任务</text>
+    <text x="828" y="262" font-size="17.5" font-weight="700" fill="#182C40">具体问题、输入与交付要求</text>
+    <text x="828" y="292" font-size="15.5" fill="#56616B">落盘实际动作、产物与成本</text>
+    <text x="828" y="318" font-size="15.5" fill="#56616B">分开记录执行状态与交付状态</text>
+
+    <!-- Arrow T -> I -->
+    <line x1="1128" y1="265" x2="1180" y2="265" stroke="#182C40" stroke-width="2.4" marker-end="url(#arrow-navy)"/>
+    <text x="1154" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#182C40">轨迹</text>
+
+    <!-- Node 4: I -->
+    <rect x="1186" y="184" width="328" height="162" rx="14" fill="#FCF7EC" stroke="#80510C" stroke-width="2"/>
+    <rect x="1206" y="202" width="184" height="30" rx="15" fill="#80510C"/>
+    <text x="1298" y="223" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">I · 改进 Harness</text>
+    <text x="1206" y="262" font-size="17.5" font-weight="700" fill="#182C40">据轨迹提案、试跑与组合</text>
+    <text x="1206" y="292" font-size="15.5" fill="#56616B">采用后完成反思并获准归档 I1</text>
+    <text x="1206" y="318" font-size="15.5" fill="#56616B">决定采用版并服务下一任务</text>
+
+    <!-- Feedback Loop 1: I -> H (Task-internal loop) -->
+    <path d="M1296 346 V376 H590 V352" fill="none" stroke="#182C40" stroke-width="2.2" marker-end="url(#arrow-navy)"/>
+    <rect x="756" y="362" width="396" height="26" rx="6" fill="#F9FAFB"/>
+    <text x="954" y="380" text-anchor="middle" font-size="15" font-weight="700" fill="#182C40">任务内闭环：提案候选 H 回到固定 T 试跑核验</text>
+
+    <!-- Standalone Post-Batch Target: Subsequent Method Draft M (Does NOT mutate frozen M0) -->
+    <rect x="86" y="396" width="310" height="32" rx="16" fill="#FFF7F7" stroke="#7A0C16" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text x="241" y="417" text-anchor="middle" font-size="14.5" font-weight="700" fill="#7A0C16">后续方法稿 M（批次后另决，不改 M0）</text>
+
+    <!-- Feedback Loop 2: I -> Subsequent Method Draft M (Post-batch write-back) -->
+    <path d="M1410 346 V412 H404" fill="none" stroke="#56616B" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-slate)"/>
+    <rect x="776" y="399" width="280" height="24" rx="6" fill="#F9FAFB"/>
+    <text x="916" y="416" text-anchor="middle" font-size="14.5" fill="#56616B">批次后分别决定是否写入后续方法稿 M</text>
+
+    <!-- Vertical Alignment Connectors from Upper Half to Lower Empirical Cards -->
+    <line x1="300" y1="440" x2="300" y2="472" stroke="#56616B" stroke-width="2" marker-end="url(#arrow-slate)"/>
+    <text x="314" y="463" font-size="14.5" fill="#56616B">对应 H / T 动作与交付核验</text>
+
+    <line x1="800" y1="440" x2="800" y2="472" stroke="#245440" stroke-width="2" marker-end="url(#arrow-navy)"/>
+    <text x="814" y="463" font-size="14.5" font-weight="700" fill="#245440">对应任务内修改 H 并实跑</text>
+
+    <line x1="1300" y1="440" x2="1300" y2="472" stroke="#7A0C16" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrow-red)"/>
+    <text x="1314" y="463" font-size="14.5" font-weight="700" fill="#7A0C16">对应跨任务 I1 → 下一轮 I</text>
+
+    <!-- LOWER HALF: Three Empirical Cards -->
+    <!-- Card 1: T0 -->
+    <rect x="60" y="478" width="480" height="310" rx="14" fill="#F5F7FA" stroke="#BFCAD6" stroke-width="2"/>
+    <rect x="84" y="498" width="292" height="32" rx="16" fill="#182C40"/>
+    <text x="230" y="520" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">实证 1 · T0（动作与交付反例）</text>
+
+    <rect x="84" y="546" width="432" height="76" rx="10" fill="#FFFFFF" stroke="#CFD8E2" stroke-width="1.5"/>
+    <text x="104" y="575" font-size="17" font-weight="700" fill="#182C40">H0 / H1 / H2：文字改了，动作没变</text>
+    <text x="104" y="604" font-size="15.5" fill="#56616B">关键检查动作完全相同（各 60 次前向）</text>
+
+    <rect x="84" y="634" width="432" height="76" rx="10" fill="#FFFFFF" stroke="#CFD8E2" stroke-width="1.5"/>
+    <text x="104" y="663" font-size="17" font-weight="700" fill="#80510C">组合版 Hc：完成前向却超时缺笔记</text>
+    <text x="104" y="692" font-size="15.5" fill="#56616B">续接写笔记时超时，执行状态 ≠ 交付状态</text>
+
+    <rect x="84" y="724" width="432" height="46" rx="10" fill="#EAEFF4"/>
+    <text x="104" y="753" font-size="16.5" font-weight="700" fill="#7A0C16">结论：未选出采用版，未形成获准经验 I1</text>
+
+    <!-- Card 2: T1 -->
+    <rect x="560" y="478" width="480" height="310" rx="14" fill="#F1F7F4" stroke="#C8DDD2" stroke-width="2"/>
+    <rect x="584" y="498" width="276" height="32" rx="16" fill="#245440"/>
+    <text x="722" y="520" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">实证 2 · T1（单次任务内改 H）</text>
+
+    <rect x="584" y="546" width="432" height="76" rx="10" fill="#FFFFFF" stroke="#C8DDD2" stroke-width="1.5"/>
+    <text x="604" y="575" font-size="17" font-weight="700" fill="#56616B">原版 H0：将恢复比例留作待办建议</text>
+    <text x="604" y="604" font-size="15.5" fill="#56616B">交付研究笔记未含该补算</text>
+
+    <rect x="584" y="634" width="432" height="76" rx="10" fill="#FFFFFF" stroke="#245440" stroke-width="1.8"/>
+    <text x="604" y="663" font-size="17" font-weight="700" fill="#245440">改版 H2：规则写入可复用执行指引</text>
+    <text x="604" y="692" font-size="15.5" fill="#26323C">先核参照分母再完成可算分析，当次补算</text>
+
+    <rect x="584" y="724" width="432" height="46" rx="10" fill="#E3EFE9"/>
+    <text x="604" y="753" font-size="16" font-weight="700" fill="#245440">边界：止于单次任务内行为变化（待独立配对）</text>
+
+    <!-- Card 3: T1-C -->
+    <rect x="1060" y="478" width="480" height="310" rx="14" fill="#FFF7F7" stroke="#7A0C16" stroke-width="2.2"/>
+    <rect x="1084" y="498" width="292" height="32" rx="16" fill="#7A0C16"/>
+    <text x="1230" y="520" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">实证 3 · T1-C（跨任务递归缺口）</text>
+
+    <!-- Broken Cross-Task Link Graphic -->
+    <rect x="1084" y="556" width="166" height="96" rx="10" fill="#FFFFFF" stroke="#D9A3A8" stroke-width="1.6"/>
+    <text x="1167" y="588" text-anchor="middle" font-size="16" font-weight="700" fill="#182C40">获准经验 I1</text>
+    <text x="1167" y="614" text-anchor="middle" font-size="15" fill="#56616B">＋足够运行名额</text>
+    <text x="1167" y="638" text-anchor="middle" font-size="14" fill="#7A0C16">（本批两项均缺）</text>
+
+    <!-- Red Broken Dashed Connector -->
+    <line x1="1252" y1="604" x2="1286" y2="604" stroke="#7A0C16" stroke-width="3" stroke-dasharray="6 4"/>
+    <circle cx="1304" cy="604" r="15" fill="#7A0C16"/>
+    <path d="M1298 598 L1310 610 M1310 598 L1298 610" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="1322" y1="604" x2="1352" y2="604" stroke="#7A0C16" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#arrow-red)"/>
+
+    <rect x="1358" y="556" width="158" height="96" rx="10" fill="#FFFFFF" stroke="#D9A3A8" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <text x="1437" y="596" text-anchor="middle" font-size="16.5" font-weight="700" fill="#182C40">下一任务 I</text>
+    <text x="1437" y="624" text-anchor="middle" font-size="14.5" fill="#56616B">T1-C 跨任务对照</text>
+
+    <text x="1084" y="694" font-size="15.5" fill="#56616B">T1 改版在当前任务内完成，不能倒填为入场前经验</text>
+
+    <rect x="1084" y="716" width="432" height="54" rx="10" fill="#7A0C16"/>
+    <text x="1300" y="750" text-anchor="middle" font-size="19.5" font-weight="700" fill="#FFFFFF">未运行：无跨任务递归实证</text>
+
+    <!-- Footer Provenance -->
+    <text x="60" y="820" font-size="17.5" fill="#56616B">课程自绘｜框架对应 T/M/H/I 四对象；下方三条实证来自 2026-10-22 Codex 开发记录（T1 单次耗时与研究调用小计回链第 9 课案例二）。</text>
+  </g>
+</svg>

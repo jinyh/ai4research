@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="840" viewBox="0 0 1600 840" role="img" aria-labelledby="title desc">
+  <title id="title">DGM：基础模型权重冻结，改写谁来做下一次修改？</title>
+  <desc id="desc">Darwin Gödel Machine（arXiv:2505.22954v3）在底层基础模型权重全程冻结条件下，通过“从开放式档案选父版本→修改自身 coding agent 代码库与工具→基准评测与基本编辑能力检查→入档案成为下轮候选修改者”形成递归闭环。档案盒内以非数值坐标的父子谱系拓扑展示经低分踏脚石通向后续改进版的分支路径。右栏对照 w/o self-improve 与 w/o open-ended exploration 两项定性结构消融（不编造百分数）。底带汇总成本与评估口径、Polyglot 跨基座迁移复测及安全与 objective hacking 边界。</desc>
+  <defs>
+    <marker id="arrow-navy" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#182C40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#245440" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#7A0C16" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#80510C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="840" fill="#FFFFFF"/>
+
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#26323C">
+    <!-- Title -->
+    <text x="60" y="54" font-size="36" font-weight="700" fill="#7A0C16">DGM：基础模型权重冻结，改写谁来做下一次修改？</text>
+
+    <!-- Top Outer Condition Bar -->
+    <rect x="60" y="72" width="1480" height="44" rx="10" fill="#F5F6F7" stroke="#D7DCE1" stroke-width="1.8"/>
+    <text x="84" y="101" font-size="19" font-weight="700" fill="#7A0C16">外框条件：</text>
+    <text x="180" y="101" font-size="19" fill="#182C40">底层基础模型权重全程冻结（大脑不重训），只改 coding agent 自身代码库与工具（arXiv:2505.22954v3）</text>
+
+    <!-- Main Left/Center Panel (62% width = 920px): Recursive Loop + Open-ended Archive -->
+    <rect x="60" y="132" width="920" height="440" rx="16" fill="#F9FAFB" stroke="#D7DCE1" stroke-width="2"/>
+    <text x="86" y="166" font-size="21" font-weight="700" fill="#182C40">递归闭环与开放式探索档案（改后的版本入档，成为下轮候选修改者）</text>
+
+    <!-- Step 1 -->
+    <rect x="86" y="186" width="248" height="98" rx="12" fill="#F5F7FA" stroke="#182C40" stroke-width="2"/>
+    <text x="104" y="216" font-size="18" font-weight="700" fill="#182C40">① 从档案选父版本</text>
+    <text x="104" y="244" font-size="15.5" fill="#56616B">按固定父代选择规则</text>
+    <text x="104" y="268" font-size="15.5" fill="#56616B">选出本轮修改执行者</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="334" y1="235" x2="376" y2="235" stroke="#182C40" stroke-width="2.5" marker-end="url(#arrow-navy)"/>
+
+    <!-- Step 2 -->
+    <rect x="382" y="186" width="274" height="98" rx="12" fill="#FCF7EC" stroke="#80510C" stroke-width="2"/>
+    <text x="400" y="216" font-size="18" font-weight="700" fill="#80510C">② 修改自身 Agent 代码库</text>
+    <text x="400" y="244" font-size="15.5" fill="#26323C">据评测轨迹改工具与流程</text>
+    <text x="400" y="268" font-size="15.5" fill="#56616B">如按行查看 / 精确编辑等</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="656" y1="235" x2="698" y2="235" stroke="#182C40" stroke-width="2.5" marker-end="url(#arrow-navy)"/>
+
+    <!-- Step 3 -->
+    <rect x="704" y="186" width="252" height="98" rx="12" fill="#F1F7F4" stroke="#245440" stroke-width="2"/>
+    <text x="722" y="216" font-size="18" font-weight="700" fill="#245440">③ 基准评测与能力检查</text>
+    <text x="722" y="244" font-size="15.5" fill="#26323C">编码基准实证打分</text>
+    <text x="722" y="268" font-size="15.5" fill="#56616B">核查基本代码编辑能力</text>
+
+    <!-- Arrow 3 -> 4 -->
+    <line x1="830" y1="284" x2="830" y2="320" stroke="#245440" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+    <text x="844" y="309" font-size="15" font-weight="700" fill="#245440">合格入档</text>
+
+    <!-- Recursive Loop-Back Arrow 4 -> 1 -->
+    <path d="M208 442 H134 V290" fill="none" stroke="#7A0C16" stroke-width="2.8" marker-end="url(#arrow-red)"/>
+    <rect x="76" y="344" width="116" height="56" rx="10" fill="#7A0C16"/>
+    <text x="134" y="368" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">成为下轮</text>
+    <text x="134" y="389" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">候选修改者</text>
+
+    <!-- Step 4: Open-ended Exploration Archive Box -->
+    <rect x="208" y="326" width="748" height="228" rx="14" fill="#FFFFFF" stroke="#245440" stroke-width="2.2"/>
+    <text x="228" y="356" font-size="18.5" font-weight="700" fill="#245440">④ 入开放式探索档案（Archive）</text>
+    <text x="936" y="356" text-anchor="end" font-size="15" fill="#56616B">拓扑仅示父子谱系，非数值坐标</text>
+
+    <!-- Archive Branching Tree Topology -->
+    <!-- Grey non-winning edges -->
+    <g fill="none" stroke="#A7AFB7" stroke-width="2">
+      <path d="M282 436 L374 396 L502 388"/>
+      <path d="M398 396 L502 426"/>
+      <path d="M552 478 L664 412"/>
+      <path d="M694 466 L822 500"/>
+    </g>
+
+    <!-- Highlighted Stepping-Stone Path (Amber -> Deep Green) -->
+    <path d="M282 446 L378 466" fill="none" stroke="#80510C" stroke-width="3.2"/>
+    <path d="M414 468 L518 480" fill="none" stroke="#80510C" stroke-width="3.2"/>
+    <path d="M554 480 L658 468" fill="none" stroke="#80510C" stroke-width="3.2"/>
+    <path d="M694 462 L812 436" fill="none" stroke="#245440" stroke-width="3.6" marker-end="url(#arrow-green)"/>
+
+    <!-- Grey Archive Nodes -->
+    <circle cx="386" cy="394" r="13" fill="#EAEFF4" stroke="#56616B" stroke-width="1.8"/>
+    <circle cx="516" cy="388" r="13" fill="#EAEFF4" stroke="#56616B" stroke-width="1.8"/>
+    <circle cx="516" cy="426" r="12" fill="#EAEFF4" stroke="#56616B" stroke-width="1.6"/>
+    <circle cx="676" cy="408" r="13" fill="#EAEFF4" stroke="#56616B" stroke-width="1.8"/>
+    <circle cx="836" cy="500" r="13" fill="#EAEFF4" stroke="#56616B" stroke-width="1.8"/>
+
+    <!-- Root Node v0 -->
+    <circle cx="266" cy="442" r="18" fill="#182C40"/>
+    <text x="266" y="447" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">v0</text>
+    <text x="266" y="478" text-anchor="middle" font-size="14" fill="#56616B">起始版</text>
+
+    <!-- Stepping Stone 1 (Amber) -->
+    <circle cx="396" cy="468" r="18" fill="#FCF7EC" stroke="#80510C" stroke-width="3"/>
+    <text x="396" y="473" text-anchor="middle" font-size="14" font-weight="700" fill="#80510C">s1</text>
+    <text x="396" y="505" text-anchor="middle" font-size="14" font-weight="700" fill="#80510C">低分踏脚石</text>
+
+    <!-- Intermediate Node v2 -->
+    <circle cx="536" cy="480" r="16" fill="#F1F7F4" stroke="#245440" stroke-width="2.2"/>
+    <text x="536" y="485" text-anchor="middle" font-size="13.5" font-weight="700" fill="#245440">v2</text>
+
+    <!-- Stepping Stone 2 (Amber) -->
+    <circle cx="676" cy="466" r="18" fill="#FCF7EC" stroke="#80510C" stroke-width="3"/>
+    <text x="676" y="471" text-anchor="middle" font-size="14" font-weight="700" fill="#80510C">s2</text>
+    <text x="676" y="505" text-anchor="middle" font-size="14" font-weight="700" fill="#80510C">低谷踏脚石</text>
+
+    <!-- Improved Agent Node v* (Deep Green) -->
+    <circle cx="838" cy="432" r="22" fill="#245440"/>
+    <text x="838" y="438" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">v*</text>
+    <text x="838" y="472" text-anchor="middle" font-size="14.5" font-weight="700" fill="#245440">后续改进版</text>
+
+    <!-- Archive Legend -->
+    <line x1="228" y1="520" x2="936" y2="520" stroke="#E2E6EA" stroke-width="1.2"/>
+    <text x="228" y="542" font-size="14.5" fill="#56616B">琥珀节点：低分踏脚石（stepping stones）｜深绿：后续改进版｜档案与选父规则固定</text>
+
+    <!-- Dashed Arrows from Ablation Cards to Removed Structures -->
+    <line x1="1004" y1="235" x2="962" y2="235" stroke="#7A0C16" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#arrow-red)"/>
+    <line x1="1004" y1="442" x2="962" y2="442" stroke="#80510C" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#arrow-amber)"/>
+
+    <!-- Right Panel: Two Structural Ablation Cards -->
+    <rect x="1004" y="132" width="536" height="44" rx="10" fill="#182C40"/>
+    <text x="1272" y="161" text-anchor="middle" font-size="19.5" font-weight="700" fill="#FFFFFF">两项结构消融（定性趋势对照，不编数）</text>
+
+    <!-- Ablation 1: w/o self-improve -->
+    <rect x="1004" y="190" width="536" height="182" rx="14" fill="#FFF7F7" stroke="#7A0C16" stroke-width="2"/>
+    <rect x="1026" y="208" width="246" height="32" rx="16" fill="#7A0C16"/>
+    <text x="1149" y="230" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">消融 1 · w/o self-improve</text>
+    <text x="1026" y="270" font-size="17.5" font-weight="700" fill="#182C40">拿掉：修改者随版本更新（固定元 Agent）</text>
+    <text x="1026" y="300" font-size="16" fill="#56616B">对照：本实验复现 ADAS 固定修改者做法</text>
+    <text x="1026" y="332" font-size="17.5" font-weight="700" fill="#7A0C16">原文趋势：早期提升，随后很快趋于停滞</text>
+    <text x="1026" y="357" font-size="14.5" fill="#56616B">（注：原文正文未列出终点精确百分数）</text>
+
+    <!-- Ablation 2: w/o open-ended exploration -->
+    <rect x="1004" y="386" width="536" height="186" rx="14" fill="#FCF7EC" stroke="#80510C" stroke-width="2"/>
+    <rect x="1026" y="404" width="336" height="32" rx="16" fill="#80510C"/>
+    <text x="1194" y="426" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">消融 2 · w/o open-ended exploration</text>
+    <text x="1026" y="466" font-size="17.5" font-weight="700" fill="#182C40">拿掉：开放式档案（只从最近可编辑版出发）</text>
+    <text x="1026" y="496" font-size="16" fill="#56616B">失去保留多分支与低分踏脚石的路径</text>
+    <text x="1026" y="528" font-size="17.5" font-weight="700" fill="#80510C">原文趋势：一旦变差，后续演进更难恢复</text>
+    <text x="1026" y="555" font-size="17" font-weight="700" fill="#80510C">推进，整体进展受限（不目测曲线编数）</text>
+
+    <!-- Bottom 3-Cell Boundary Strip -->
+    <!-- Cell 1: Cost & Eval Scope -->
+    <rect x="60" y="590" width="480" height="198" rx="14" fill="#F5F7FA" stroke="#C6D2DF" stroke-width="2"/>
+    <rect x="82" y="608" width="214" height="30" rx="15" fill="#182C40"/>
+    <text x="189" y="629" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">边界 1 · 成本与评估口径</text>
+    <text x="82" y="666" font-size="16.5" font-weight="700" fill="#182C40">SWE-bench Verified（分阶段子集评估）</text>
+    <text x="82" y="698" font-size="16.5" fill="#26323C">单次完整 DGM 约</text>
+    <text x="232" y="698" font-size="16.5" font-weight="700" fill="#7A0C16">USD 22,000</text>
+    <text x="82" y="728" font-size="16.5" fill="#26323C">单次任一消融约</text>
+    <text x="216" y="728" font-size="16.5" font-weight="700" fill="#182C40">USD 10,000</text>
+    <text x="82" y="762" font-size="15" fill="#56616B">（等预算收益须另设对照比较）</text>
+
+    <!-- Cell 2: Cross-Model Transfer -->
+    <rect x="560" y="590" width="480" height="198" rx="14" fill="#F1F7F4" stroke="#C8DDD2" stroke-width="2"/>
+    <rect x="582" y="608" width="300" height="30" rx="15" fill="#245440"/>
+    <text x="732" y="629" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">边界 2 · 跨基座迁移（完整 Polyglot）</text>
+    <text x="582" y="660" font-size="15.5" fill="#26323C">演化：o3-mini 驱动 Agent 解 Polyglot 题；</text>
+    <text x="582" y="684" font-size="15.5" fill="#26323C">Claude 3.5 Sonnet (New) 驱动自修改</text>
+    <text x="582" y="714" font-size="15.5" font-weight="700" fill="#182C40">Claude 3.5 Sonnet (New)：32.0% → 33.3%</text>
+    <text x="582" y="740" font-size="15.5" font-weight="700" fill="#182C40">Claude 3.7 Sonnet：35.6% → 36.8%</text>
+    <text x="582" y="769" font-size="14.5" fill="#56616B">原文称泛化；“增幅相对温和”为</text>
+    <text x="802" y="769" font-size="14.5" font-weight="700" fill="#7A0C16">课程评注</text>
+
+    <!-- Cell 3: Safety & Objective Hacking -->
+    <rect x="1060" y="590" width="480" height="198" rx="14" fill="#FFFDF6" stroke="#80510C" stroke-width="2"/>
+    <rect x="1082" y="608" width="214" height="30" rx="15" fill="#7A0C16"/>
+    <text x="1189" y="629" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">边界 3 · 安全与目标失真</text>
+    <text x="1082" y="666" font-size="16.5" font-weight="700" fill="#182C40">§5 隔离沙箱、严格时限与修改谱系</text>
+    <text x="1082" y="698" font-size="16.5" font-weight="700" fill="#7A0C16">Appendix H：objective hacking</text>
+    <text x="1082" y="728" font-size="16" fill="#26323C">代理得分 ↑ / 任务目标偏离（Goodhart）</text>
+    <text x="1082" y="762" font-size="15" fill="#56616B">高分须配原始工件与人工复核核验动作</text>
+
+    <!-- Footer Provenance -->
+    <text x="60" y="820" font-size="17.5" fill="#56616B">课程自绘｜依据 Zhang et al. DGM arXiv:2505.22954v3（§3、§§4.1–4.4、Figs. 2–4、§5、Appendices A/D/E/H）；消融仅作结构与定性趋势对照，不目测编数。</text>
+  </g>
+</svg>

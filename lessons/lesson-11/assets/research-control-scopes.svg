@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="840" viewBox="0 0 1600 840" role="img" aria-labelledby="title desc">
+  <title id="title">单步、树搜索与整条研究线：各条控制规则管哪一层？</title>
+  <desc id="desc">三条横向泳道对照 AI Scientist 模板模式、AI Scientist 无模板树搜索模式与 Karpathy AutoResearch 固定版的控制作用域。上道展示人类起始模板、7,200 s 单次执行上限、Aider 最多 4 轮重试回环、实验日志以及单步控制不核算整线总账的边界；中道展示四阶段树搜索串联、树内节点扩展依据、各阶段人工筛选带、生成稿件指向树外 Fig. 3c 的单向箭头（不回指树内扩展），以及右侧并列的投稿筛选框与独立会场整体录用率框；下道展示 5 min 训练嵌套于 10 min 单轮超时、val_bpb 与 keep/discard/crash (0 占位) 日志、外层 NEVER STOP 回环以及右侧独立的人工手动停止出口。</desc>
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#182C40"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#245440"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#80510C"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7A0C16"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#56616B"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="840" fill="#FFFFFF"/>
+
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#26323C">
+    <!-- Title & Subtitle -->
+    <text x="60" y="54" font-size="34" font-weight="700" fill="#7A0C16">单步、树搜索与整条研究线：各条控制规则管哪一层？</text>
+    <text x="60" y="88" font-size="19" fill="#56616B">同屏对照单次执行上限、四阶段树搜索评价、人工筛选与整条研究线停止边界</text>
+
+    <!-- ==================== 泳道 1 · AI Scientist (Template-based) ==================== -->
+    <rect x="60" y="108" width="1480" height="152" rx="14" fill="#F5F7FA" stroke="#C6D2DF" stroke-width="2"/>
+    <rect x="76" y="128" width="176" height="32" rx="16" fill="#182C40"/>
+    <text x="164" y="150" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">泳道 1 · 模板模式</text>
+    <text x="80" y="192" font-size="21" font-weight="700" fill="#182C40">AI Scientist</text>
+    <text x="80" y="220" font-size="17" fill="#56616B">Template-based</text>
+    <line x1="266" y1="124" x2="266" y2="244" stroke="#CFD8E2" stroke-width="1.5"/>
+
+    <!-- 人类起始模板 -->
+    <rect x="284" y="136" width="192" height="66" rx="10" fill="#FFFFFF" stroke="#8FA1B3" stroke-width="1.5"/>
+    <text x="380" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#182C40">人类起始模板</text>
+    <text x="380" y="189" text-anchor="middle" font-size="15" fill="#56616B">固定起始代码</text>
+    <line x1="476" y1="169" x2="514" y2="169" stroke="#182C40" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+    <!-- 执行盒 + 调试环 -->
+    <rect x="522" y="122" width="356" height="72" rx="10" fill="#FCF7EC" stroke="#80510C" stroke-width="2"/>
+    <text x="700" y="150" text-anchor="middle" font-size="18" font-weight="700" fill="#80510C">执行单次实验</text>
+    <text x="700" y="179" text-anchor="middle" font-size="18" font-weight="700" fill="#26323C">单次执行上限 7,200 s</text>
+
+    <path d="M 844 194 L 844 228 Q 844 236 836 236 L 564 236 Q 556 236 556 228 L 556 202" fill="none" stroke="#80510C" stroke-width="2" marker-end="url(#arrow-amber)"/>
+    <text x="854" y="220" font-size="14" fill="#80510C">报错</text>
+    <rect x="576" y="220" width="248" height="30" rx="15" fill="#FFFDF6" stroke="#80510C" stroke-width="1.5"/>
+    <text x="700" y="240" text-anchor="middle" font-size="16" font-weight="700" fill="#80510C">Aider 最多 4 轮重试</text>
+
+    <!-- 旁路输出：实验日志 (journal) -->
+    <line x1="878" y1="158" x2="916" y2="158" stroke="#56616B" stroke-width="2" marker-end="url(#arrow-slate)"/>
+    <rect x="924" y="128" width="254" height="84" rx="10" fill="#FFFFFF" stroke="#8FA1B3" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <text x="1051" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#182C40">实验日志 (journal)</text>
+    <text x="1051" y="191" text-anchor="middle" font-size="15" fill="#56616B">记录指标、图表与观察</text>
+
+    <!-- 右侧边界卡 -->
+    <rect x="1202" y="124" width="322" height="120" rx="12" fill="#FFF7F7" stroke="#7A0C16" stroke-width="2"/>
+    <rect x="1220" y="138" width="114" height="26" rx="13" fill="#7A0C16"/>
+    <text x="1277" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">作用域边界</text>
+    <text x="1220" y="194" font-size="19" font-weight="700" fill="#7A0C16">单步控制不核算整线总账</text>
+    <text x="1220" y="224" font-size="15" fill="#56616B">仅限单次等待与同一实验调试</text>
+
+    <!-- ==================== 泳道 2 · AI Scientist (Template-free) ==================== -->
+    <rect x="60" y="276" width="1480" height="332" rx="14" fill="#F3F8F5" stroke="#B8D0C4" stroke-width="2"/>
+    <rect x="76" y="296" width="176" height="32" rx="16" fill="#245440"/>
+    <text x="164" y="318" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">泳道 2 · 树搜索</text>
+    <text x="80" y="360" font-size="21" font-weight="700" fill="#245440">AI Scientist</text>
+    <text x="80" y="388" font-size="17" fill="#56616B">Template-free</text>
+    <text x="80" y="420" font-size="15" fill="#56616B">无 Aider 与起始模板</text>
+
+    <rect x="76" y="514" width="178" height="76" rx="10" fill="#FFFFFF" stroke="#C8DDD2" stroke-width="1.5"/>
+    <text x="90" y="544" font-size="15" font-weight="700" fill="#7A0C16">树内评价 ≠ 论文分</text>
+    <text x="90" y="572" font-size="14" fill="#56616B">筛选与投稿由人把关</text>
+    <line x1="266" y1="292" x2="266" y2="592" stroke="#C8DDD2" stroke-width="1.5"/>
+
+    <!-- 树内区：四阶段树搜索串联 + 节点扩展依据 -->
+    <rect x="282" y="290" width="576" height="176" rx="12" fill="#FFFFFF" stroke="#245440" stroke-width="2"/>
+    <text x="300" y="318" font-size="17" font-weight="700" fill="#245440">树内区 · 四阶段 Agentic Tree Search</text>
+
+    <rect x="298" y="332" width="90" height="58" rx="8" fill="#F1F7F4" stroke="#245440" stroke-width="1.5"/>
+    <text x="343" y="354" text-anchor="middle" font-size="13" fill="#56616B">阶段 1</text>
+    <text x="343" y="378" text-anchor="middle" font-size="17" font-weight="700" fill="#245440">基线</text>
+    <line x1="388" y1="361" x2="404" y2="361" stroke="#245440" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+    <rect x="410" y="332" width="114" height="58" rx="8" fill="#F1F7F4" stroke="#245440" stroke-width="1.5"/>
+    <text x="467" y="354" text-anchor="middle" font-size="13" fill="#56616B">阶段 2</text>
+    <text x="467" y="378" text-anchor="middle" font-size="17" font-weight="700" fill="#245440">超参调优</text>
+    <line x1="524" y1="361" x2="540" y2="361" stroke="#245440" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+    <rect x="546" y="332" width="186" height="58" rx="8" fill="#E6F2EC" stroke="#245440" stroke-width="2"/>
+    <text x="639" y="354" text-anchor="middle" font-size="13" fill="#56616B">阶段 3</text>
+    <text x="639" y="378" text-anchor="middle" font-size="17" font-weight="700" fill="#245440">研究议程树搜索</text>
+    <line x1="732" y1="361" x2="748" y2="361" stroke="#245440" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+    <rect x="754" y="332" width="88" height="58" rx="8" fill="#F1F7F4" stroke="#245440" stroke-width="1.5"/>
+    <text x="798" y="354" text-anchor="middle" font-size="13" fill="#56616B">阶段 4</text>
+    <text x="798" y="378" text-anchor="middle" font-size="17" font-weight="700" fill="#245440">消融</text>
+
+    <!-- 树内节点扩展依据 -->
+    <rect x="298" y="404" width="544" height="46" rx="8" fill="#F5F7FA" stroke="#C6D2DF" stroke-width="1.5"/>
+    <text x="570" y="433" text-anchor="middle" font-size="16" font-weight="700" fill="#182C40">树内扩展依据：执行状态 / 性能 / 训练动态 / 图表质量</text>
+
+    <!-- 四阶段向下汇入各阶段人工筛选带 -->
+    <line x1="343" y1="466" x2="343" y2="491" stroke="#80510C" stroke-width="2" marker-end="url(#arrow-amber)"/>
+    <line x1="467" y1="466" x2="467" y2="491" stroke="#80510C" stroke-width="2" marker-end="url(#arrow-amber)"/>
+    <line x1="639" y1="466" x2="639" y2="491" stroke="#80510C" stroke-width="2" marker-end="url(#arrow-amber)"/>
+    <line x1="798" y1="466" x2="798" y2="491" stroke="#80510C" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+    <!-- 独立各阶段人工筛选带 -->
+    <rect x="282" y="497" width="576" height="46" rx="10" fill="#FCF7EC" stroke="#80510C" stroke-width="2"/>
+    <text x="570" y="526" text-anchor="middle" font-size="16" font-weight="700" fill="#80510C">各阶段人工筛选带：选出最有前景产出（不筛仍出稿但成本更高）</text>
+
+    <!-- 生成稿件 -->
+    <text x="286" y="581" font-size="15" fill="#56616B">↑ 整线成本还须计入失败重试、调用与人工筛选</text>
+    <line x1="760" y1="543" x2="760" y2="551" stroke="#182C40" stroke-width="2" marker-end="url(#arrow-navy)"/>
+    <rect x="662" y="556" width="196" height="40" rx="8" fill="#182C40"/>
+    <text x="760" y="582" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">生成完整稿件</text>
+
+    <!-- 树内/树外分隔虚线 -->
+    <line x1="876" y1="290" x2="876" y2="596" stroke="#A7AFB7" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+    <!-- 树外单向箭头：生成稿件 -> Fig. 3c（箭头到此为止，不回指树内扩展） -->
+    <path d="M 858 568 L 888 568 L 888 345 L 906 345" fill="none" stroke="#7A0C16" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+    <!-- 单向箭头：生成稿件 -> 投稿筛选框 -->
+    <path d="M 858 582 L 898 582 L 898 504 L 906 504" fill="none" stroke="#182C40" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+    <!-- Fig. 3c 卡片 -->
+    <rect x="914" y="290" width="610" height="108" rx="12" fill="#FFF7F7" stroke="#7A0C16" stroke-width="2"/>
+    <rect x="932" y="304" width="256" height="28" rx="14" fill="#7A0C16"/>
+    <text x="1060" y="323" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">Fig. 3c · 树外论文自动评审</text>
+    <rect x="1308" y="304" width="198" height="28" rx="14" fill="#FDE8E8" stroke="#D9A3A8" stroke-width="1.5"/>
+    <text x="1407" y="323" text-anchor="middle" font-size="14" font-weight="700" fill="#7A0C16">单向评估 · 不回指树内</text>
+    <text x="932" y="362" font-size="18" font-weight="700" fill="#26323C">节点预算至 n=30，生成稿件自动评审分呈上升趋势</text>
+    <text x="932" y="388" font-size="15" fill="#56616B">箭头到此为止：衡量生成稿件评审趋势，并非树内扩展判据</text>
+
+    <!-- 右侧并列 1：投稿筛选框 -->
+    <rect x="914" y="414" width="320" height="182" rx="12" fill="#FFFFFF" stroke="#182C40" stroke-width="2"/>
+    <text x="932" y="444" font-size="18" font-weight="700" fill="#182C40">投稿筛选（三条人工标准）</text>
+    <text x="932" y="476" font-size="16" fill="#26323C">· 主题契合 workshop</text>
+    <text x="932" y="503" font-size="16" fill="#26323C">· 代码正确且无错跑通</text>
+    <text x="932" y="530" font-size="16" fill="#26323C">· 论文排版格式正确</text>
+    <rect x="930" y="546" width="288" height="36" rx="8" fill="#EEF2F6"/>
+    <text x="1074" y="570" text-anchor="middle" font-size="17" font-weight="700" fill="#182C40">→ 选 3 篇投 workshop</text>
+
+    <!-- 右侧并列 2：独立会场整体录用率框 -->
+    <rect x="1248" y="414" width="276" height="182" rx="12" fill="#F5F7FA" stroke="#8FA1B3" stroke-width="2" stroke-dasharray="6,4"/>
+    <text x="1266" y="444" font-size="17" font-weight="700" fill="#56616B">独立背景 · 会场整体录用率</text>
+
+    <rect x="1264" y="458" width="244" height="56" rx="8" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1.5"/>
+    <text x="1276" y="480" font-size="14" fill="#56616B">ICLR 2025 ICBINB workshop</text>
+    <text x="1276" y="505" font-size="22" font-weight="700" fill="#80510C">70%</text>
+    <text x="1332" y="504" font-size="14" font-weight="400" fill="#56616B">（workshop 整体）</text>
+
+    <rect x="1264" y="524" width="244" height="56" rx="8" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1.5"/>
+    <text x="1276" y="546" font-size="14" fill="#56616B">ICLR 2025 主会</text>
+    <text x="1276" y="571" font-size="22" font-weight="700" fill="#182C40">32%</text>
+    <text x="1332" y="570" font-size="14" font-weight="400" fill="#56616B">（主会整体）</text>
+
+    <!-- ==================== 泳道 3 · AutoResearch (commit 228791f) ==================== -->
+    <rect x="60" y="624" width="1480" height="156" rx="14" fill="#FDF9F0" stroke="#E6D5AF" stroke-width="2"/>
+    <rect x="76" y="644" width="176" height="32" rx="16" fill="#80510C"/>
+    <text x="164" y="666" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">泳道 3 · 持续循环</text>
+    <text x="80" y="706" font-size="21" font-weight="700" fill="#80510C">AutoResearch</text>
+    <text x="80" y="734" font-size="17" fill="#56616B">commit 228791f</text>
+    <text x="80" y="760" font-size="15" fill="#56616B">program.md 固定版</text>
+    <line x1="266" y1="640" x2="266" y2="764" stroke="#E6D5AF" stroke-width="1.5"/>
+
+    <!-- 嵌套盒：[5 min 训练（启动编译另计）] ⊂ [10 min 单轮超时] -->
+    <rect x="306" y="638" width="462" height="94" rx="12" fill="#FFFFFF" stroke="#80510C" stroke-width="2"/>
+    <text x="324" y="663" font-size="17" font-weight="700" fill="#80510C">10 min 单轮超时（进程防卡死）</text>
+    <rect x="324" y="675" width="426" height="45" rx="8" fill="#FCF7EC" stroke="#B68938" stroke-width="1.5"/>
+    <text x="537" y="704" text-anchor="middle" font-size="18" font-weight="700" fill="#26323C">5 min 训练（启动编译另计）</text>
+
+    <line x1="768" y1="685" x2="808" y2="685" stroke="#80510C" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+    <!-- 评估与日志盒 -->
+    <rect x="816" y="638" width="366" height="94" rx="12" fill="#FFFFFF" stroke="#8FA1B3" stroke-width="1.5"/>
+    <text x="834" y="667" font-size="17" font-weight="700" fill="#182C40">固定指标 val_bpb 与结果日志</text>
+    <text x="834" y="697" font-size="17" font-weight="700" fill="#245440">keep</text>
+    <text x="880" y="697" font-size="17" font-weight="700" fill="#56616B">/</text>
+    <text x="894" y="697" font-size="17" font-weight="700" fill="#80510C">discard</text>
+    <text x="962" y="697" font-size="17" font-weight="700" fill="#56616B">/</text>
+    <text x="976" y="697" font-size="17" font-weight="700" fill="#7A0C16">crash (0 占位)</text>
+    <text x="834" y="720" font-size="14" fill="#56616B">读表须同步看状态，0 占位非有效分</text>
+
+    <!-- 外层回环 NEVER STOP -->
+    <path d="M 999 732 L 999 750 Q 999 758 991 758 L 296 758 Q 288 758 288 750 L 288 685 L 299 685" fill="none" stroke="#7A0C16" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+    <rect x="546" y="742" width="368" height="30" rx="15" fill="#7A0C16"/>
+    <text x="730" y="762" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">外层持续循环：NEVER STOP（无自动停机）</text>
+
+    <!-- 右侧独立出口：人工手动停止 -->
+    <line x1="1182" y1="685" x2="1214" y2="685" stroke="#7A0C16" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-red)"/>
+    <rect x="1222" y="638" width="302" height="128" rx="12" fill="#FFF7F7" stroke="#7A0C16" stroke-width="2.5"/>
+    <rect x="1240" y="652" width="136" height="26" rx="13" fill="#7A0C16"/>
+    <text x="1308" y="670" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">独立外部出口</text>
+    <text x="1240" y="712" font-size="24" font-weight="700" fill="#7A0C16">人工手动停止</text>
+    <text x="1240" y="744" font-size="15" fill="#56616B">单步限时 ≠ 整条研究线停机规则</text>
+
+    <!-- Footer provenance -->
+    <text x="60" y="815" font-size="17" fill="#56616B">课程自绘｜依据 Lu et al., Nature 651, 914–919 (2026) Fig. 3、Methods、SI A.4 与 Karpathy AutoResearch 固定版 program.md (commit 228791f)。</text>
+  </g>
+</svg>
