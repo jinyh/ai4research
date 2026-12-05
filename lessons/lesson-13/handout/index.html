@@ -1563,6 +1563,7 @@
 <li>将评价报告、证据缺口、人工审核和伦理更新回写同一个人项目，按验证门条件自查。</li>
 </ol>
 <h2 id="paper-case">案例一：分数与单次成本都好，工作流就值得采用吗？<a class="headerlink" href="#paper-case" title="Permanent link">&para;</a></h2>
+<p>如尚未通读原论文，可按需先读<a href="../case-reading-guide/#agents-that-matter">案例与材料导读 Part A</a>，再回到本节完成初判。</p>
 <p><strong>关键输入与数据。</strong> Kapoor 等人的 <em>AI Agents That Matter</em> 从推理成本、开发成本与留出范围三个角度审计 Agent 评价：代码生成采用补齐示例测试的 HumanEval（164 题，每配置跑 5 次取准确率与美元总成本均值），多跳检索采用 HotPotQA，并系统核查了 17 个主流 Agent 基准。见 <a href="https://arxiv.org/html/2407.01502v1#S2">arXiv:2407.01502v1，§§2–3、§5</a>。</p>
 <p><strong>先读懂对照角色与术语：</strong>
 - <strong>任务背景</strong>：<code>HumanEval</code> 是函数级代码生成题，<code>HotPotQA</code> 是多跳检索问答（该实验按是否找齐所需文档计分）。
@@ -1599,8 +1600,8 @@
 <details>
 <summary>展开分析：重试、总成本与留出层级</summary>
 <p><strong>重试机会本身可以提高分数。</strong> §2 转述的 AlphaCode（独立竞赛编程例）结果按 top-10 命中计，零样本近 <strong>0%</strong>，重试 <strong>1,000</strong> 次后 <strong>&gt;15%</strong>，重试 <strong>100 万</strong>次后 <strong>&gt;30%</strong>。要识别复杂设计带来的增益，先给可比的简单基线相称的执行和选择机会。见 <a href="https://arxiv.org/html/2407.01502v1#S2.SS1">§2.1</a>。</p>
-<p><strong>质量与金额构成二维比较。</strong> Pareto 比较要问，有没有另一个配置能在质量和成本上都不差，且至少一项更好。作者还在附录中用误差条呈现估计的不确定性。简单基线包括 <code>retry</code>（失败后重试）、<code>warming</code>（重试时提高采样温度）和 <code>escalation</code>（失败后换用更贵的模型）。这一组基线在 §2.3 Fig. 1 中相对多个当时的 SOTA Agent 提供了 Pareto 改进。相近准确率的运行成本可差近两个数量级：<code>Reflexion</code> 与 <code>LDB</code> 比 <code>warming</code> 贵超 <strong>50%</strong>，<code>LATS</code> 贵超 <strong>50 倍</strong>；<code>escalation</code> 的准确率高于 <code>LDB (GPT-3.5)</code>，成本不到其一半。见 <a href="https://arxiv.org/html/2407.01502v1#S2.SS2">§2.2–2.3、Fig. 1</a>。</p>
-<p><strong>固定投入决定何时回本。</strong> §3 用 <code>DSPy + Optuna</code> 在 HotPotQA 联合优化，在维持相近准确率时将单次可变成本降低 <strong>53%</strong>（<code>GPT-3.5</code>）和 <strong>41%</strong>（<code>Llama-3-70B</code>）。计入前期优化的固定成本后，正文概括两种模型均在约 <strong>1,350</strong> 次任务之后总成本低于默认 DSPy（Appendix B Fig. A6 另分别报告两个模型各自的交点：<code>GPT-3.5</code> 约 <strong>1,275</strong> 次、<code>Llama-3-70B</code> 约 <strong>1,332</strong> 次）。这些交点均属于论文的任务和费用设置。见 <a href="https://arxiv.org/html/2407.01502v1#S3.SS2">§3.2、Fig. 2</a> 与 <a href="https://arxiv.org/html/2407.01502v1#A2">Appendix B Fig. A6</a>。</p>
+<p><strong>质量与金额构成二维比较。</strong> Pareto 比较要问，有没有另一个配置能在质量和成本上都不差，且至少一项更好。作者还在附录中用误差条呈现估计的不确定性。简单基线包括 <code>retry</code>（失败后重试）、<code>warming</code>（重试时提高采样温度）和 <code>escalation</code>（失败后换用更贵的模型）。这一组基线在 §2.3 Fig. 1 中相对多个当时的 SOTA Agent 提供了 Pareto 改进。相近准确率的运行成本可差近两个数量级：<code>Reflexion</code> 与 <code>LDB</code> 比 <code>warming</code> 贵超 <strong>50%</strong>，<code>LATS</code> 贵超 <strong>50 倍</strong>；<code>escalation</code> 的准确率比 <code>LDB (GPT-3.5)</code> 高 <strong>4.8 个百分点</strong>（<code>85.0%</code> vs <code>80.2%</code>），成本不到其一半。见 <a href="https://arxiv.org/html/2407.01502v1#S2.SS2">§2.2–2.3、Fig. 1</a>。</p>
+<p><strong>固定投入决定何时回本。</strong> §3 用 <code>DSPy + Optuna</code> 在 HotPotQA 联合优化，正文 §3.2 / Fig. 2 报告在维持相近准确率时将单次可变成本降低 <strong>53%</strong>（<code>GPT-3.5</code>）和 <strong>41%</strong>（<code>Llama-3-70B</code>）；按 <strong>Table A3</strong>（p. 23，每 100 次推理美元均值）直接复算，相对 <code>DSPy random search</code>（<code>USD 0.376 → 0.174</code> / <code>USD 0.643 → 0.374</code>）降幅为 <strong>53.7% / 41.8%</strong>，相对 <code>DSPy few-shot</code>（<code>USD 0.384 → 0.174</code> / <code>USD 0.661 → 0.374</code>）降幅为 <strong>54.7% / 43.4%</strong>。计入前期优化的固定成本后，<strong>Appendix B Fig. A6</strong>（p. 25）以 <code>DSPy few-shot</code>（固定费 <code>USD 0.029 / 0.028</code>）为基线，报告累计总成本回本交点为 <strong>1,275</strong> 次（<code>GPT-3.5</code>）与 <strong>1,332</strong> 次（<code>Llama-3-70B</code>）（正文 §3.2 概括为约 <strong>1,350</strong> 次；按 Table A3 舍入后的均值参数直算约为 <code>1,279 / 1,330</code> 次）。这些交点均属于论文的任务和费用设置。见 <a href="https://arxiv.org/html/2407.01502v1#S3.SS2">§3.2、Fig. 2</a>、Table A3 与 <a href="https://arxiv.org/html/2407.01502v1#A2">Appendix B Fig. A6</a>。</p>
 <p><strong>主张迁移到哪里，就在哪一层留出。</strong> 作者审计了 17 个 Agent 基准。表中分子依论文口径，包含已有相称留出集或明确表示要设置这种留出集的基准。作者也指出，评价脚本及任务集合缺少标准化会使结果难以复现。见 <a href="https://arxiv.org/html/2407.01502v1#S5">§5、Table 1 与 §6</a>。</p>
 <table>
 <thead>
@@ -1634,48 +1635,50 @@
 </tbody>
 </table>
 <p><img alt="工作流评价的三道比较：成本前沿、回本交点与留出层级" src="../assets/agent-cost-and-holdout.svg" /></p>
+<p>延伸查看基于原论文公开数值原创重绘的高清数据图与详细口径注记，见<a href="../case-reading-guide/#paper-figures">导读 Part B（Table A1/A3 矢量数据图与 Fig. 2 / Fig. A6 区分）</a>。</p>
 </details>
 <p><strong>带回本人项目。</strong> 用这篇 2024 年论文学习评价框架与成本–留出审计方法，历史结果不作当前模型排名。评价本人工作流时，要把开发搜索、失败和人工编写、调试、核验时间也计入总成本；即使单次调用省钱，预期使用量能否抵销整批开发投入，仍须核对自己的账。</p>
 <h2 id="audit-case">案例二：反复选优后，历史最高分还能作最终证据吗？<a class="headerlink" href="#audit-case" title="Permanent link">&para;</a></h2>
+<p>如尚未熟悉 L09 Codex 整批总账背景或可控 Bernoulli 模拟实验设定，可按需先读<a href="../case-reading-guide/#rsi-context">案例与材料导读 Part C</a>，再回到本节完成初判。</p>
 <p><a href="../../lesson-09/handout/#codex-case">第 9 课案例二</a>已公开 Codex 重分析的研究调用小计：全部任务、候选和失败共 <strong>≥ 294,128 已知 token</strong>，另有 <strong>3 次调用用量未知</strong>（原审计另列接入检查 <code>39,027</code> 已知 token，组织会话用量也未知）；选中版本的一次运行只是其中一小部分。</p>
 <p>本课转向另一项核心审计：候选都能正常运行时，<strong>选优本身</strong>会怎样改变可报告的证据？<a href="../../lesson-11/assets/rsi-selection-case/">递归自我改进（RSI）公开实跑包</a>在固定 Bernoulli 模拟环境中拆解选择偏差（真实 RSI 系统的迁移效果另作验证）。</p>
 <p><strong>协议设定。</strong> 固定池共有 <strong>64 个候选</strong>，比较可见候选数 $K=1,4,16,64$。等质量 A 的候选真实成功率全为 <code>0.65</code>；异质量 B 的候选真值等距分布在 <code>0.55–0.75</code>。</p>
-<p><strong>先读懂模拟实验在测什么（无需 MI 或复杂统计背景）：</strong>
-- <strong>为什么用“抛硬币式”模拟（Bernoulli 试验）？</strong> 真实科研里看不到每个候选工作流的“上帝真值”，很难拆清高分里有多少是挑出来的水分；这里把每个候选设成已知真实成功概率的二元试验（每次只记成功／失败），专门用来裸露<strong>选择偏差</strong>。
-- <strong>场景 A vs 场景 B 各自检验什么？</strong> 场景 A 里 64 个候选真实水平完全相同（全是 <code>0.65</code>），而有限次历史观测仍会随机波动，用来检验从波动中挑最高分会发生什么；场景 B 里 64 个候选确有真优劣（<code>0.55–0.75</code>），用于同时看“池子变大能否捞到更好候选”与“离池内最佳真值还差多少（<strong>参考选择损失</strong> = 可见池内最佳真值 − 选中者真值）”。
-- <strong>开发挑人 vs 闭卷终考</strong>：<code>历史</code> 与 <code>新增验证</code> 都用来挑候选（开发期）；<code>独立最终评价</code> 是在选择冻结后，对所选候选和父版本各评 512 次，同一候选的最终记录按协议共享（终考成绩）。</p>
+<p><strong>先读懂模拟实验在测什么：</strong>
+- <strong>为什么用 Bernoulli 模拟？</strong> 真实科研中无法直接观测每个候选工作流的真实成功率，很难拆清高分里有多少是挑优带来的乐观偏差；这里把每个候选设为已知真实成功概率的二元试验（每次只记成功／失败），专门用于拆解<strong>选择偏差</strong>。
+- <strong>场景 A vs 场景 B 各自检验什么？</strong> 场景 A 里 64 个候选真实水平完全相同（全是 <code>0.65</code>），而有限次历史观测仍会随机波动，用于检验从波动中挑最高分会发生什么；场景 B 里 64 个候选确有真优劣（<code>0.55–0.75</code>），用于同时观察池子扩大能否纳入更强候选以及参考选择损失的变化。
+- <strong>三个运行阶段与父版本（<code>C00</code>）</strong>：实验按时间顺序产生选优前历史观察、选优时新增验证与全部选择冻结后的独立最终评价；最终评价将各策略选出的候选与作为改造起点的<strong>父版本（<code>C00</code>）</strong>并排测试。</p>
 <table>
 <thead>
 <tr>
 <th>记录</th>
-<th>什么时候产生</th>
-<th>允许的用途</th>
+<th>产生时机</th>
+<th>每候选观察次数与样本规模</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>历史</td>
-<td>每候选 32 次</td>
-<td>从可见的 $K$ 个候选中选历史均值最高者</td>
+<td>选优前</td>
+<td>每可见候选 <strong>32 次</strong>，无新增预算，挑可见 $K$ 个候选的历史均值最高者</td>
 </tr>
 <tr>
 <td>新增验证</td>
-<td>均匀和随机各获得 <strong>32×K 次</strong></td>
-<td>在相同新增预算内比较分配方式，各自凭新增结果选优</td>
+<td>选优时</td>
+<td>均匀和随机各获 <strong>32×K 次</strong>（均匀每候选 32 次；随机允许次数不均，未分到观察者记为未知并排除排名），各自凭新增结果挑出候选</td>
 </tr>
 <tr>
 <td>独立最终评价</td>
-<td>全部选择冻结后，所选候选与父版本各 512 次</td>
-<td>估计最终表现，同一候选的最终记录按协议共享</td>
+<td>全部选择冻结后</td>
+<td>所选候选与父版本（<code>C00</code>）各 <strong>512 次</strong>（同一候选的最终记录按协议共享）</td>
 </tr>
 <tr>
 <td>模拟器真值</td>
-<td>配置给定</td>
-<td>计算偏差和选择损失，选优时不可见</td>
+<td>配置给定（选优时不可见）</td>
+<td>64 个候选的预设真实成功率，供事后核算偏差与选择损失</td>
 </tr>
 </tbody>
 </table>
-<p>均匀验证给每个可见候选 32 次；随机验证允许次数不均，未分到观察的候选记为未知并排除排名；历史选优没有新增验证预算。审计结果中，<strong>参考选择损失</strong>定义为“可见池内最佳真值 − 选中者的真值”。</p>
+<p>审计结果中，<strong>参考选择损失</strong>定义为“可见池内最佳真值 − 选中者的真值”。</p>
 <p><strong>先判断。</strong></p>
 <ol>
 <li>等质量 A 中每个候选的真实成功率都是 <code>0.65</code>。当可见候选数 $K$ 从 1 增到 64 时，预测“选出的最佳历史分数”与“独立最终成功率”各自会怎样变化？哪一项量才能判断是否选差了？</li>
@@ -1685,7 +1688,7 @@
 <details>
 <summary>展开两张结果表、诊断图与全成本审计</summary>
 <p><strong>统计与复算元数据。</strong> 每场景 <strong>500 次重复</strong>，根种子 <code>20261001</code>，合计 <strong>219,705 条计数记录、12,000 条策略结果</strong>。每次重复内的策略和不同 $K$ 共享部分证据，策略差异按重复配对。区间来自 <strong>2,000 次 bootstrap</strong>，是固定候选池下的点态 95% 区间，未作多重比较校正。见<a href="../../lesson-11/assets/rsi-selection-case/#judgment-gate">实验规格</a>和<a href="../../lesson-11/assets/rsi-selection-case/#content-index">原始记录与复算入口</a>。</p>
-<p><strong>表 1｜历史选优</strong>。历史乐观偏差是选中者的历史均值减其模拟真值。参考选择损失是可见池内最佳真值减选中者的真值。独立最终成功率来自冻结选择后运行的 <code>final</code>。各列为均值 [95% bootstrap 区间]。</p>
+<p><strong>表 1｜历史选优</strong>。历史乐观偏差是选中者的历史均值减其模拟真值；参考选择损失定义见上文协议；独立最终成功率来自冻结选择后运行的 <code>final</code>。各列为均值 [95% bootstrap 区间]。</p>
 <table>
 <thead>
 <tr>
@@ -1789,7 +1792,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>K=16</code> 支持这组固定设置下均匀分配损失较低，<code>K=4/64</code> 的区间仍容许两个方向的差异。追加验证参与了选优，证据角色仍属开发。本例检验均匀和随机两种分配，没有运行新的定向补测机制。见<a href="../../lesson-11/assets/rsi-selection-case/#validation-gate">冻结运行结果</a>。</p>
+<p><code>K=16</code> 支持这组固定设置下均匀分配损失较低，<code>K=4/64</code> 的区间仍容许两个方向的差异。<strong>关于第 2 问</strong>：新增验证虽获得了 <code>32×K</code> 次额外预算，但均匀与随机两种策略都直接依据这批结果挑出候选，因此它已参与选优、证据角色仍属开发期而非独立最终评价——同样会受挑优带来的向上乐观偏差影响，不能替代全部选择冻结后运行的独立最终评价（<code>final</code>）。本例检验均匀和随机两种分配，没有运行新的定向补测机制。见<a href="../../lesson-11/assets/rsi-selection-case/#validation-gate">冻结运行结果</a>。</p>
 <p><strong>查全批执行次数。</strong> 每个 $K$ 的历史用量为 <strong>32×K 次</strong>，均匀和随机各新增 <strong>32×K 次</strong>。报整批时按唯一执行记录核算，跨 $K$ 有共享，不能把各 $K$ 的行相加。</p>
 <table>
 <thead>
@@ -2187,7 +2190,7 @@
 </tr>
 <tr>
 <td>参考选择损失</td>
-<td>模拟器中可见池的最佳真值减选中者真值</td>
+<td>见案例二定义，用于衡量选中候选与当前可见池最佳真值的差距</td>
 </tr>
 <tr>
 <td>有效性威胁</td>

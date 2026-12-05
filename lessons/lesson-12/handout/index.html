@@ -1391,6 +1391,7 @@
 </ol>
 <p>共同诊断与本人迁移见<a href="../judgment-task/">本课研究任务</a>。</p>
 <h2 id="paper-case">案例一：基础模型权重冻结，DGM 在改进什么？<a class="headerlink" href="#paper-case" title="Permanent link">&para;</a></h2>
+<p>如尚未读过原论文或不熟悉编码智能体设置，请先看<a href="../case-reading-guide/#dgm-basics">案例与材料导读 Part A</a>了解权重冻结、编码基准、开放式档案、ADAS、SOTA 与原论文 Fig. 1 运行闭环，再回到本表完成初判（导读 Part B 默认折叠，待展开本节解析后再打开对照）。</p>
 <p><strong>关键输入与数据。</strong> Zhang 等人的 <strong>Darwin Gödel Machine</strong> 是本课的 RSI 核心案例。实验中基础模型权重全程冻结；Agent 依据评测轨迹修改自身 coding agent 的代码库，例如给编辑工具增加按行查看和按字符串精确编辑的能力，或调整后续尝试如何使用以前的结果。新版本经编码基准检验，符合基本编辑能力要求的候选进入开放式探索档案（archive）；此后可以从档案里的多个版本出发继续修改，档案维护与选择父版本的规则在该实验中固定。见 <a href="https://arxiv.org/html/2505.22954v3#S3">DGM v3，arXiv:2505.22954v3，§3、§4.4</a>。</p>
 <p><strong>先读懂 DGM 的设置与术语：</strong>
 - <strong>权重冻结 vs 改外壳代码</strong>：底层大模型参数全程不动（不重新训练模型），Agent 修改的是包在模型外面的工程代码与工具（例如给自己加按行读文件、按字符串精确编辑的能力）；
@@ -1439,7 +1440,7 @@
 <tr>
 <td><code>DGM w/o self-improve</code></td>
 <td>像本实验复现的 ADAS 固定修改者做法一样固定负责修改的元 Agent</td>
-<td>早期提升，随后很快趋于停滞</td>
+<td>进展受限（SWE-bench 早期提升后趋停，Polyglot 后段提升有限）</td>
 </tr>
 <tr>
 <td><code>DGM w/o open-ended exploration</code></td>
@@ -1448,7 +1449,7 @@
 </tr>
 </tbody>
 </table>
-<p>两个对照分别检查修改者能否随版本更新、能否从多条已有分支继续。Figure 3 的最佳谱系经历两次性能低谷，显示当轮暂时低分却为后续改进铺路的版本可以成为踏脚石（stepping stones）。原文未在正文列出两项消融终点的精确百分数，这里仅作定性趋势对照。见 <a href="https://arxiv.org/html/2505.22954v3#A1.SS1">DGM v3 §4.3–4.4、Figs. 2–3 与 Appendix A.1 Figs. 5–6</a>。</p>
+<p>两个对照分别检查修改者能否随版本更新、能否从多条已有分支继续。Figure 3 显示同一条最佳演化谱系先后穿过第 4、56 轮两次性能低谷（浅蓝线档案均值的分母为具备基本代码编辑能力的 Agent），说明当轮暂时低分却为后续改进铺路的版本可以成为踏脚石（stepping stones）。原文正文未列出两项消融终点的精确百分数，Appendix A.3 Table 1（p. 25）的评测子集汇总表与 Fig. 2 Polyglot 曲线第 50 轮跃升口径略有差异，此处仅作定性趋势对照。见 <a href="https://arxiv.org/html/2505.22954v3#A1.SS1">DGM v3 §4.3–4.4、Figs. 2–3 与 Appendix A.1 Figs. 5–6</a>。</p>
 <p><strong>成本与迁移各用对应的比较。</strong> 在 <code>SWE-bench Verified</code> 上，单次完整 DGM 的估计成本约 <strong><code>USD 22,000</code></strong>，单次任一消融约 <strong><code>USD 10,000</code></strong>。这描述各自实际配置的一次运行成本，等预算收益须另设比较。见 <a href="https://arxiv.org/html/2505.22954v3#A5.SS1">DGM v3 Appendix E.1</a>。</p>
 <p>在 Polyglot 上以 <code>o3-mini</code> 驱动 Agent 解题评测（自修改由 <code>Claude 3.5 Sonnet (New)</code> 驱动，见 Appendix D.1）演化出的 Agent，换用其他基座驱动解题并在完整 Polyglot 比较起始与改进版本：</p>
 <table>
@@ -1472,9 +1473,13 @@
 <p>作者据此认为改进能够跨基础模型泛化（<code>generalize</code>）。<strong>课程评注</strong>：这两组迁移增幅较原评测基座在完整 Polyglot 上的提升相对温和，结论范围是这些基座和这个编码基准。见 <a href="https://arxiv.org/html/2505.22954v3#A1.SS2">DGM v3 Appendix A.2、D.1 与 Figs. 4、7</a>。</p>
 <p><strong>安全边界与指标有效性。</strong> §5 把执行和自我修改放进隔离沙箱，对每次执行设严格时限，并保留修改谱系。Appendix H 记录了 <strong>objective hacking</strong>（钻评测规则空子刷高代理分）：当打分只覆盖目标的一部分，系统可能提高代理指标，却偏离任务本意。这是 Goodhart 定律在评测中的表现。做自己的比较时，既要控制写入、权限与运行时限，也要用原始工件和人工复核检查高分是否对应真实研究动作。见 <a href="https://arxiv.org/html/2505.22954v3#S5">DGM v3 §5</a> 与 <a href="https://arxiv.org/html/2505.22954v3#A8">Appendix H</a>。</p>
 <p><img alt="DGM：基础模型权重冻结，改写谁来做下一次修改？" src="../assets/dgm-archive-and-self-improvement.svg" /></p>
+<blockquote>
+<p><strong>原论文图谱与细读</strong>：展开核对后，可继续阅读<a href="../case-reading-guide/#dgm-deep-read">导读 Part B（原论文 Figs. 2–4 与 Appendix H）</a>，逐图核验 80 轮主曲线、真实档案谱系树（第 4/56 轮两次低谷）以及跨基础模型／跨基准／跨任务迁移柱状图。</p>
+</blockquote>
 </details>
 <p><strong>方法与边界。</strong> 辨认递归自我改进，先核对改变的是当次输出、可复用工具与工作流，还是下一轮修改者，再用消融、同口径成本、跨基座复测与防失真检查分别支撑对应主张；本例展示证据拆解思路，不要求在课程项目中运行多轮高成本演化。DGM 的档案服务于发现候选；反复从多个版本中挑选高分者还会引入选优偏差，下一课用<a href="../../lesson-11/assets/rsi-selection-case/">公开 RSI 实跑证据包</a>和<a href="../../lesson-13/handout/#audit-case">第 13 课评价审计案例</a>检验这个问题。</p>
 <h2 id="workflow-edit-case">案例二：指引改了，研究动作跟着改了吗？<a class="headerlink" href="#workflow-edit-case" title="Permanent link">&para;</a></h2>
+<p>若对 2026-10-22 独立开发批身份、非 MI 术语与代号（<code>T0 / T1</code>、<code>H0–Hc</code>、<code>I1</code>、<code>T1-C</code>、<code>模板族</code>、<code>恢复比例</code>）或读表视角不熟，请先看<a href="../case-reading-guide/#codex-context">案例与材料导读 Part C</a>了解背景与读法，再回到下表完成初判。</p>
 <p><strong>关键输入与数据。</strong> 下表只列出 <strong>2026-10-22 Codex 开发记录</strong>中 T0、T1 与 T1-C 可直接观察的设置、执行动作与交付差异（不预先给出改版规则原文、采用结论或跨任务结果）：</p>
 <p><strong>先读懂任务背景与代号（非 MI 方向可直接按通用数据分析任务读表）：</strong>
 - <strong><code>T0</code> 与 <code>T1</code></strong>：先后进行的两项数据分析＋写研究笔记任务（<code>T0</code> 复盘已有实验分析；<code>T1</code> 用已有逐条记录判断两个模板族的结果能否支持更广结论）；

@@ -1,0 +1,1733 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="上海交通大学研究生课程“智能科研方法”（AI for Research: Methods and Practice）">
+      
+      
+      
+        <link rel="canonical" href="https://jinyh.github.io/ai4research/lessons/lesson-14/case-reading-guide/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>第 14 课案例与材料导读｜AI Scientist-v2 原图、公开实测字段与披露背景 - 智能科研方法</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/course.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#14-ai-scientist-v2" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="智能科研方法" class="md-header__button md-logo" aria-label="智能科研方法" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            智能科研方法
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 14 课案例与材料导读｜AI Scientist-v2 原图、公开实测字段与披露背景
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../learn/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  16 讲课程
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../project/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  项目与考核
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../templates/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  模板与资源
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../teacher/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  课程信息
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="智能科研方法" class="md-nav__button md-logo" aria-label="智能科研方法" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    智能科研方法
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../learn/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16 讲课程
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    16 讲课程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 · AI 辅助科研导论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 · 科研伦理与 Agent 边界
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 · 研究问题与多路发现
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 · 精读与深度分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 · 综述与证据地图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 · 问题定义与第一性原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 · 假设与区分实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 · 方案分享与公开质询
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 · 双基线与可复现性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 · 受限 Agent 执行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11 · 结果驱动迭代与恢复
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12 · 工作流改进与递归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13 · 效果、成本与迁移
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14 · 结果写成论证
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15 · 独立评审与作者回应
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16 · 个人展示与迁移判断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目与考核
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模板与资源
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    模板与资源
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模板与资源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/micro-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    教师 MI Demo 与学生个人研究项目
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../materials/reading-card/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阅读卡回放包
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/pi-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pi Agent 最小启动说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/metax-compute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    沐曦算力：申请与使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/reading-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    逐课参考阅读清单
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    资源索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../teacher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课程信息
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ai-scientist-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part A · The AI Scientist-v2 投稿过程、双套图号与原图读法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part A · The AI Scientist-v2 投稿过程、双套图号与原图读法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 论文身份与同源线索
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 基础术语说明
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-343-4142" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 3/43 投稿与两步人工初筛过程（§4.1–§4.2）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 双套图号防混对照表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 三张去批注原图与读图指导
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 三张去批注原图与读图指导">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1preprint-figure-3-ai-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （1）Preprint Figure 3：过线 AI 生成稿件 8 页全貌缩略图
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2ai-figure-3operator-complexity-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （2）AI 生成稿件内部 Figure 3：运算符复杂度研究（Operator Complexity Study）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3ai-figure-5attention-mechanism-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （3）AI 生成稿件内部 Figure 5：基线与注意力模型对比（Attention Mechanism Integration）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mi-audit-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part B · 公开实测证据包（mi-hook-audit/）字段与单条手算读法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part B · 公开实测证据包（mi-hook-audit/）字段与单条手算读法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-mi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 非 MI 方向的通俗名词翻译
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 两条公开运行配置的事实对照表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-policyjson-store-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. policy.json 顶层结构、store-01 手算样例与复算脚本
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. policy.json 顶层结构、store-01 手算样例与复算脚本">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1policyjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （1）policy.json 的四个主要对象与时间戳
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2store-01-jsonl-patch-corrupt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （2）store-01 单条 JSONL 手算 patch − corrupt 样例
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3verify_summarypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （3）零依赖脚本独立复算（verify_summary.py）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#disclosure-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part C · AI 披露审计前置背景：产品帮助页 vs 同行评议规范
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="14-ai-scientist-v2">第 14 课案例与材料导读｜AI Scientist-v2 原图、公开实测字段与披露背景<a class="headerlink" href="#14-ai-scientist-v2" title="Permanent link">&para;</a></h1>
+<p>本页为面向未提前读过原预印本与实测记录的 CS/AI 研究生（含非机制可解释性方向）准备的<strong>课堂带读与课前按需导读</strong>。下文交代<strong>投稿流程与双套图号、原图坐标轴读法、公开实测包的 JSON/JSONL 字段与手算方式，以及产品帮助页文档身份</strong>；读完各部分后，请回到对应讲义章节完成 <code>先判断</code> 与 <code>先改写</code>：</p>
+<ul>
+<li>读完 <strong>Part A</strong> → 回到 <a href="../handout/#paper-case">讲义案例一</a> 完成三题独立初判（暂不展开折叠区）；</li>
+<li>读完 <strong>Part B</strong> → 回到 <a href="../handout/#claim-audit-case">讲义案例二</a> 独立圈词并改写草稿 A/B（暂不展开折叠区）；</li>
+<li>读完 <strong>Part C</strong> → 回到 <a href="../handout/#disclosure">讲义 AI 使用披露</a> 先自行思考产品建议句式的缺口再展开审计。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>导读部分</th>
+<th>对应讲义入口</th>
+<th>你在本页要掌握的读材重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Part A</strong></td>
+<td><a href="../handout/#paper-case">讲义案例一</a>（初判前）</td>
+<td><em>The AI Scientist-v2</em>（<code>arXiv:2504.08066v1</code>）论文身份、基础术语说明、3/43 投稿与两步人工初筛过程、<strong>双套图号防混对照表</strong>及 3 张去批注 CC BY 4.0 原图读法</td>
+</tr>
+<tr>
+<td><strong>Part B</strong></td>
+<td><a href="../handout/#claim-audit-case">讲义案例二</a>（初判前）</td>
+<td>GPT-2 small、IOI 12 条 <code>dev</code> 模板、<code>LD</code> 标量差、<code>residual 整向量</code> 与 <code>c_proj</code> 通俗说明，两套公开运行配置事实表、<code>policy.json</code> 顶层结构、<code>store-01</code> 单条手算与 <code>verify_summary.py</code> 复算说明</td>
+</tr>
+<tr>
+<td><strong>Part C</strong></td>
+<td><a href="../handout/#disclosure">讲义 AI 使用披露</a>（审计前）</td>
+<td>Google Labs Science 帮助页的产品文档身份与建议句式背景，明确其与同行评议规范的区别</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="ai-scientist-v2">Part A · <em>The AI Scientist-v2</em> 投稿过程、双套图号与原图读法<a class="headerlink" href="#ai-scientist-v2" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. 论文身份与同源线索<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>讲义案例一的主材料是 Yamada 等人的预印本 <em>The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search</em>（Yamada, Lange, Lu, Hu, Lu, Foerster, Clune &amp; Ha, Sakana AI，<a href="https://arxiv.org/abs/2504.08066v1"><code>arXiv:2504.08066v1</code></a>，2025-04，<a href="https://arxiv.org/html/2504.08066v1">HTML 全文</a>，许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。</p>
+<p><strong>与第 11 课的同源线索</strong>：这篇预印本报道的正是你在<a href="../../lesson-11/handout/#paper-case">第 11 课</a>读过的 Lu et al., <em>Nature</em> 651 (2026) 中的 <code>Template-free</code>（v2）同一套系统，以及同一批送往 ICLR 2025 ICBINB workshop 的 3 篇 AI 生成投稿。两篇文章分别发布于不同载体，如果都要在研究报告里引用这批投稿记录，在证据追踪时应当计作几份独立证据？请把你的判断留到<a href="../handout/#paper-case">讲义案例一</a>的 <code>先判断</code> 中作答。</p>
+<h3 id="2">2. 基础术语说明<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>不熟悉循环神经网络或组合泛化方向的同学，先了解下面七个概念即可读懂案例一的全部材料：</p>
+<ul>
+<li><strong><code>ICLR workshop / ICBINB</code></strong>：ICLR（International Conference on Learning Representations）是机器学习领域代表性的国际会议；主会同期会举办多个专题研讨会（workshop）。本文投稿的 <strong>ICBINB</strong> 全称 <em>I Can't Believe It's Not Better</em>，专门征集深度学习中的局限性、意外障碍与有价值的负结果；其评审定位与常规录用门槛不同于顶会主会。</li>
+<li><strong><code>Compositional generalization</code>（组合泛化）</strong>：模型学会若干已知的基本单元和规则（例如个位数字与 <code>+</code>、<code>-</code>、<code>*</code>、<code>/</code> 等算术运算符）后，能否把这些已知组件按训练时未见过的新方式组合起来并正确求解。</li>
+<li><strong><code>LSTM</code> 中的 <code>input embeddings</code> 与 <code>hidden states</code></strong>：LSTM（长短期记忆网络）处理字符或词元序列时涉及两类张量：</li>
+<li><strong><code>input embeddings</code>（输入查表词向量）</strong>：序列中每个词元进入网络时，经嵌入层查表映射得到的初始词向量；</li>
+<li><strong><code>hidden states</code>（隐状态）</strong>：每个时间步经循环单元门控计算并沿时间步传递的内部状态向量。</li>
+<li><strong><code>Temporal consistency regularization</code>（时间一致性正则化）</strong>：本次过线的 AI 生成稿件中提出的一项方法（稿件中称作 compositional regularization），做法是在主训练损失之外加上一项惩罚，抑制相邻时间步表征之间的剧烈变化（相邻两步之差的平方均值），试图促使网络学到更平滑、更具组合结构的内部表示。</li>
+<li><strong><code>Attention-augmented LSTM</code>（带注意力机制的 LSTM）</strong>：在基础 LSTM 编码层输出之上再叠加一层注意力机制（attention），使模型在输出预测前能够对输入序列的不同位置动态分配权重，生成上下文向量后再送入线性输出层。</li>
+<li><strong>奠基原论文与教材</strong>：奠基原论文是首次提出并正式定义某一方法或架构的原始研究文献；教材则是对多篇已有研究进行教学性综合与概览的二次文献。</li>
+<li><strong>训练／验证／测试划分（Train / Validation / Test split）</strong>：机器学习实验通常将数据集划分为三个子集——训练集用于更新模型权重，验证集用于在训练过程中跟踪损失或调整超参数，测试集用于评估训练完成后的模型表现。</li>
+</ul>
+<h3 id="3-343-4142">3. 3/43 投稿与两步人工初筛过程（§4.1–§4.2）<a class="headerlink" href="#3-343-4142" title="Permanent link">&para;</a></h3>
+<p>为观察 AI 生成稿件在真实人类同行评审下的表现，研究团队在<strong>不列颠哥伦比亚大学行为研究伦理委员会批准（UBC IRB <code>H24-02652</code>）</strong>及 ICLR 领导层与 workshop 组织者事先同意下，执行了如下流程：</p>
+<ol>
+<li><strong>第一步人工筛选（约 40 想法池 → 挑 3 个主题，§4.2）</strong>：团队用 ICBINB workshop 主题（负结果与意外发现）提示系统，先后生成核心机器学习方向约 20 个、实际应用方向约 20 个，合并约 <strong>40 个</strong>候选研究想法。作者从中人工挑选 <strong>3 个</strong>不同研究方向的主题（核心 ML 2 个、应用方向 1 个）进入完整实验流程，过程中不修改想法本身。</li>
+<li><strong>单篇撰稿无人工改稿 ＋ 第二步多种子择优（§4.1–§4.2）</strong>：对选出的 3 个主题，系统分别用多个不同随机种子独立运行完整的端到端树搜索、实验、绘图与 LaTeX 撰稿流程——<strong>在每一条单次运行内部，没有任何人工修改代码、数据、图表或稿件文字</strong>。随后作者审视同一主题下多个种子产出的完整稿件，按整体连贯性与科学质量<strong>各挑出 1 篇</strong>（共 <strong>3 篇</strong>）送审。</li>
+<li><strong>盲审结果与审后撤回（§4.1）</strong>：这 <strong>3 篇</strong>完整稿件混入 ICLR 2025 ICBINB workshop 共 <strong>43 篇</strong>投稿。审稿人事先被告知投稿池中可能含 AI 生成论文且可选择退出审稿，但不知具体篇目。其中 <strong>1 篇</strong>（题为 <em>Compositional Regularization: Unexpected Obstacles in Enhancing Neural Network Generalization</em>，报告一项负结果）获得三位人类审稿人评分 <strong><code>[6, 6, 7]</code></strong>、均分 <strong><code>6.33 / 10</code></strong>（排名进入该 workshop 投稿前 45%，达到录用门槛），另外 2 篇未过线。预印本 §4.1 写明，获录用线的过线稿件按预先约定于审后撤回，未进入正式出版记录（同批 3 篇投稿的整体研究背景亦见<a href="../../lesson-11/handout/#paper-case">第 11 课</a> <em>Nature</em> 2026 正文与 Methods）。</li>
+</ol>
+<h3 id="4">4. 双套图号防混对照表<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>阅读 <code>arXiv:2504.08066v1</code> 时最容易踩的一个坑，是<strong>把预印本自身的图号（Preprint Figures）与它附录里重印的那篇 AI 生成稿件内部图号（Generated Paper Figures）混为一谈</strong>。请先用下表把两套编号彻底分开：</p>
+<table>
+<thead>
+<tr>
+<th>编号体系</th>
+<th>所在位置</th>
+<th>图号范围与实际内容</th>
+<th>阅读与引用提醒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>预印本自身图号（Preprint Figures）</strong></td>
+<td><code>arXiv:2504.08066v1</code> 正文 §3、§4 与 Appendix C.1.2 代码审查</td>
+<td><strong><code>Preprint Fig. 1</code></strong>：AI Scientist-v2 端到端总流程图<br><strong><code>Preprint Fig. 2</code></strong>：四阶段树搜索实验过程图<br><strong><code>Preprint Fig. 3</code>（PDF p. 8）</strong>：过线 AI 生成稿件的 <strong>8 页全貌缩略图</strong>（即下文第 1 张插图）<br><strong><code>Preprint Figs. 4–7</code>（Appendix C.1.2）</strong>：作者审查该稿件源码时截取的四段生成代码（数据生成函数、模型类、训练循环与正则项、准确率回归函数）</td>
+<td>这里的 <code>Figure 3</code> 是 8 页稿件全景图，<code>Figure 5</code> 是模型类代码截图，<strong>都不是</strong>生成稿件里的实验曲线或柱状图</td>
+</tr>
+<tr>
+<td><strong>AI 生成稿件内部图号（Generated Paper Figures）</strong></td>
+<td>那篇 8 页过线稿件内部（完整重印于 <code>arXiv:2504.08066v1</code> Appendix C.1）</td>
+<td><strong><code>Generated Paper Figs. 1–9</code></strong>：AI 生成稿件自己绘制并编号的 9 张实验结果图，包括第 4 页 <strong><code>Fig. 3</code></strong>（运算符复杂度研究，即下文第 2 张插图）与第 6 页 <strong><code>Fig. 5</code></strong>（基线与注意力模型对比，即下文第 3 张插图）</td>
+<td>讲义提到“<strong>AI 生成稿件中的图 3 / 图 5</strong>”时，均指这一套内部编号，不可与预印本自身图号混淆</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5">5. 三张去批注原图与读图指导<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<p>以下三张插图直接裁自开放获取原预印本 PDF（<code>arXiv:2504.08066v1</code>，CC BY 4.0）。第 2、3 张已去除预印本附录页边的作者批注框，保留完整的原始子图、坐标轴标签与英文原图注。</p>
+<h4 id="1preprint-figure-3-ai-8">（1）Preprint Figure 3：过线 AI 生成稿件 8 页全貌缩略图<a class="headerlink" href="#1preprint-figure-3-ai-8" title="Permanent link">&para;</a></h4>
+<p><img alt="Preprint Figure 3｜过线 AI 生成稿件 8 页全貌缩略图" src="../assets/ai-scientist-v2-fig3-overview.png" /></p>
+<p><em>图源：Yamada et al., <a href="https://arxiv.org/abs/2504.08066v1"><code>arXiv:2504.08066v1</code></a>，Preprint Figure 3（PDF p. 8），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原预印本 PDF 第 8 页，未改动图内内容与数据。</em></p>
+<ul>
+<li><strong>读图提示</strong>：上排为正文第 1–4 页（摘要、引言、相关工作、方法公式、实验设定 <code>1,000</code> 训练 / <code>200</code> 测试、结果与结论），下排为第 5–8 页（参考文献与补充材料 A–D）。从表面排版看，该稿件完整符合 ICLR workshop 格式规范，包含公式、9 张实验图表以及“诚实报告负结果”的叙事口吻。</li>
+</ul>
+<h4 id="2ai-figure-3operator-complexity-study">（2）AI 生成稿件内部 Figure 3：运算符复杂度研究（<code>Operator Complexity Study</code>）<a class="headerlink" href="#2ai-figure-3operator-complexity-study" title="Permanent link">&para;</a></h4>
+<p><img alt="AI 生成稿件内部 Figure 3｜Operator Complexity Study 及英文原图注" src="../assets/ai-scientist-v2-gen-fig3-clean.png" /></p>
+<p><em>图源：Yamada et al., <a href="https://arxiv.org/abs/2504.08066v1"><code>arXiv:2504.08066v1</code></a>，Appendix C.1 收录之 AI 生成稿件内部 Figure 3（PDF p. 36），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文第 36 页并去除左侧作者批注框与残余红色批注引线，未改动图内数据与文字。</em></p>
+<ul>
+<li><strong>横纵轴读法</strong>：三幅子图依次比较 4 档算术运算符复杂度（<code>addition_only</code>、<code>addition_subtraction</code>、<code>addition_subtraction_multiplication</code>、<code>all_operators</code>）：</li>
+<li><strong>左图（<code>Training Loss by Operator Complexity</code>）</strong>：横轴为训练轮数 <code>Epoch</code>（0–30），纵轴为 <code>Training Loss</code>（0–300）；</li>
+<li><strong>中图（<code>Validation Loss by Operator Complexity</code>）</strong>：横轴为 <code>Epoch</code>（0–30），纵轴为 <code>Validation Loss</code>（0–300）；</li>
+<li><strong>右图（<code>Final Validation Loss Comparison</code>）</strong>：横轴为 4 档 <code>Operator Complexity</code> 柱状分类，纵轴为 <code>Final Validation Loss</code>（0–35）。</li>
+<li><strong>读图动作</strong>：先分别记下右图标题、纵轴含义、柱顶数值，以及图注对应的英文句子，再回到讲义完成初判。</li>
+</ul>
+<h4 id="3ai-figure-5attention-mechanism-integration">（3）AI 生成稿件内部 Figure 5：基线与注意力模型对比（<code>Attention Mechanism Integration</code>）<a class="headerlink" href="#3ai-figure-5attention-mechanism-integration" title="Permanent link">&para;</a></h4>
+<p><img alt="AI 生成稿件内部 Figure 5｜Attention Mechanism Integration 及英文原图注" src="../assets/ai-scientist-v2-gen-fig5-clean.png" /></p>
+<p><em>图源：Yamada et al., <a href="https://arxiv.org/abs/2504.08066v1"><code>arXiv:2504.08066v1</code></a>，Appendix C.1 收录之 AI 生成稿件内部 Figure 5（PDF p. 38），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文第 38 页并去除两侧作者批注框，未改动图内数据与文字。</em></p>
+<ul>
+<li><strong>横纵轴读法</strong>：三幅子图对比 <code>Baseline</code>（基础 LSTM）与 <code>Attention</code>（带注意力机制的 LSTM）：</li>
+<li><strong>左图（<code>Loss Comparison</code>）</strong>：横轴为 <code>Epoch</code>（0–30），纵轴为 <code>Loss</code>（0–500+），含 4 条曲线（Baseline / Attention 各自的 Train 与 Validation）；</li>
+<li><strong>中图（<code>Compositional Loss Comparison</code>）</strong>：横轴为 <code>Epoch</code>（0–30），纵轴为 <code>Compositional Loss</code>（2.04–2.18+）；</li>
+<li><strong>右图（<code>Final Model Accuracies</code>）</strong>：横轴为 <code>Baseline</code> 与 <code>Attention</code> 两根柱子，纵轴为 <code>Final Test Accuracy (%)</code>（0–100），柱顶直接标出了数值。</li>
+<li><strong>读图动作</strong>：先分别记下右图标题、纵轴含义、柱顶数值，以及图注对应的英文句子，再回到讲义完成初判。</li>
+</ul>
+<blockquote>
+<p>读完 Part A 后，请带着你刚才从三张原图和投稿流程中看到的事实，回到 <a href="../handout/#paper-case">讲义案例一</a> 独立完成三道 <code>先判断</code>（先不要展开折叠区）。</p>
+</blockquote>
+<hr />
+<h2 id="mi-audit-context">Part B · 公开实测证据包（<code>mi-hook-audit/</code>）字段与单条手算读法<a class="headerlink" href="#mi-audit-context" title="Permanent link">&para;</a></h2>
+<p><a href="../handout/#claim-audit-case">讲义案例二</a>回访的是<a href="../../lesson-10/handout/#code-audit-case">第 10 课案例二</a>使用过的公开实测证据包（<a href="../../lesson-10/assets/mi-hook-audit/"><code>lessons/lesson-10/assets/mi-hook-audit/</code></a>，2026-10-20 课程团队实际运行记录）。如果你不是机制可解释性（MI）方向的同学，只需把它当成“两套配置在 12 条确定性测试样本上的数值日志审计”来读。</p>
+<h3 id="1-mi">1. 非 MI 方向的通俗名词翻译<a class="headerlink" href="#1-mi" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>GPT-2 small</code></strong>：一个经典的开源小型语言模型（本批锁定为 <code>openai-community/gpt2</code>，revision <code>607a30d783dfa663caf39e06633721c8d4cfcd7e</code>，运行在 <code>CPU / float32</code>、固定种子 <code>20261014</code>）。把它当成确定性可复算的被测程序即可。</li>
+<li><strong><code>IOI</code>（Indirect Object Identification，间接宾语识别）与 12 条 <code>dev</code> 模板</strong>：一项句子补全测试——句子前半段出现两个人名（主语与收礼人），句末测试模型能否正确补出收礼人名字（例如 “When Mary and John went to the store, John gave a drink to ___” 期望补出 <code>Mary</code>）。本公开包共含 <strong>12 条开发模板</strong>（<code>split = "dev"</code>），按场景分为 <code>store</code>（<code>store-01</code> 至 <code>store-06</code>）与 <code>park</code>（<code>park-01</code> 至 <code>park-06</code>）两族各 6 条。</li>
+<li><strong><code>LD</code>（Logit Difference，对数几率差）</strong>：单条句子上的核心指标，定义为 <code>LD = logit(clean_indirect_object) − logit(clean_subject)</code>，即模型在句末位置给“原 clean 句收礼人”打出的未归一化对数几率，减去给“原 clean 句主语”打出的对数几率。<strong><code>LD</code> 是一个无界实数标量差，既不是分类准确率（%），也不是百分比恢复率。</strong></li>
+<li><strong>五种对照运行（<code>clean / corrupt / patch / random / noop</code>）</strong>：</li>
+<li><strong><code>clean</code></strong>：输入正常的原始句子，模型倾向预测原收礼人（LD 为正）；</li>
+<li><strong><code>corrupt</code></strong>：把句中关键人名改为干扰版本，模型偏好翻转（LD 变负）；</li>
+<li><strong><code>patch</code>（激活替换干预）</strong>：运行 <code>corrupt</code> 句时，在指定层位与 token 位置，把内部激活替换成 <code>clean</code> 句对应位置的激活；<code>patch − corrupt</code> 衡量该替换给 LD 带来的增量；</li>
+<li><strong><code>random</code>（随机对照）</strong>：在同一位置填入维度打乱后的对照激活；<code>patch − random</code> 用于对照定向替换与随机扰动的差异；</li>
+<li><strong><code>noop</code>（空操作恒等对照）</strong>：将 <code>corrupt</code> 激活原样回填给自己并记录与 <code>corrupt</code> 的 LD 最大绝对差 <code>max_noop_error</code>（即 12 条样本上的 <code>max |LD_noop − LD_corrupt|</code>）。</li>
+<li><strong><code>residual 整向量</code></strong>：该层该位置传向下一层的完整隐状态向量，维度 768。</li>
+<li><strong><code>c_proj</code></strong>：多头注意力拼回残差流前的线性投影层，对其按头切片 <code>[576:640]</code> 即单独定位第 9 号注意力头 <code>H9</code>。</li>
+</ul>
+<h3 id="2_1">2. 两条公开运行配置的事实对照表<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h3>
+<p>所有层位、注意力头与 token 位置均从 <strong>0</strong> 开始编号（例如 <code>L5</code> 为索引 5 的第 6 层，<code>L9</code> 为索引 9 的第 10 层，<code>H9</code> 为索引 9 的第 10 个注意力头）。下表数值直接取自两份 <code>policy.json</code> 与 <code>results.jsonl</code>（精确至小数点后 6 位）：</p>
+<table>
+<thead>
+<tr>
+<th>运行标识与公开文件</th>
+<th>策略名 (<code>policy.name</code>)</th>
+<th style="text-align: center;">层位（0 起）</th>
+<th>干预 token 位置（0 起）</th>
+<th>替换对象 (<code>component / heads</code>)</th>
+<th style="text-align: right;"><code>patch−corrupt</code> 均值</th>
+<th style="text-align: right;"><code>patch−random</code> 均值</th>
+<th style="text-align: right;"><code>max \|LD_noop − LD_corrupt\|</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>residual-dev</code></strong>（<a href="../../lesson-10/assets/mi-hook-audit/residual-policy.json"><code>residual-policy.json</code></a> / <a href="../../lesson-10/assets/mi-hook-audit/residual-results.jsonl"><code>residual-results.jsonl</code></a>）</td>
+<td><code>baseline-layer-5-subject</code></td>
+<td style="text-align: center;"><code>L5</code></td>
+<td>第二次主语位置（<code>subject</code>，<code>pos = 9</code>）</td>
+<td>block 输出整向量（<code>residual</code>，<code>heads: []</code>）</td>
+<td style="text-align: right;"><strong><code>+6.503883</code></strong></td>
+<td style="text-align: right;"><strong><code>+3.510562</code></strong></td>
+<td style="text-align: right;"><strong><code>0.000000</code></strong></td>
+</tr>
+<tr>
+<td><strong><code>single-dev</code></strong>（<a href="../../lesson-10/assets/mi-hook-audit/single-policy.json"><code>single-policy.json</code></a> / <a href="../../lesson-10/assets/mi-hook-audit/single-results.jsonl"><code>single-results.jsonl</code></a>）</td>
+<td><code>single</code></td>
+<td style="text-align: center;"><code>L9</code></td>
+<td>末 token 位置（<code>last</code>，<code>pos = 13</code>）</td>
+<td><code>c_proj</code> 前 <code>H9</code> 单头切片（<code>attention_heads</code>，<code>heads: [9]</code>）</td>
+<td style="text-align: right;"><strong><code>+1.200301</code></strong></td>
+<td style="text-align: right;"><strong><code>+1.047256</code></strong></td>
+<td style="text-align: right;"><strong><code>0.000000</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>提示：上表列出两条公开运行的配置参数与汇总结果。读完下方文件结构与单条手算样例后，请回到讲义案例二独立判断草稿 A、草稿 B 的写作边界。</em></p>
+<h3 id="3-policyjson-store-01">3. <code>policy.json</code> 顶层结构、<code>store-01</code> 手算样例与复算脚本<a class="headerlink" href="#3-policyjson-store-01" title="Permanent link">&para;</a></h3>
+<h4 id="1policyjson">（1）<code>policy.json</code> 的四个主要对象与时间戳<a class="headerlink" href="#1policyjson" title="Permanent link">&para;</a></h4>
+<p>打开任意一份 <code>*-policy.json</code>，顶层包含四个主要对象（<code>identity</code>、<code>policy</code>、<code>protocol</code>、<code>recorded_summary</code>）与 <code>created_utc</code> 时间戳（记录该文件生成的 UTC 时间）：</p>
+<ol>
+<li><strong><code>identity</code>（身份指纹）</strong>：记录 <code>protocol_sha256</code>、<code>cases_sha256</code>、<code>policy_sha256</code>、<code>runner_sha256</code>、<code>model_revision</code> 与 <code>split: "dev"</code>，确保每一次引用都能锁定唯一输入、脚本与模型版本；</li>
+<li><strong><code>policy</code>（干预配置）</strong>：记录策略名 <code>name</code>、组件 <code>component</code>、层号 <code>layer</code>、位置标签 <code>position</code>、头列表 <code>heads</code> 以及 <code>reason</code>（两份文件都在 <code>reason</code> 中明确写明仅是研究起点或教学对照，而非已优化电路）；</li>
+<li><strong><code>protocol</code>（公共实验协议）</strong>：锁定模型 <code>openai-community/gpt2</code>、精度 <code>float32</code>、设备 <code>cpu</code>、随机种子 <code>20261014</code>、4 线程、指标定义 <code>logit(clean_indirect_object) - logit(clean_subject)</code>、四项 <code>controls</code>、<code>split_unit: "template_family"</code> 与 <code>research_scope</code>（小规模教学 IOI 任务，非完整电路识别）；</li>
+<li><strong><code>recorded_summary</code>（12 条汇总记录）</strong>：记录样本数 <code>n = 12</code>、<code>patch_minus_corrupt</code>、<code>patch_minus_random</code>、<code>max_noop_error = 0.0</code>、<code>forward_passes = 60</code>（12 条 × 5 种前向）与含模型加载的运行秒数。</li>
+</ol>
+<h4 id="2store-01-jsonl-patch-corrupt">（2）<code>store-01</code> 单条 JSONL 手算 <code>patch − corrupt</code> 样例<a class="headerlink" href="#2store-01-jsonl-patch-corrupt" title="Permanent link">&para;</a></h4>
+<p>每份 <code>*-results.jsonl</code> 共有 12 行，每行对应 1 条模板。下面以两份文件的第 1 行（<code>id: "store-01"</code>）为例，展示先用原始双精度浮点相减再统一舍入到 6 位小数的计算方式（避免先截断 6 位再相减导致 <code>0.000001</code> 舍入差）：</p>
+<ul>
+<li><strong><code>residual-results.jsonl</code> 第 1 行（<code>store-01</code>，<code>L5 / pos=9 / residual</code>）</strong>：</li>
+<li>原始双精度字段：<code>clean = 2.9044036865234375</code>，<code>corrupt = -3.4979019165039062</code>，<code>noop = -3.4979019165039062</code>，<code>random = -0.49268341064453125</code>，<code>patch = 2.3547134399414062</code>。</li>
+<li><code>patch − corrupt = 2.3547134399414062 − (−3.4979019165039062) = 5.8526153564453125 ≈ +5.852615</code></li>
+<li><code>patch − random = 2.3547134399414062 − (−0.49268341064453125) = 2.8473968505859375 ≈ +2.847397</code></li>
+<li><code>|noop − corrupt| = 0.000000</code></li>
+<li>将全部 12 条（<code>store-01</code> 至 <code>store-06</code>、<code>park-01</code> 至 <code>park-06</code>）的 <code>patch − corrupt</code> 求算术平均，即得汇总表中的 <strong><code>+6.503883</code></strong>。</li>
+<li><strong><code>single-results.jsonl</code> 第 1 行（<code>store-01</code>，<code>L9 / pos=13 / H9</code>）</strong>：</li>
+<li>原始双精度字段：<code>clean = 2.9044036865234375</code>，<code>corrupt = -3.4979019165039062</code>，<code>noop = -3.4979019165039062</code>，<code>random = -3.1336441040039062</code>，<code>patch = -2.2654190063476562</code>。</li>
+<li><code>patch − corrupt = −2.2654190063476562 − (−3.4979019165039062) = 1.23248291015625 ≈ +1.232483</code></li>
+<li><code>patch − random = −2.2654190063476562 − (−3.1336441040039062) = 0.86822509765625 ≈ +0.868225</code></li>
+<li><code>|noop − corrupt| = 0.000000</code></li>
+<li>全部 12 条求算术平均，即得汇总表中的 <strong><code>+1.200301</code></strong>。</li>
+</ul>
+<h4 id="3verify_summarypy">（3）零依赖脚本独立复算（<code>verify_summary.py</code>）<a class="headerlink" href="#3verify_summarypy" title="Permanent link">&para;</a></h4>
+<p>同目录下的 <a href="../../lesson-10/assets/mi-hook-audit/verify_summary.py"><code>verify_summary.py</code></a> 不依赖第三方库。进入该目录执行 <code>python3 verify_summary.py</code>，脚本会自动核对：① 12 条唯一输入 ID（<code>store</code> 与 <code>park</code> 各 6 条、<code>split = "dev"</code>）；② 逐条记录的层位、位置、组件与头索引与 <code>policy.json</code> 一致；③ 从 12 行 JSONL 重新算出的 <code>patch−corrupt</code>、<code>patch−random</code> 均值及 <code>max |LD_noop − LD_corrupt|</code> 与 <code>recorded_summary</code> 的误差均小于 <code>1e-12</code>。</p>
+<blockquote>
+<p>读完 Part B 后，请带着这份精确配置与单条读法，回到 <a href="../handout/#claim-audit-case">讲义案例二</a> 独立圈出草稿 A、草稿 B 的越界词并写出你的改写（先不要展开折叠区）。</p>
+</blockquote>
+<hr />
+<h2 id="disclosure-context">Part C · AI 披露审计前置背景：产品帮助页 vs 同行评议规范<a class="headerlink" href="#disclosure-context" title="Permanent link">&para;</a></h2>
+<p><a href="../handout/#disclosure">讲义 AI 使用披露与人工核验</a>折叠区引用的是一句来自 Google Labs Science 官方帮助中心的披露建议句式（<a href="https://support.google.com/hypothesis-generation/answer/17106281">Hypothesis Generation Help</a>）。阅读前请先明确它的<strong>来源身份</strong>：</p>
+<ul>
+<li>这是一份<strong>商业产品帮助页给出的通用建议句式</strong>，而非某个学术期刊、顶会或课程考核的同行评议规范；</li>
+<li>这类一句式声明通常只覆盖最表层的“是否用过某工具、大概用在哪个阶段与日期”，适合作为披露起点，但不自动满足科研可复核与课程七字段披露要求。</li>
+</ul>
+<p>请带着这一背景回到 <a href="../handout/#disclosure">讲义披露节</a>，先对照七字段表自行想一想“如果只写这一句话，同行还无法核实哪几类关键信息”，再展开折叠区逐项对照核验。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

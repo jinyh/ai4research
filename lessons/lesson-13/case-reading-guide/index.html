@@ -1,0 +1,1793 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="上海交通大学研究生课程“智能科研方法”（AI for Research: Methods and Practice）">
+      
+      
+      
+        <link rel="canonical" href="https://jinyh.github.io/ai4research/lessons/lesson-13/case-reading-guide/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>第 13 课案例与材料导读｜AI Agents That Matter 与 RSI 固定候选池背景 - 智能科研方法</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/course.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#13-ai-agents-that-matter-rsi" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="智能科研方法" class="md-header__button md-logo" aria-label="智能科研方法" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            智能科研方法
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 13 课案例与材料导读｜AI Agents That Matter 与 RSI 固定候选池背景
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../learn/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  16 讲课程
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../project/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  项目与考核
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../templates/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  模板与资源
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../teacher/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  课程信息
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="智能科研方法" class="md-nav__button md-logo" aria-label="智能科研方法" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    智能科研方法
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../learn/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16 讲课程
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    16 讲课程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 · AI 辅助科研导论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 · 科研伦理与 Agent 边界
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 · 研究问题与多路发现
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 · 精读与深度分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 · 综述与证据地图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 · 问题定义与第一性原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 · 假设与区分实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 · 方案分享与公开质询
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 · 双基线与可复现性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 · 受限 Agent 执行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11 · 结果驱动迭代与恢复
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12 · 工作流改进与递归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13 · 效果、成本与迁移
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14 · 结果写成论证
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15 · 独立评审与作者回应
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16 · 个人展示与迁移判断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目与考核
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模板与资源
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    模板与资源
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模板与资源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/micro-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    教师 MI Demo 与学生个人研究项目
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../materials/reading-card/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阅读卡回放包
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/pi-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pi Agent 最小启动说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/metax-compute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    沐曦算力：申请与使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/reading-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    逐课参考阅读清单
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    资源索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../teacher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课程信息
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#agents-that-matter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part A · Kapoor et al. AI Agents That Matter 评测框架与任务设置
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part A · Kapoor et al. AI Agents That Matter 评测框架与任务设置">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 论文身份、代码仓库与评测定位
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-humaneval-164" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. HumanEval 164 题设置：两层测试、三类复杂框架与三种极简基线
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-pareto-convex-hull" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 读懂二维 Pareto 前沿与凸包（Convex Hull）直觉
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-hotpotqa-vs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. HotPotQA 多跳检索与“固定开发成本 vs 单次可变成本”
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. §5 四级泛化主张定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paper-figures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part B · 揭示后延伸：Table A1 / Table A3 数据重绘图与原文口径注记
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part B · 揭示后延伸：Table A1 / Table A3 数据重绘图与原文口径注记">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-humaneval-164-pareto-table-a1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. HumanEval 164 题二维 Pareto 前沿（依据 Table A1 重绘）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-hotpotqa-fig-2table-a3-appendix-b-fig-a6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. HotPotQA 成本拆分：严格区分 Fig. 2、Table A3 复算值与 Appendix B Fig. A6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-table-1-webarena-step-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 四级留出对照、Table 1 宽松分子口径、WebArena STeP 与 §6 不可复现问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rsi-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part C · 案例二前置背景：L09 Codex 整批总账与 RSI 固定候选池模拟设置
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part C · 案例二前置背景：L09 Codex 整批总账与 RSI 固定候选池模拟设置">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-l09-codex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 先回看 L09 Codex 整批总账与记账底线
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-bernoulli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 为什么案例二采用固定候选池 Bernoulli 模拟？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-c00" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 两个场景、父版本（C00） 与各阶段运行预算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-k" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 先读懂两项审计指标与“嵌套 K 共享”预告
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="13-ai-agents-that-matter-rsi">第 13 课案例与材料导读｜AI Agents That Matter 与 RSI 固定候选池背景<a class="headerlink" href="#13-ai-agents-that-matter-rsi" title="Permanent link">&para;</a></h1>
+<p>本页面向未提前读过原论文与实验包的 CS/AI 研究生，供课堂按需带读或课前按需自读（研究门课不新增课外必读）。本页先交代论文评测框架、任务设置与成本／留出概念，以及 L09 整批总账与 RSI 模拟协议，不提前给出实测结论；读完对应部分后，请回到讲义完成 <code>先判断</code>：</p>
+<ul>
+<li>读完 <strong>Part A</strong> → 回到<a href="../handout/#paper-case">讲义案例一</a>完成三道初判并展开分析；</li>
+<li>案例一揭示后再展开 <strong>Part B</strong>（原论文 Table A1 / Table A3 矢量重绘数据图、Fig. 2 与 Appendix B Fig. A6 区分、四级留出对照与原文口径注记）；</li>
+<li>读完 <strong>Part C</strong> → 回到<a href="../handout/#audit-case">讲义案例二</a>完成三道初判并展开审计。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>导读部分</th>
+<th>对应讲义入口</th>
+<th>本部分阅读重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Part A</strong></td>
+<td><a href="../handout/#paper-case">讲义案例一</a>（初判前）</td>
+<td>Kapoor et al. <em>AI Agents That Matter</em>（<code>arXiv:2407.01502v1</code> / <em>TMLR</em> 2025）评测定位、HumanEval 164 题与三类复杂框架 vs 三种极简基线、Pareto 凸包直觉、HotPotQA 固定 vs 可变成本定义，以及 §5 四级泛化主张定义</td>
+</tr>
+<tr>
+<td><strong>Part B</strong></td>
+<td><a href="../handout/#paper-case">讲义案例一</a>（揭示后折叠延伸）</td>
+<td>基于 Table A1 / Table A3 公开数值重绘的两张高清矢量数据图，厘清 Fig. 2 报告值与 Table A3 复算值、Appendix B Fig. A6 回本交点，并核对四级留出对象、Table 1 宽松分子口径、<code>HumanEval/83</code> 超时、WebArena STeP 与 §6 不可复现问题</td>
+</tr>
+<tr>
+<td><strong>Part C</strong></td>
+<td><a href="../handout/#audit-case">讲义案例二</a>（初判前）</td>
+<td>L09 Codex 整批总账与“未知严禁记 0”底线；课程 RSI 固定候选池 Bernoulli 模拟设置（场景 A vs 场景 B、<code>父版本 C00</code>、各阶段预算规则、两项指标定义与嵌套 <code>K</code> 共享预告）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="agents-that-matter">Part A · Kapoor et al. <em>AI Agents That Matter</em> 评测框架与任务设置<a class="headerlink" href="#agents-that-matter" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. 论文身份、代码仓库与评测定位<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>讲义案例一的主论文是 Kapoor, Stroebl, Siegel, Nadgir &amp; Narayanan 发表的 <em>AI Agents That Matter</em>（预印本固定版本 <a href="https://arxiv.org/abs/2407.01502v1"><code>arXiv:2407.01502v1</code></a>，2024-07；后正式发表于 <em>TMLR</em> 2025），配套开源评测仓库 <a href="https://github.com/benediktstroebl/agent-evals"><code>benediktstroebl/agent-evals</code></a> 采用 <strong>MIT 许可</strong>。</p>
+<p>读这篇论文前，先分清 <strong>§4 提出的一对区分——模型评测（Model evaluation）vs 下游评测（Downstream evaluation）</strong>：</p>
+<ul>
+<li><strong>模型评测</strong>：服务于模型开发者，目的是在控制训练算力等条件下，分辨架构改进或数据配比是否带来真实能力提升。这类评测通常希望分数跨时间稳定，不愿受 API 定价波动影响。</li>
+<li><strong>下游评测</strong>：服务于科研或工程落地时的<strong>选型与采用决策</strong>（“在我的任务上到底该用哪个模型或 Agent 工作流？”）。这里<strong>真实货币成本（USD）本身就是核心观测量</strong>——拿“活跃参数量”或“计算量代理”代替真实费用往往产生误导（例如论文 §4.1 用 NovelQA 长文档问答指出：把整本小说的所有问题一次性打包发给模型只适合模型评测；若拿该榜单指导逐题问答的下游选型，会大幅低估检索增强方案 RAG 相对长上下文模型的省钱优势）。</li>
+<li><strong>课程使用口径</strong>：论文记录的是 <strong>2024 年 4–5 月</strong> 的 API 价格与当时主流模型，本课用于学习二维成本–质量比较框架与留出审计方法，不作当下模型排名。</li>
+</ul>
+<h3 id="2-humaneval-164">2. HumanEval 164 题设置：两层测试、三类复杂框架与三种极简基线<a class="headerlink" href="#2-humaneval-164" title="Permanent link">&para;</a></h3>
+<p>在 §2.2–2.3 与 Appendix A.1 中，作者以代码生成基准 <strong>HumanEval</strong>（共 <strong>164 道</strong>函数级 Python 编程题）检验当时多个 <strong><code>SOTA</code></strong>（State of the Art，指当前公开最优方法）复杂多步 Agent 框架是否真的带来额外收益：</p>
+<ul>
+<li><strong>两层测试的分工</strong>：</li>
+<li><strong>示例测试（example tests）</strong>：随题目文档一起提供给 Agent，Agent 运行代码后可用它做自测反馈、决定是否重试或调试。原版 HumanEval 有 3 题未附带示例测试，作者采用 LDB 论文补齐并转成机器可读格式的完整 <strong>164 题</strong>版本。</li>
+<li><strong>隐藏评估测试（evaluation tests）</strong>：执行期对 Agent 不可见，仅在 Agent 交出最终解答后用于判定该题是否真正通过。</li>
+<li><strong>统一评测协议</strong>：每个配置在全部 164 题上完整跑 <strong>5 次</strong>，报告平均准确率与 164 题平均总推理费用（USD）。</li>
+<li><strong>同屏对照的两组系统</strong>：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>组别</th>
+<th>配置名称</th>
+<th>核心运行机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>复杂多步框架</strong></td>
+<td><strong><code>Reflexion</code></strong></td>
+<td>代码未通过示例测试时，生成自我反思文本并基于反思与内部自测重写实现</td>
+</tr>
+<tr>
+<td><strong>复杂多步框架</strong></td>
+<td><strong><code>LDB</code></strong></td>
+<td>先由生成模型写出初始代码，再调用调试模型按运行时执行轨迹逐行定位并修错（最多 10 轮）</td>
+</tr>
+<tr>
+<td><strong>复杂多步框架</strong></td>
+<td><strong><code>LATS</code></strong></td>
+<td>将代码生成、自我反思与内部单元测试组织成树搜索（多分支展开与回溯，调用次数远高于单轮生成）</td>
+</tr>
+<tr>
+<td><strong>极简对照基线</strong></td>
+<td><strong><code>Retry</code></strong></td>
+<td>无复杂 Agent 架构：若未通过题面示例测试，保持相同参数（温度 <code>0</code>）原样重跑，最多 <strong>5 次</strong>，一旦通过示例测试即停并交卷（注：温度 <code>0</code> 重跑仍可能产出不同代码，源于 GPU 浮点并行归约顺序与服务端推理的非完全确定性）</td>
+</tr>
+<tr>
+<td><strong>极简对照基线</strong></td>
+<td><strong><code>Warming</code></strong></td>
+<td>与 <code>Retry</code> 相同最多 <strong>5 次</strong>，但在重试中逐步调高采样温度（<code>0 → 0.3 → 0.5</code>），借随机性增加候选多样性</td>
+</tr>
+<tr>
+<td><strong>极简对照基线</strong></td>
+<td><strong><code>Escalation</code></strong></td>
+<td>从便宜小模型起步，仅当未通过题面示例测试时，才按成本递增顺序升级下一级模型（<code>Llama-3-8B → GPT-3.5 → Llama-3-70B → GPT-4</code>）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-pareto-convex-hull">3. 读懂二维 Pareto 前沿与凸包（Convex Hull）直觉<a class="headerlink" href="#3-pareto-convex-hull" title="Permanent link">&para;</a></h3>
+<p>只排“准确率排行榜”时，任何方案都可以靠堆更多重试与搜索次数换分数。论文把评价拉回<strong>二维平面</strong>：</p>
+<ul>
+<li><strong>横轴</strong>：164 题总推理成本（USD，常用对数刻度，<strong>越靠左越省钱</strong>）；</li>
+<li><strong>纵轴</strong>：5 次运行平均准确率（<strong>越靠上越准</strong>）。</li>
+<li><strong>Pareto 支配与前沿</strong>：如果存在另一配置 B，在准确率不低于 A 且成本低于 A（或同成本下准确率更高），就称 B 在二维意义上占优（支配）A；<strong>不被任何其他配置占优的集合</strong>构成 Pareto 前沿。</li>
+<li><strong>为什么前沿画成凸包折线（convex hull）？</strong> 假设前沿上有相邻的两个配置 A 和 B，那么对任意比例 <code>p</code>（<code>0 ≤ p ≤ 1</code>），总可以构造一个混合策略：以概率 <code>p</code> 调用 A、以概率 <code>1 - p</code> 调用 B，从而得到连线 AB 上任意一点的期望准确率与期望成本（在原始美元成本轴上为直线段，映射至对数横轴后呈光滑曲线）。因此，落在前沿下方（右下方）的配置，在成本–准确率权衡上不如前沿端点的随机混合。</li>
+</ul>
+<h3 id="4-hotpotqa-vs">4. HotPotQA 多跳检索与“固定开发成本 vs 单次可变成本”<a class="headerlink" href="#4-hotpotqa-vs" title="Permanent link">&para;</a></h3>
+<p>在 §3.1 中，作者以多跳检索问答 <strong>HotPotQA</strong>（依赖 ColBERTv2 从 2017 年 Wikipedia 段落库做两跳检索，<strong>按是否找齐全部所需支撑文档计分</strong>）演示“质量与成本联合优化”：</p>
+<ul>
+<li><strong>数据划分与模型</strong>：使用 <strong>100 题训练集</strong>进行优化／开发，在 <strong>200 题测试集</strong>上每配置运行 <strong>5 次</strong>取均值；底层模型分别测试 <strong><code>GPT-3.5</code></strong> 与 <strong><code>Llama-3-70B</code></strong>。</li>
+<li><strong>五种对照设计</strong>：</li>
+<li><code>Uncompiled</code>：只给基础任务提示，不加格式说明或示例；</li>
+<li><code>Formatting instructions only</code>：仅增加检索查询的输出格式指令；</li>
+<li><code>Few-shot</code>（DSPy 默认）：用全部 100 题筛选最多 8 条成功示例并附格式指令；</li>
+<li><code>Random Search</code>（DSPy 默认）：用 50 题搜集示例、50 题验证筛选最优组合；</li>
+<li><code>Joint optimization</code>（<strong><code>DSPy + Optuna</code> 联合优化</strong>）：同样按 50/50 划分训练与验证，用 Optuna 同时搜索各模块温度、示例数量、具体示例与是否加格式指令，在开发集上联合最大化准确率并最小化提示 token 成本，再从中选出开发集准确率最高者进入测试。</li>
+<li><strong>两笔必须拆开的成本账</strong>：</li>
+<li><strong>固定开发成本（fixed cost）</strong>：正式使用前，为搜索超参数、筛选 prompt 或优化工作流付出的一次性前期投入；</li>
+<li><strong>单次可变成本（variable cost）</strong>：工作流定版后，每执行一次任务随输入与输出 token 数量发生的运行费用。</li>
+</ul>
+<h3 id="5-5">5. §5 四级泛化主张定义<a class="headerlink" href="#5-5" title="Permanent link">&para;</a></h3>
+<p>许多 Agent 基准只有几百道题，测试集信息容易在开发阶段被直接写进提示词或特化规则里。论文 §5 按基准宣称的适用范围，将泛化主张划分为四个层级（各层留出要求与 17 个基准的审计结果见讲义折叠分析与本页 Part B）：</p>
+<table>
+<thead>
+<tr>
+<th>泛化层级</th>
+<th>主张含义</th>
+<th>典型场景示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>Distribution-specific</code>（特定分布）</strong></td>
+<td>仅面向固定单一任务且不考虑外部环境或输入分布漂移</td>
+<td>固定风格的小学数学应用题、格式稳定的封闭题库</td>
+</tr>
+<tr>
+<td><strong><code>Task-specific</code>（特定任务）</strong></td>
+<td>面向固定单一任务，但须应对真实部署中的输入、时间或界面变化</td>
+<td>订机票、电商下单、修复真实开源仓库 GitHub issue</td>
+</tr>
+<tr>
+<td><strong><code>Domain-general</code>（域内通用）</strong></td>
+<td>面向某一领域内事先未见过的各类任务</td>
+<td>通用网页浏览、通用命令行或软件工具调用</td>
+</tr>
+<tr>
+<td><strong><code>Fully general</code>（跨域通用）</strong></td>
+<td>同一 Agent 跨越不同领域完成异质任务</td>
+<td>同时胜任网页交互、代码工程与机器人控制</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>读完 Part A 后，请回到<a href="../handout/#paper-case">讲义案例一</a>对照三行审计简表，先独立写出全部三道 <code>先判断</code> 并展开折叠分析；随后再展开下方 <strong>Part B</strong> 核对数据图与原文细节注记。</p>
+</blockquote>
+<hr />
+<h2 id="paper-figures">Part B · 揭示后延伸：Table A1 / Table A3 数据重绘图与原文口径注记<a class="headerlink" href="#paper-figures" title="Permanent link">&para;</a></h2>
+<details>
+<summary>完成讲义案例一初判并展开分析后，点此展开 Table A1 / Table A3 数据图与原文细节注记</summary>
+<h3 id="1-humaneval-164-pareto-table-a1">1. HumanEval 164 题二维 Pareto 前沿（依据 Table A1 重绘）<a class="headerlink" href="#1-humaneval-164-pareto-table-a1" title="Permanent link">&para;</a></h3>
+<p><img alt="HumanEval 164 题准确率与对数总成本二维 Pareto 前沿（依据 Kapoor et al. Table A1 原创重绘）" src="../assets/kapoor-humaneval-pareto.svg" /></p>
+<p><em>图源与许可：课程依据 <code>arXiv:2407.01502v1</code> p. 20 Table A1 全部 13 个配置公开均值原创重绘（非原 PDF 裁剪；2024 年 4 月 API 价格，完整许可与来源见资产清单（未公开；请查对应公开来源））。</em></p>
+<p>读图核对四项要点：</p>
+<ol>
+<li><strong>凸包前沿由极简基线主导</strong>：绿色虚线前沿（按原始美元成本线性插值后映射至对数轴）连接 <code>GPT-3.5</code>（<code>73.9%</code>，<code>USD 0.05</code>）、<code>Escalation</code>（<code>85.0%</code>，<code>USD 0.27</code>）、<code>Warming (GPT-4)</code>（<code>93.2%</code>，<code>USD 2.45</code>）与 <code>LDB (GPT-4)*</code>（<code>93.3%</code>，<code>USD 6.36</code>，带 <code>*</code> 为原 LDB 论文未测、Kapoor 等人补测组合）。</li>
+<li><strong>两处成对反差</strong>：<code>Escalation</code>（<code>85.0%</code>，<code>USD 0.27</code>）准确率比 <code>LDB (GPT-3.5)</code>（<code>80.2%</code>，<code>USD 0.63</code>）高 <strong><code>4.8 个百分点</code></strong>，且成本不到其一半；<code>Warming (GPT-4)</code>（<code>93.2%</code>，<code>USD 2.45</code>）与高成本多步框架处于相近准确率区间，而 <code>Reflexion (GPT-4)</code>（<code>87.8%</code>，<code>USD 3.90</code>）与 <code>LDB (GPT-4)*</code>（<code>USD 6.36</code>）比 <code>Warming</code> 贵超 <strong>50%</strong>，<code>LATS (GPT-4)</code>（<code>88.0%</code>，<code>USD 134.50</code>）贵超 <strong>50 倍</strong>且准确率更低。</li>
+<li><strong>坐标轴与不确定性边界</strong>：本图横轴为对数刻度、纵轴为截断刻度（<code>72%–96.5%</code>）以清晰辨识局部密集点；完整 <code>0–100%</code> 纵轴与 5 次运行的 Student's t 95% 置信区间见原论文 Appendix A 的 Fig. A1 与 Fig. A2。</li>
+<li><strong><code>HumanEval/83</code> 5 小时超时口径（Appendix A.2，p. 22）</strong>：在作者使用 2023 年 6 月版本模型的稳健性复测中，<code>LATS (GPT-3.5)</code> 在 <strong><code>HumanEval/83</code></strong> 上运行超过 <strong>5 小时</strong>仍未停止；作者将该题记为错误，并将该题的耗时与成本从对应均值统计中剔除（同时指出 <code>HumanEval/83</code> 本来就是原 LATS 论文自选评测子集删掉的题目之一）。这再次说明单题极端长尾与删题口径足以扭曲汇总账目。</li>
+</ol>
+<h3 id="2-hotpotqa-fig-2table-a3-appendix-b-fig-a6">2. HotPotQA 成本拆分：严格区分 Fig. 2、Table A3 复算值与 Appendix B Fig. A6<a class="headerlink" href="#2-hotpotqa-fig-2table-a3-appendix-b-fig-a6" title="Permanent link">&para;</a></h3>
+<p><img alt="HotPotQA 单次可变成本（对应 Fig. 2）与计入固定成本后的累计总成本回本曲线（对应 Appendix B Fig. A6）" src="../assets/kapoor-hotpotqa-breakeven.svg" /></p>
+<p><em>图源与许可：课程依据 <code>arXiv:2407.01502v1</code> p. 23 Table A3 与 p. 25 Appendix B Fig. A6 公开数值原创重绘（非原 PDF 裁剪；200 题测试集、5 次均值、2024 年 5 月 API 价格，完整许可见资产清单（未公开；请查对应公开来源））。</em></p>
+<p>引用本案时，务必把论文两处图表与 Table A3 复算口径分清：</p>
+<table>
+<thead>
+<tr>
+<th>对应原图</th>
+<th>纵／横轴含义</th>
+<th>核心数字与复算核验口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>正文 Fig. 2</strong>（对应上图左栏 A）</td>
+<td><strong>单次可变成本</strong>（每 100 次任务 USD）vs 检索准确率（%）</td>
+<td>正文 §3.2 / Fig. 2 报告 <code>DSPy + Optuna</code> 联合优化将单次可变成本降低 <strong><code>53%</code>（<code>GPT-3.5</code>）与 <code>41%</code>（<code>Llama-3-70B</code>）</strong>。按 <strong>Table A3</strong>（p. 23，每 100 次推理美元均值）直接复算：相对 <code>DSPy random search</code>（<code>USD 0.376 → 0.174</code> / <code>USD 0.643 → 0.374</code>）降幅为 <strong><code>53.7%</code> / <code>41.8%</code></strong>；相对 <code>DSPy few-shot</code>（<code>USD 0.384 → 0.174</code> / <code>USD 0.661 → 0.374</code>）降幅为 <strong><code>54.7%</code> / <code>43.4%</code></strong></td>
+</tr>
+<tr>
+<td><strong>Appendix B Fig. A6</strong>（对应上图右栏 B）</td>
+<td><strong>累计总成本</strong>（前期固定优化费 ＋ <code>n</code> 次可变推理费）vs 累计任务推理次数 <code>n</code></td>
+<td>以 <code>DSPy few-shot</code>（固定费 <code>USD 0.029 / 0.028</code>）为基线、计入联合优化固定费（<code>USD 2.714 / 3.844</code>）后，<strong>Appendix B Fig. A6</strong>（p. 25）报告累计总成本回本交点为 <strong><code>1,275</code> 次（<code>GPT-3.5</code>）与 <code>1,332</code> 次（<code>Llama-3-70B</code>）</strong>（正文 §3.2 概括为约 <strong><code>1,350</code> 次</strong>；按 Table A3 舍入后的均值参数直算约为 <code>1,279 / 1,330</code> 次）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-table-1-webarena-step-6">3. 四级留出对照、Table 1 宽松分子口径、WebArena STeP 与 §6 不可复现问题<a class="headerlink" href="#3-table-1-webarena-step-6" title="Permanent link">&para;</a></h3>
+<p>论文 §5 提出核心原则：<strong>主张 Agent 能泛化到哪一层，留出测试集就必须设在哪一层</strong>。下表汇总四级留出对象、必要性与 17 个基准的审计比例：</p>
+<table>
+<thead>
+<tr>
+<th>泛化层级</th>
+<th>应留出的测试对象</th>
+<th>为什么这一层留出不可省</th>
+<th style="text-align: right;">Table 1 审计比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>Distribution-specific</code>（特定分布）</strong></td>
+<td><strong>同分布样本</strong>（in-distribution samples）</td>
+<td>防止直接背下或硬编码具体测试题</td>
+<td style="text-align: right;"><code>1/1</code></td>
+</tr>
+<tr>
+<td><strong><code>Task-specific</code>（特定任务）</strong></td>
+<td><strong>分布外样本</strong>（out-of-distribution samples，含时间或界面漂移）</td>
+<td>检验网页改版、输入格式微变时工作流是否立即失灵</td>
+<td style="text-align: right;"><code>3/6</code></td>
+</tr>
+<tr>
+<td><strong><code>Domain-general</code>（域内通用）</strong></td>
+<td><strong>新任务</strong>（held-out tasks）</td>
+<td>防止工作流只对已知题型写死特化规则，一换新任务就失效</td>
+<td style="text-align: right;"><code>1/8</code></td>
+</tr>
+<tr>
+<td><strong><code>Fully general</code>（跨域通用）</strong></td>
+<td><strong>新领域</strong>（held-out domains）</td>
+<td>检验能力是否真正跨领域迁移，而非对单一领域模板过拟合</td>
+<td style="text-align: right;"><code>0/2</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Table 1 的宽松分子口径（§5，p. 8）</strong>：作者说明分子采用了<strong>宽松口径</strong>——只要该基准<strong>已经拥有</strong>或<strong>作者明确表态计划增设</strong>对应层级的留出集即计入分子；即便如此，绝大多数基准仍缺乏相称留出集（其中 7 个既无留出集也未表态增设）。</li>
+<li><strong>WebArena STeP 案例——泛化脆弱性，切勿称作“作弊”（§5.1，pp. 8–9）</strong>：在 812 题 WebArena 榜单上，排名领先的 <strong>STeP</strong>（<code>35.8%</code>）针对基准中已知的固定任务硬编码了可组合策略（例如多道 Reddit 个人主页题直接取基础 URL 拼接 <code>/user/user_name</code>）。论文专门强调：<strong>STeP 开发者的工程目标（为先验已知的固定任务设计可组合策略）与基准开发者的目标正交，因此在自身目标下这一设计合乎逻辑，切勿贴上“作弊”标签</strong>；真正的问题在于 WebArena 未能模拟网站改版漂移（drift）或设置未见任务的留出集，使榜单高分掩盖了面向真实下游任务时的<strong>泛化脆弱性</strong>——一旦网页 URL 结构变化或换成新任务，硬编码策略就会大面积失效。</li>
+<li><strong>§6 不可复现的五类根因（pp. 10–11）</strong>：作者在复现 HumanEval 与 WebArena 时总结了五类常见障碍：① 基准评测脚本隐含特定 Agent 架构假设或自带 bug，迫使各团队自写互不可比的脚本；② 沿用为单轮 LLM 设计的基准（如 HumanEval 缺 3 题示例测试），导致部分论文删题、部分论文补题，却在榜单上直接并排比较；③ Agent 多次调用导致评测极其昂贵（如 SWE-bench 全量单跑动辄数千美元），鲜有多次重复与误差条，部分论文自报分数高于复现 5 次的最大值；④ 环境交互不满足“任务顺序无关”假设（如 WebArena 克隆 Reddit 存在发帖限流，连续评测同站点任务会抬高失败率）；⑤ 缺少标准化带来隐蔽实现与计分 bug（例如作者发现 LATS 与 STeP 均存在将部分未正确完成任务错标为正确的情形，并各自从基准中省略了 1 题与 8 题）。</li>
+</ul>
+</details>
+<hr />
+<h2 id="rsi-context">Part C · 案例二前置背景：L09 Codex 整批总账与 RSI 固定候选池模拟设置<a class="headerlink" href="#rsi-context" title="Permanent link">&para;</a></h2>
+<p><a href="../handout/#audit-case">讲义案例二</a>把视角从“单次调用省不省钱”推进到两个更深的问题：<strong>开发一整批候选的总账怎么记？</strong>以及<strong>所有候选都能零报错跑通时，反复选优本身会怎样扭曲可报告的证据？</strong></p>
+<h3 id="1-l09-codex">1. 先回看 L09 Codex 整批总账与记账底线<a class="headerlink" href="#1-l09-codex" title="Permanent link">&para;</a></h3>
+<p>在<a href="../../lesson-09/handout/#codex-case">第 9 课案例二</a>中，课程公开了 <strong>2026-10-22 Codex 重分析</strong>的真实开发用账：</p>
+<ul>
+<li><strong>研究调用小计</strong>：覆盖该批全部任务、候选版本与失败尝试，共消耗 <strong><code>≥ 294,128</code> 已知 token</strong>，另有 <strong><code>3</code> 次调用用量未知</strong>；</li>
+<li><strong>外围与组织开销</strong>：原审计另单独列示接入检查消耗 <strong><code>39,027</code> 已知 token</strong>，且外层组织会话用量同样未知；</li>
+<li><strong>两条硬记账纪律</strong>：</li>
+<li>最终被选中版本跑一次的开销，只是整批开发、试错与失败成本中的一小部分；</li>
+<li>任何因接口中断或日志缺失而未取得实际用量的调用，<strong>必须如实标为未知（<code>null</code>），严禁填成 <code>0</code></strong>——把未知写成 <code>0</code> 会直接虚构出偏低的总成本。</li>
+</ul>
+<h3 id="2-bernoulli">2. 为什么案例二采用固定候选池 Bernoulli 模拟？<a class="headerlink" href="#2-bernoulli" title="Permanent link">&para;</a></h3>
+<p>案例二使用的是课程公开发布的<a href="../../lesson-11/assets/rsi-selection-case/">递归自我改进（RSI）实跑包</a>（课程自建的可控合成 Bernoulli 模拟环境，用于拆解选择偏差，不代表真实 RSI 系统的外部迁移效果）。</p>
+<p>在真实科研或工程工作流里，研究者只能看到有限次试验后的观测分，无法直接观测每个候选的真实成功率，因此很难拆清“历史最高分里有多少是真实能力、有多少是多次挑优带来的随机乐观偏差”。可控 Bernoulli 模拟把每个候选抽象成一枚具有<strong>已知真实成功概率</strong>的二元试验（每次只记成功 <code>1</code> 或失败 <code>0</code>），使选优过程造成的偏差可被直接量化。</p>
+<h3 id="3-c00">3. 两个场景、<code>父版本（C00）</code> 与各阶段运行预算<a class="headerlink" href="#3-c00" title="Permanent link">&para;</a></h3>
+<p>固定候选池共包含 <strong>64 个候选</strong>，实验系统考察不同可见候选规模 <strong><code>K = 1, 4, 16, 64</code></strong>（非 MI 或非统计方向同学可把 <code>K</code> 直接理解为“你在开发期能看到并从中挑优的候选版本数量”）。其中 <strong><code>父版本</code>（<code>C00</code>）</strong> 是被当作改造起点的原始基线版本，在全部选择冻结后与各策略选出的候选并排接受独立最终评价，以便对照改进幅度。</p>
+<ul>
+<li><strong>场景 A（等质量池）</strong>：全部 64 个候选的真实成功率<strong>完全相同，都是 <code>0.65</code></strong>。因为彼此毫无真优劣，任何高出 <code>0.65</code> 的历史高分都纯粹来自有限次观测的随机波动。</li>
+<li><strong>场景 B（异质量池）</strong>：64 个候选的真实成功率<strong>等距分布在 <code>0.55–0.75</code></strong>。候选之间确有真差距，因此随着可见池 <code>K</code> 扩大，一方面可能把真值更高的候选纳入视野，另一方面在更多候选间靠带噪声的有限观测挑优也面临挑偏风险。</li>
+</ul>
+<p>各阶段记录的产生时机与预算规模如下：</p>
+<table>
+<thead>
+<tr>
+<th>环节与记录</th>
+<th>产生时机</th>
+<th>每候选观察次数与样本规模</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>历史选优</strong></td>
+<td>选优前已有历史观察</td>
+<td>每个候选已有 <strong>32 次</strong>历史二元观察（无新增验证预算），从中挑可见 <code>K</code> 个候选的历史均值最高者</td>
+</tr>
+<tr>
+<td><strong>均匀新增验证</strong></td>
+<td>选优时</td>
+<td>额外分配 <strong><code>32 × K</code> 次</strong>预算，均匀分给每个可见候选各 <strong>32 次</strong>，凭这批新增结果挑出候选</td>
+</tr>
+<tr>
+<td><strong>随机新增验证</strong></td>
+<td>选优时</td>
+<td>同样额外分配 <strong><code>32 × K</code> 次</strong>预算，随机分配给可见候选（次数允许不均；未分到观察者记为未知并排除排名），凭这批新增结果挑出候选</td>
+</tr>
+<tr>
+<td><strong>独立最终评价</strong></td>
+<td>全部选择冻结后</td>
+<td>对各策略选出的候选与<strong>父版本（<code>C00</code>）</strong>各独立运行 <strong>512 次</strong>（同一候选的最终评价记录按协议共享）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-k">4. 先读懂两项审计指标与“嵌套 <code>K</code> 共享”预告<a class="headerlink" href="#4-k" title="Permanent link">&para;</a></h3>
+<p>回到讲义做初判前，先记准两项指标的定义：</p>
+<ul>
+<li><strong>历史乐观偏差</strong> ＝ <code>选中者的历史均值 − 选中者的模拟真值</code>：衡量“拿来挑优的历史最高分，比这个候选的真实水平虚高了多少”。</li>
+<li><strong>参考选择损失</strong> ＝ <code>当前可见 K 池内的最佳真值 − 选中者的真值</code>：衡量“相对当前视野里本来能选到的最好候选，实际选差了多少”。</li>
+<li><strong>嵌套 <code>K</code> 共享预告（全成本核算关键）</strong>：在同一次实验重复内，较小的 <code>K</code> 池嵌套在较大的 <code>K</code> 池中，不同 <code>K</code> 与不同策略会共享一部分候选的历史观察与独立最终评价记录。因此，当你展开结果审计整批实际执行次数时，<strong>不能简单把 <code>K = 1, 4, 16, 64</code> 各行的单池预算直接相加</strong>，必须回到唯一执行记录做去重核算。</li>
+</ul>
+<blockquote>
+<p>读完 Part C 后，请回到<a href="../handout/#audit-case">讲义案例二</a>，对照协议表独立预测 <code>K</code> 从 <code>1</code> 增到 <code>64</code> 时各指标的走向并完成三道 <code>先判断</code>，再展开两张结果表、诊断图与全成本审计核对。</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

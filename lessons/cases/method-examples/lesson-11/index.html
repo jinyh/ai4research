@@ -1458,12 +1458,14 @@
 <p>先完成一条有状态的执行与恢复说明，并能复原三类记录。借用教师包时标记使用素材及回放身份，个人项目仍缺的运行入口或评价数据写入既有离场卡，课后补到本人项目。</p>
 <h2 id="selection-observation">固定池选优的历史观察<a class="headerlink" href="#selection-observation" title="Permanent link">&para;</a></h2>
 <p>身份：既有合成环境的实际CPU运行，原始数据与运行器保持原位。本段由方法讲义移入，未新增研究运行。</p>
+<div>
 <h3 id="_2">固定指标与选择误差<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>协议没有漂移，反复选优也可能使历史最佳分数过于乐观。<a href="../../../lesson-11/assets/rsi-selection-case/#validation-gate">RSI 实际 CPU 案例</a>在所有候选真实成功率均为 0.65 的条件下，历史选优 K=64 的平均乐观偏差为 0.1882，独立最终成功率为 0.6508；参考选择损失为零。数值来自合成环境实际运行，不是 Dream-RSI 或工业任务的表现。</p>
 <p>这里没有偷换指标、删除失败或越过预算。需要补上的约束是：声明选择反馈和最终评价的角色，冻结候选后再揭示最终证据，最终结果不得继续驱动本轮优化。独立均匀验证与等预算随机验证都参与候选选择，其结论仍由单列的最终评价检查。</p>
 <p>检查图表时分别回答：历史分数是否乐观？是否真的选错？哪份证据参与选择？资源是否相同？四个问题不能只用一条 Keep/Discard 记录代替。完整日志与固定指标使过程可追踪，独立最终评价支撑结论。系统短分析保留四约束与人工判断边界，完整比较材料仍为按需参考。</p>
 <p>理解这个现象可以先写“观察分数＝候选实际表现＋本次评价误差”。在许多候选中选择最大观察值，也会偏向有利误差。上面的同质候选没有真实优劣，历史分数升高仍可能只是选中了高估；异质候选则还需问是否真的选错。这个分解是教学解释，具体数值来自链接内的合成实验。</p>
 <p>方法依据：<a href="https://jmlr.org/papers/v11/cawley10a.html">Cawley &amp; Talbot (2010), On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation</a>，摘要与模型选择讨论。有限样本上的选择准则也可能被过拟合；本课将此用于解释 RSI 教学模拟，不把模拟数值外推到真实 Agent。</p>
+</div>
 <h2 id="systems">系统分析资料（按需查阅）<a class="headerlink" href="#systems" title="Permanent link">&para;</a></h2>
 <p>本节用第 12 课的 Agent Workflow 八部分框架拆解两类系统。<strong>它们是分析对象，不是结论外推的依据</strong>——分析目的是看清每个维度上"哪些已由系统处理、哪些仍需人工判断"，而不是断言"AI 已能自主科研"。</p>
 <h3 id="1_1">1. 两个分析对象<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h3>

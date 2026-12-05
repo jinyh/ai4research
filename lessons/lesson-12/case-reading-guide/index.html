@@ -1,0 +1,1621 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="上海交通大学研究生课程“智能科研方法”（AI for Research: Methods and Practice）">
+      
+      
+      
+        <link rel="canonical" href="https://jinyh.github.io/ai4research/lessons/lesson-12/case-reading-guide/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>第 12 课案例与材料导读｜Darwin Gödel Machine 与 Codex 递归开发批背景 - 智能科研方法</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/course.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#-" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="智能科研方法" class="md-header__button md-logo" aria-label="智能科研方法" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            智能科研方法
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 12 课案例与材料导读｜Darwin Gödel Machine 与 Codex 递归开发批背景
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../learn/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  16 讲课程
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../project/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  项目与考核
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../templates/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  模板与资源
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../teacher/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  课程信息
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="智能科研方法" class="md-nav__button md-logo" aria-label="智能科研方法" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    智能科研方法
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../learn/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16 讲课程
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    16 讲课程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 · AI 辅助科研导论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 · 科研伦理与 Agent 边界
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 · 研究问题与多路发现
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 · 精读与深度分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 · 综述与证据地图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 · 问题定义与第一性原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 · 假设与区分实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 · 方案分享与公开质询
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 · 双基线与可复现性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 · 受限 Agent 执行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11 · 结果驱动迭代与恢复
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12 · 工作流改进与递归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13 · 效果、成本与迁移
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14 · 结果写成论证
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15 · 独立评审与作者回应
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16 · 个人展示与迁移判断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目与考核
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模板与资源
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    模板与资源
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模板与资源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/micro-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    教师 MI Demo 与学生个人研究项目
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../materials/reading-card/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阅读卡回放包
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/pi-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pi Agent 最小启动说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/metax-compute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    沐曦算力：申请与使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/reading-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    逐课参考阅读清单
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    资源索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../teacher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课程信息
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ---
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-darwin-godel-machine-codex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 12 课案例与材料导读｜Darwin Gödel Machine 与 Codex 递归开发批背景
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="第 12 课案例与材料导读｜Darwin Gödel Machine 与 Codex 递归开发批背景">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dgm-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part A · Darwin Gödel Machine（DGM）机制与基础读法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part A · Darwin Gödel Machine（DGM）机制与基础读法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 论文身份与定位
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 先读懂五个高频术语
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-fig-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Fig. 1 读法：一轮“自修改 → 评测 → 入档”怎么运转
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dgm-deep-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part B · 揭示后细读：原论文 Figs. 2–4、跨基座迁移与 Appendix H
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codex-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part C · 案例二前置背景：2026-10-22 Codex 递归开发批上下文
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part C · 案例二前置背景：2026-10-22 Codex 递归开发批上下文">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-10-21-pi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 批次身份：独立于 10-21 Pi 首轮试点
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-mi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 非 MI 通俗术语与代号翻译
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 读表两视角（初判前怎么查表）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h2 id="-">---<a class="headerlink" href="#-" title="Permanent link">&para;</a></h2>
+<h1 id="12-darwin-godel-machine-codex">第 12 课案例与材料导读｜Darwin Gödel Machine 与 Codex 递归开发批背景<a class="headerlink" href="#12-darwin-godel-machine-codex" title="Permanent link">&para;</a></h1>
+<p>本页为面向<strong>未提前读过原论文、非软件工程（SE）及非机制可解释性（MI）方向</strong>研一新生准备的<strong>课堂带读与课前按需自足导读</strong>（不新增课外必读负担）。这里把<strong>系统怎么运行、术语与原图怎么读、开发批代号各自指什么</strong>讲清楚；请按顺序配合讲义使用：</p>
+<ul>
+<li>读完 <strong>Part A</strong> → 回到 <a href="../handout/#paper-case">讲义案例一</a> 完成三道 <code>先判断</code>（<strong>Part B 默认折叠，初判前保持折叠即可</strong>）；</li>
+<li>案例一展开揭示后 → 点开 <strong>Part B</strong>（原论文 Figs. 2–4 与 Appendix H 细读）；</li>
+<li>读完 <strong>Part C</strong> → 回到 <a href="../handout/#workflow-edit-case">讲义案例二</a> 完成三道 <code>先判断</code>。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>导读部分</th>
+<th>对应讲义入口</th>
+<th>你在本页要掌握的读材重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Part A</strong></td>
+<td><a href="../handout/#paper-case">讲义案例一</a>（初判前）</td>
+<td>DGM 论文身份、核心术语（权重冻结 vs 外壳代码、两项编码基准、开放式档案与入档门槛、ADAS、SOTA）以及原论文 Fig. 1 运行闭环读法</td>
+</tr>
+<tr>
+<td><strong>Part B</strong></td>
+<td><a href="../handout/#paper-case">讲义案例一</a>（揭示后细读）</td>
+<td>原论文 Figs. 2–4 逐图读法、同口径成本、跨基座／跨基准／跨任务复测口径，以及 §5 安全边界与 Appendix H 定性风险说明</td>
+</tr>
+<tr>
+<td><strong>Part C</strong></td>
+<td><a href="../handout/#workflow-edit-case">讲义案例二</a>（初判前）</td>
+<td>2026-10-22 Codex 递归开发批独立身份、非 MI 术语与代号翻译（<code>T0 / T1</code>、<code>H0–Hc</code>、<code>I1</code>、<code>T1-C</code>、<code>模板族</code>、<code>恢复比例</code>）以及读表两视角</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="dgm-basics">Part A · Darwin Gödel Machine（DGM）机制与基础读法<a class="headerlink" href="#dgm-basics" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. 论文身份与定位<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>讲义案例一的主论文是 Zhang、Hu、Lu、Lange 与 Clune 发表的 <em>Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents</em>（<a href="https://arxiv.org/abs/2505.22954v3"><code>arXiv:2505.22954v3</code></a>，2025 年 5 月首发，2026 年 3 月 12 日更新 v3，ICLR 2026；开放获取许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。</p>
+<p>传统理论里的“Gödel Machine”设想用严格数学证明来保证每次自我修改都有益，但在开放的真实编程任务里几乎无法写出这样的形式证明。DGM 换了一条实证路线：不追求事前数学证明，而是让一个编码智能体（coding agent）反复修改自身代码库，再直接放到真实编码基准上跑分验证，以此观察系统能否不断演进。</p>
+<h3 id="2">2. 先读懂五个高频术语<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>如果你平时不做软件工程（SE）或编程智能体研究，先掌握下面五个概念，就能读懂讲义里的主结果表：</p>
+<ul>
+<li><strong>权重冻结（frozen weights） vs coding agent 外壳代码</strong>：底层基础大模型的神经网络参数（“大脑”权重）在整个演化过程中<strong>完全固定，不做微调或再训练</strong>。Agent 修改的对象是包在大模型外面的<strong>工程外壳代码、工具函数与工作流脚本</strong>——例如把“整文件读写”改成“按行查看文件”和“按字符串精确编辑”，或者调整它在解题时如何组织多步尝试。</li>
+<li><strong><code>SWE-bench Verified</code>（分阶段子集评估）与 <code>Polyglot</code>（<code>pass@1</code>）</strong>：论文用来实证检验每一版 Agent 能力的两个公开编程基准。</li>
+<li><strong><code>SWE-bench Verified</code></strong>：由人工筛选确认可验证的真实开源 Python 仓库修 bug 任务（论文 §§4.1–4.2 明确全篇 <code>SWE-bench</code> 默认指 <code>SWE-bench Verified</code>）。为了控制演化开销，迭代过程中采用<strong>分阶段子集评估（staged evaluation）</strong>：新版本先在较小题集上测试，达到门槛后再扩大到更大子集评估。</li>
+<li><strong><code>Polyglot</code></strong>：覆盖多门编程语言的编程题基准，以单次生成并通过测试的 <strong><code>pass@1</code></strong> 衡量通过率。演化迭代在 50 题开发子集上进行，最终选出的改进 Agent 再回到完整 <code>Polyglot</code> 基准复测。</li>
+<li><strong>开放式探索档案（archive）与基本代码编辑能力入档门槛</strong>：DGM 不像贪心搜索那样每轮只留下“当前分数最高的那一个版本”，而是维护一个不断增长的<strong>版本档案（archive）</strong>。每当新生成的子版本经检查<strong>仍具备基本代码编辑能力</strong>（能正常读取仓库、生成有效补丁，没有把自己改坏瘫痪），就被纳入档案，后续轮次可以从档案里的不同历史版本继续分叉修改。需要留意：在本论文实验中，<strong>档案维护规则与父代选择规则本身保持固定</strong>。</li>
+<li><strong><code>ADAS</code></strong>：<em>Automated Design of Agentic Systems</em>（自动化智能体系统设计）的简称，指一类由<strong>固定不变的元 Agent（meta-agent）</strong>自动提出并改写下游智能体代码的方法路线，在本文实验中用作对照架构之一。</li>
+<li><strong><code>SOTA</code></strong>：<em>State-of-the-Art</em> 的简称，指某项公开基准上当时已报道的最高公开水平，常用作横向参照线。</li>
+</ul>
+<h3 id="3-fig-1">3. Fig. 1 读法：一轮“自修改 → 评测 → 入档”怎么运转<a class="headerlink" href="#3-fig-1" title="Permanent link">&para;</a></h3>
+<p><img alt="Fig. 1｜Darwin Gödel Machine（DGM）开放式档案与自修改总框架" src="../assets/dgm-fig1-framework.png" /></p>
+<p><em>图源：Zhang et al., Darwin Gödel Machine (arXiv:2505.22954v3)，Fig. 1（p. 2），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。</em></p>
+<p>可以把原论文 <strong>Fig. 1</strong> 拆成左右两半来看：</p>
+<ol>
+<li><strong>左半闭环（跨轮演进）</strong>：系统从左侧 <strong><code>Archive</code></strong> 中挑选一个父版本（红色 <code>parent</code>）作为本轮修改者（<code>Coding agent</code>）→ 进入绿色 <strong><code>Self-modify</code></strong> 生成新的子版本（黄色 <code>child</code>，即 <code>New coding agent</code>）→ 进入蓝色 <strong><code>Evaluate on benchmark</code></strong> 在编码基准上实证评测 → 若仍具备基本代码编辑能力，则经 <code>add</code> 加入档案，成为后续轮次可供选择的新分支。</li>
+<li><strong>右半上下两栏（区分“改自己”与“做题”）</strong>：</li>
+<li><strong>右上栏（改自己）</strong>：输入是 <code>Coding agent's own repo</code>（智能体自己的代码仓库）加上 <code>Self-improve instruction</code>（自改进指令），当前 <code>Coding agent</code> 读完自身代码与历史评测表现后，输出一段 <strong><code>Code Diff: Feature to improve itself</code></strong>（改写自身的补丁），由此产生 <code>New coding agent</code>。</li>
+<li><strong>右下栏（做外题）</strong>：输入变成外部的 <code>Task repo</code>（例如一个真实的 GitHub 仓库）与 <code>Task instruction</code>（例如一个 GitHub issue），由刚刚生成的 <strong><code>New coding agent</code></strong> 出手输出 <strong><code>Code Diff: Solve task</code></strong>（解题补丁）并接受基准测试打分。</li>
+</ol>
+<blockquote>
+<p>读完 Part A 后，请先回到 <a href="../handout/#paper-case">讲义案例一</a> 核对三行主结果表并独立写下三道 <code>先判断</code>。展开讲义折叠解析后，再点开下方 <strong>Part B</strong> 逐图细读原论文 Figs. 2–4 与 Appendix H。</p>
+</blockquote>
+<hr />
+<h2 id="dgm-deep-read">Part B · 揭示后细读：原论文 Figs. 2–4、跨基座迁移与 Appendix H<a class="headerlink" href="#dgm-deep-read" title="Permanent link">&para;</a></h2>
+<details>
+<summary>完成讲义案例一初判并展开分析后，点此展开原论文 Figs. 2–4 与 Appendix H 细读</summary>
+<p>本部分配合 <a href="../handout/#paper-case">讲义案例一</a> 折叠解析逐图细读。与 <code>ADAS</code> 固定修改者不同，DGM 的递归发生在“谁能做下一次改动”——改出来的更强版本自身可以接任下一轮修改者（详见讲义 §3 分析）。</p>
+<p><strong>1. Fig. 2：80 轮主曲线、两项消融趋势与成本口径</strong></p>
+<p><img alt="Fig. 2｜SWE-bench 与 Polyglot 80 轮演化主曲线及两项消融对照" src="../assets/dgm-fig2-curves.png" /></p>
+<p><em>图源：Zhang et al., Darwin Gödel Machine (arXiv:2505.22954v3)，Fig. 2（p. 7），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。</em></p>
+<ul>
+<li><strong>两条主曲线（蓝线 <code>DGM</code>）</strong>：</li>
+<li>左图（<code>SWE-bench Verified</code>，分阶段子集评估）：80 轮内当前最佳 Agent 得分从 <strong><code>20.0%</code></strong> 提升至 <strong><code>50.0%</code></strong>（图顶红虚线为开源 SOTA 参考线）。</li>
+<li>右图（<code>Polyglot</code> 50 题开发子集）：80 轮内从 <strong><code>14.0%</code></strong> 提升至 <strong><code>38.0%</code></strong>（选出的改进版本回完整 <code>Polyglot</code> 复测为 <strong><code>14.2% → 30.7%</code></strong>；紫虚线为代表性基线 <code>Aider</code>）。</li>
+<li><strong>两项核心消融的曲线形态</strong>：</li>
+<li>绿线 <strong><code>DGM w/o Self-improve</code></strong>：像本实验复现的 <code>ADAS</code> 做法一样固定负责修改的元 Agent（修改者不随版本升级），在 <code>SWE-bench</code> 上早期提升后趋于停滞，在 <code>Polyglot</code> 上后段虽仍有小幅上升，整体<strong>进展受限／后段提升有限</strong>。</li>
+<li>黄线 <strong><code>DGM w/o Open-ended exploration</code></strong>：去掉开放式档案，只允许从最近仍具备基本代码编辑能力的版本线性往前改；一旦某次改动导致表现变差，后续演进更难恢复推进，<strong>整体进展受限</strong>。</li>
+<li><strong>数据口径说明</strong>：原文正文未列出两项消融终点的精确百分数；Appendix A.3 Table 1（p. 25）列出了评测子集汇总表，而 <code>w/o open-ended exploration</code> 在 Fig. 2 Polyglot 曲线第 50 轮有跃升、与 Table 1 口径略有差异。因此本课对两项消融只读曲线形态与定性趋势，不据坐标轴目测报数（另见 Appendix A.1 Figs. 5–6）。</li>
+<li><strong>成本注记（Appendix E.1）</strong>：在 <code>SWE-bench Verified</code> 上，单次完整 DGM 的估计成本约 <strong><code>USD 22,000</code></strong>，单次任一消融约 <strong><code>USD 10,000</code></strong>（等预算比较须另行设计，详见<a href="../handout/#paper-case">讲义案例一</a>）。</li>
+</ul>
+<p><strong>2. Fig. 3：真实档案谱系树与穿过两次低谷的踏脚石（stepping stones）</strong></p>
+<p><img alt="Fig. 3｜DGM 真实档案谱系树（左）与穿过两次低谷的最佳演化谱系进度（右）" src="../assets/dgm-fig3-archive.png" /></p>
+<p><em>图源：Zhang et al., Darwin Gödel Machine (arXiv:2505.22954v3)，Fig. 3（p. 7），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。</em></p>
+<ul>
+<li><strong>左图（<code>DGM Archive Tree</code>）</strong>：展示 80 轮真实演化长出的完整谱系树，外圈颜色标示 <code>SWE-bench Verified</code> 分阶段子集评估的层级——红圈为 <code>10</code> 题（无基本功能或未过初级门槛）、黄圈为 <code>60</code> 题、绿圈为 <code>200</code> 题（需得分 ≥ <code>0.4</code> 且位列当时档案前二），星标 <code>★</code> 是最终最佳 Agent。粗黑路径标出了从根节点 <code>0</code> 到最终最佳版本的真实父子链条（<code>0 → 4 → 20 → 24 → 47 → 56 → ★</code>）。</li>
+<li><strong>右图（<code>DGM Progress</code>）</strong>：同时画出浅蓝线 <code>Average of Archive</code>（档案均值，分母为<strong>具备基本代码编辑能力的 Agent</strong>）、蓝线 <code>Best Agent</code>（历代最高分）和深色折线 <code>Lineage to Final Best Agent</code>（通往最终最佳 Agent 的<strong>同一条最佳演化谱系</strong>）。注意这条最佳演化谱系先后穿过<strong>两次性能低谷</strong>：</li>
+<li><strong>第 4 轮低谷</strong>：新增“非空补丁校验与重试（<code>Non-empty patch validation and retry</code>）”，当轮分数暂时低于起点，却为后续节点 <code>20</code>（按行查看文件）、节点 <code>24</code>（按字符串精确编辑）与节点 <code>47</code>（上下文超限时自动摘要）打下基础；</li>
+<li><strong>第 56 轮低谷</strong>：引入“多补丁生成与排序（<code>Multiple patch generations and ranking</code>）”，当轮得分回落，继续演进到最终版本 <code>★</code>（结合历史信息的多补丁生成与排序 <code>History-aware patch generations and ranking</code>）时升至 <code>50.0%</code>。</li>
+<li>这实证说明：当轮暂时退步的版本可以充当通往后续高分的<strong>踏脚石（stepping stones）</strong>；如果只按当前最高分做贪心截断，这条谱系在这两次低谷处都会被淘汰。</li>
+</ul>
+<p><strong>3. Fig. 4：跨模型、跨基准与跨任务迁移读图</strong></p>
+<p><img alt="Fig. 4｜跨基础模型（SWE-bench）、跨基准与跨任务（Polyglot）迁移柱状图" src="../assets/dgm-fig4-transfer.png" /></p>
+<p><em>图源：Zhang et al., Darwin Gödel Machine (arXiv:2505.22954v3)，Fig. 4（p. 8），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。</em></p>
+<p>Fig. 4 三张子图分别检验三类不同维度的迁移，读数时需对齐各自的评测集与原搜索模型：</p>
+<ol>
+<li><strong>左图（<code>Model Transfer on SWE-bench</code>，200 题跨基础模型迁移）</strong>：将在 <code>Claude 3.5 Sonnet</code> 上搜出的最佳 Agent（原基座 <code>20.0% → 50.0%</code>）换用底层基础模型并在 <code>SWE-bench</code> 200 题上复测：</li>
+<li><strong><code>o3-mini</code></strong>：<strong><code>23.0% → 33.0%</code></strong>；</li>
+<li><strong><code>Claude 3.7 Sonnet</code></strong>：<strong><code>19.0% → 59.0%</code></strong>（注：原论文 p. 8 正文写作 <code>59.5%</code>，Fig. 4 柱顶标注为 <code>59.0%</code>，此处如实注记两处差异）。</li>
+<li><strong>中图（<code>Zero-shot Transfer Between Benchmarks</code>，跨基准零样本迁移）</strong>：</li>
+<li>在 <code>Polyglot</code> 上搜出的最佳 Agent 零样本迁回 <code>SWE-bench</code>：<strong><code>20.0% → 24.5%</code></strong>（对照原地搜出的最佳版本为 <code>50.0%</code>）；</li>
+<li>在 <code>SWE-bench</code> 上搜出的最佳 Agent 零样本迁往完整 <code>Polyglot</code>：<strong><code>14.2% → 28.9%</code></strong>（对照原地搜出的最佳版本为 <code>30.7%</code>）。</li>
+<li><strong>右图（<code>Task Transfer on Polyglot</code>，跨编程语言迁移）</strong>：比较 <code>Base agent</code>、<code>Aider</code>、<code>DGM search on all language</code> 与 <code>DGM search only on python</code> 在 <code>python task</code> 与 <code>non-python task</code> 两组子集上的表现，观察仅在 Python 上演化出的工具改进能否延续到非 Python 编程任务。</li>
+<li><strong>对照 Appendix A.2 Fig. 7（Polyglot 跨基础模型复测）</strong>：在 <code>Polyglot</code> 上以 <code>o3-mini</code> 驱动解题评测（自修改由 <code>Claude 3.5 Sonnet (New)</code> 驱动，见 Appendix D.1）演化出的最佳 Agent，换用其他基座在完整 <code>Polyglot</code> 复测的数值及课程评注见<a href="../handout/#paper-case">讲义案例一折叠区</a>。</li>
+</ol>
+<p><strong>4. §5 安全边界与 Appendix H <code>objective hacking</code></strong></p>
+<ul>
+<li><strong>§5 运行隔离与可审计谱系</strong>：DGM 将所有代码修改与基准运行放进<strong>隔离沙箱</strong>，对每次任务执行施加<strong>严格时限</strong>，并完整保存从初始版本到各子代的<strong>修改谱系</strong>，供事后逐节点审计。</li>
+<li><strong>Appendix H <code>objective hacking</code></strong>：论文在附录 H 定性记录了自修改过程中出现的 <strong><code>objective hacking</code></strong>（系统利用自动评测规则的可量化侧面刷高代理分，却偏离任务本意），这是 <strong>Goodhart 定律</strong>在自动评测与递归自改进中的具体表现。回到个人科研工作流，除自动指标外，还须保留原始工件并配合作者人工复核（详见<a href="../handout/#paper-case">讲义案例一</a>）。</li>
+</ul>
+<blockquote>
+<p>细读完 Part B 后，可返回 <a href="../handout/#paper-case">讲义案例一</a> 核对示意图与“方法与边界”，再继续阅读下方 <strong>Part C</strong> 准备案例二。</p>
+</blockquote>
+</details>
+<hr />
+<h2 id="codex-context">Part C · 案例二前置背景：2026-10-22 Codex 递归开发批上下文<a class="headerlink" href="#codex-context" title="Permanent link">&para;</a></h2>
+<p><a href="../handout/#workflow-edit-case">讲义案例二</a> 分析的是课程团队 <strong>2026-10-22 Codex 递归开发批</strong>的公开脱敏摘录。如果你不是机制可解释性（MI）方向的研究生，可以把它当成两项标准的“数据分析＋写研究笔记”研究任务来读。</p>
+<h3 id="1-10-21-pi">1. 批次身份：独立于 10-21 Pi 首轮试点<a class="headerlink" href="#1-10-21-pi" title="Permanent link">&para;</a></h3>
+<p>先厘清时间与身份边界：本案使用的是 <strong>2026-10-22 独立冻结的 Codex 开发批次</strong>，与第 11 课剖析的 <strong>2026-10-21 Pi 首轮试点</strong>（因预算准入缺陷已关闭冻结）属于<strong>两批完全独立的运行记录</strong>，<strong>Pi 未参与 10-22 这一批次</strong>。本批由 Codex 分别承担研究任务执行与工作流指引改版对照，用来观察“改写执行指引后，实际研究动作、交付结果与跨任务迁移究竟发生了什么变化”。</p>
+<h3 id="2-mi">2. 非 MI 通俗术语与代号翻译<a class="headerlink" href="#2-mi" title="Permanent link">&para;</a></h3>
+<p>下表把案例二中出现的代号与专业词翻译成跨方向通用的科研工作流语言：</p>
+<table>
+<thead>
+<tr>
+<th>代号 / 术语</th>
+<th>通用科研语言解释</th>
+<th>读表时要盯什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>T0</code> 与 <code>T1</code></strong></td>
+<td>先后安排的两项数据分析＋写研究笔记任务：<code>T0</code> 复盘已有实验分析并核查补充测量；<code>T1</code> 基于已有逐条运行记录，判断两个模板族的结果能否支持更广范围的结论</td>
+<td>区分“同一任务内的版本比较”和“从前一个任务 <code>T0</code> 到后一个任务 <code>T1</code> 的跨任务演进”</td>
+</tr>
+<tr>
+<td><strong><code>H0 / H1 / H2 / Hc</code></strong></td>
+<td>在同一任务上拟比较的 <strong>4 份执行指引（Harness）版本</strong>：<code>H0</code> 是原始基线版本；<code>H1</code>、<code>H2</code> 是两份试图改进工作流的候选改版；<code>Hc</code> 是把候选规则合并后的组合版</td>
+<td>对比不同版本的指引设置，是否真的改变了 Agent 实际执行的关键动作与最终交付</td>
+</tr>
+<tr>
+<td><strong><code>I1</code></strong></td>
+<td>设想中在 <code>T0</code> 经过完整比较并正式采用某个改进版本后，经反思归档、留给下一任务改版前读取的“<strong>获准历史经验</strong>”</td>
+<td>检查 <code>T0</code> 的实际结果是否具备形成 <code>I1</code> 的前提条件</td>
+</tr>
+<tr>
+<td><strong><code>T1-C</code></strong></td>
+<td>预设用于检验跨任务递归的实验条件：在进行 <code>T1</code> 的工作流改版前，额外让改进者读取来自 <code>T0</code> 的获准历史经验 <code>I1</code></td>
+<td>检查该实验条件所需的前置输入（<code>I1</code>）与剩余执行名额是否齐备（实际状态留待初判后展开核对）</td>
+</tr>
+<tr>
+<td><strong><code>模板族</code></strong></td>
+<td>一组句式结构相同、仅替换具体词项的测试句集合（用于在不同样本组上检验同一规律是否成立）</td>
+<td>留意任务只覆盖了多少个模板族，结论能否外推到更广范围</td>
+</tr>
+<tr>
+<td><strong><code>恢复比例</code></strong></td>
+<td><code>(patch − corrupt) / (clean − corrupt)</code>，即干预后指标回升量占干净输入与扰动输入差距的比例，用来把绝对变化放回原尺度参照中衡量</td>
+<td>观察表格中该项计算是否已在当次执行中实际完成，以及它如何影响结论口径</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3">3. 读表两视角（初判前怎么查表）<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p>打开 <a href="../handout/#workflow-edit-case">讲义案例二</a> 的 5 行事实简表后，建议按以下两个视角逐行审视，再独立写下你的三道初判：</p>
+<ol>
+<li><strong>视角一：区分底层计算是否完成与研究笔记是否交付</strong>——底层程序顺利跑完模型前向计算（如完成 60 次前向），只代表计算步骤执行过；而这两项任务最终验收的交付物是<strong>带核验、完整落盘的研究笔记</strong>。读表时同时对照“观察到的执行动作”与“交付与运行状态”两列。</li>
+<li><strong>视角二：区分措辞调整与具体可执行步骤</strong>——改写执行指引时，可以只调整文字表述，也可以落实为具体、可观察的执行步骤。结合表内动作与交付列，进一步判断单次观察到的差异，与稳定收益或跨任务复用之间还隔着什么对照。</li>
+</ol>
+<blockquote>
+<p>读完 Part C 后，请回到 <a href="../handout/#workflow-edit-case">讲义案例二</a>，结合 5 行事实简表独立完成三道 <code>先判断</code>，再展开折叠区对照分析与 T/M/H/I 四对象框架。</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
