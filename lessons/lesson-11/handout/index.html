@@ -1252,12 +1252,12 @@
   <a href="#paper-case" class="md-nav__link">
     <span class="md-ellipsis">
       
-        案例一：单步能停，整条研究线由谁决定是否继续？
+        案例一：单步规则与整条研究线的控制边界
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="案例一：单步能停，整条研究线由谁决定是否继续？">
+    <nav class="md-nav" aria-label="案例一：单步规则与整条研究线的控制边界">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1293,6 +1293,56 @@
     <span class="md-ellipsis">
       
         后续评价的问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从案例收束到通用控制框架
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="从案例收束到通用控制框架">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 下一动作准入的三问判据
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 控制四要素的各自作用域
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 中断后四类处置与核账表
       
     </span>
   </a>
@@ -1472,12 +1522,18 @@
 <ul>
 <li><a href="#_1">第十一讲｜结果驱动迭代、恢复与停止</a><ul>
 <li><a href="#_2">导读与学习目标</a></li>
-<li><a href="#paper-case">案例一：单步能停，整条研究线由谁决定是否继续？</a><ul>
+<li><a href="#paper-case">案例一：单步规则与整条研究线的控制边界</a><ul>
 <li><a href="#systems">AI Scientist 与 AutoResearch 的运行控制</a></li>
 </ul>
 </li>
 <li><a href="#recovery-stop-case">案例二：Pi 首轮完成了前向计算，下一步该续接还是关闭？</a><ul>
 <li><a href="#selection">后续评价的问题</a></li>
+</ul>
+</li>
+<li><a href="#framework">从案例收束到通用控制框架</a><ul>
+<li><a href="#1">1. 下一动作准入的三问判据</a></li>
+<li><a href="#2">2. 控制四要素的各自作用域</a></li>
+<li><a href="#3">3. 中断后四类处置与核账表</a></li>
 </ul>
 </li>
 <li><a href="#personal-practice">把继续或停止的决定带回本人项目</a><ul>
@@ -1504,7 +1560,7 @@
 <hr />
 <h1 id="_1">第十一讲｜结果驱动迭代、恢复与停止<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <h2 id="_2">导读与学习目标<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>第 10 课你已把一次受限动作核准落盘，带回实际输出、检查结果、当前不确定性与剩余预算。可进入连续验证后，最容易失控的往往不是“跑不通”，而是<strong>每一步都按时返回、整条研究线却没有停止规则</strong>，或者<strong>跑完上百次计算、回头却交不出一份完整研究记录</strong>。再往前走一步前，必须先答清三件事：<strong>下一步再做一次能改变什么决定？中断后哪些状态可以安全续接？什么情况下必须立刻关停？</strong></p>
+<p>第 10 课你已把一次受限动作核准落盘，带回实际输出、检查结果、当前不确定性与剩余预算。进入连续验证后，最先要防的往往不是“单步跑不通”，而是局部规则与全局目标错位：<strong>每一步都按时返回时，整条研究线是否真的受预算和停止规则约束？</strong> 执行层跑出大量计算之后，又该如何判断记录足以支撑继续、可以安全续接，还是必须立即停下？再往前走一步前，必须先答清三件事：<strong>下一步再做一次能改变什么决定？中断后哪些状态可以安全续接？什么情况下必须立刻关停？</strong></p>
 <p>案例一用 <strong>AI Scientist 双模式</strong>与 <strong>AutoResearch</strong> 同屏对照单步限制、阶段搜索与外层运行规则；案例二用课程团队 <strong>2026-10-21 Pi 首轮试点记录</strong>，检验前向计算已完成、研究笔记却未交付且用量账目出现缺口时，应续接、补跑还是立即关停。读完两例，你应能：</p>
 <ol>
 <li>根据实际结果指出最影响判断的疑问，比较小检查能区分的解释、代价和舍弃的覆盖。</li>
@@ -1513,56 +1569,49 @@
 <li>根据交付状态、用量与证据缺口作出继续、改变方向或停止决定，保留失败、反证与未决项。</li>
 <li>在同一个人项目上实际完成一项小检查或证据审计，留下恢复依据和下一步决定。</li>
 </ol>
-<h2 id="paper-case">案例一：单步能停，整条研究线由谁决定是否继续？<a class="headerlink" href="#paper-case" title="Permanent link">&para;</a></h2>
+<h2 id="paper-case">案例一：单步规则与整条研究线的控制边界<a class="headerlink" href="#paper-case" title="Permanent link">&para;</a></h2>
+<p>如尚未通读原论文或相关仓库，请先看<a href="../case-reading-guide/">案例与材料导读</a>了解系统运行步骤、原图定义与日志样例，再回到本表完成初判。</p>
 <h3 id="systems">AI Scientist 与 AutoResearch 的运行控制<a class="headerlink" href="#systems" title="Permanent link">&para;</a></h3>
-<p><strong>关键输入与数据。</strong> Lu 等人的 <em>Towards end-to-end automation of AI research</em>（<a href="https://www.nature.com/articles/s41586-026-10265-5">Lu et al., <em>Nature</em> 651, 914–919 (2026)，Fig. 3 与 Methods</a>）在同一篇论文中报告了 AI Scientist 的两种执行模式：<strong>Template-based</strong>（从人类起始代码模板出发，对应早期发布的 AI Scientist v1）与 <strong>Template-free</strong>（由系统生成起始代码并组织树搜索，对应 AI Scientist-v2，见论文 <code>Code availability</code>）；短对照是 Karpathy 的 <strong>AutoResearch</strong>（固定版本 commit <code>228791f</code>，见 <a href="https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md"><code>program.md</code></a>）。</p>
-<p><strong>先读懂术语与设置：</strong>
-- <strong><code>Aider</code></strong>：一款能自动读取并修改代码文件的命令行编程 Agent（在 AI Scientist 模板模式中用于根据报错改写实验代码）。
-- <strong><code>agentic tree search</code> 与消融</strong>：把每套实验方案当作树上的一个节点，按执行和结果表现决定从哪个节点继续分叉尝试；<strong>消融（ablation）</strong>指去掉一个组件后再测以确认其作用。
-- <strong><code>val_bpb</code>、日志状态与 <code>ICLR workshop</code></strong>：<code>val_bpb</code> 是语言模型在验证集上的 bits-per-byte 损失（每字节比特数，越低越好）；AutoResearch 日志用 <code>keep / discard / crash</code> 分别标“保留／丢弃／崩溃”；<code>ICLR workshop</code> 是顶会同期侧重早期探索与交流的专题研讨会，定位与评审门槛不同于主会。</p>
-<p>下表把三套运行机制的控制作用域放在同屏对照：</p>
+<p>同屏对照来自 Lu 等人同一篇论文报告的 AI Scientist 双模式（<a href="https://www.nature.com/articles/s41586-026-10265-5">Lu et al., <em>Nature</em> 651, 914–919 (2026)，Fig. 3 与 Methods</a>）与 Karpathy 的 AutoResearch（固定版本 commit <code>228791f</code> 的 <code>program.md</code>，完整原文链接附于下方折叠揭示区）：</p>
 <table>
 <thead>
 <tr>
 <th>系统／模式</th>
-<th>起点与运行机制</th>
-<th>公开声明的控制参数与外层规则</th>
+<th>手头已核事实</th>
+<th>对应可查工件</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>AI Scientist · Template-based</strong>（模板聚焦，人类编写起始代码模板）</td>
-<td>系统据研究想法制订实验计划；失败时捕获错误并调用 Aider 修改；指标、图表与观察记入实验日志（experimental journal）供后续实验使用</td>
-<td>每次实验最多 <strong>4 轮</strong> Aider 调试重试；单次实验执行超时上限 <strong>7,200 s</strong></td>
+<td><strong>AI Scientist v1（<code>Template-based</code>）</strong></td>
+<td>从人类起始代码模板出发；每次实验最多 <strong>4 轮</strong> Aider 调试重试；单次实验执行超时上限 <strong>7,200 s</strong></td>
+<td>起始代码模板、Aider 改写记录与报错日志、实验日志（experimental journal，记录指标、图表与观察）</td>
 </tr>
 <tr>
-<td><strong>AI Scientist · Template-free</strong>（无模板树搜索，无 Aider 与起始模板）</td>
-<td>LLM 驱动<strong>四阶段</strong> agentic tree search（基线实现 → 超参调优 → 研究议程树搜索 → 消融实验）；Fig. 3a 给流程，Fig. 3b 给一次实跑的树</td>
-<td>树内节点扩展依据节点执行状态、性能、训练动态与图表质量等评价；Fig. 3c 另行展示实验节点预算由 4 扩至 32（四档各样本量 <code>n = 30</code>）时<strong>生成稿件的论文自动评审分</strong>上升趋势</td>
+<td><strong>AI Scientist-v2（<code>Template-free</code>）</strong></td>
+<td>LLM 驱动<strong>四阶段</strong> agentic tree search（基线 → 超参调优 → 研究议程树搜索 → 消融）；Fig. 3c 测算实验节点预算 <strong>4 → 32</strong>（四档各样本量 <strong><code>n = 30</code></strong>）时<strong>生成稿件的论文自动评审分</strong>趋势</td>
+<td>Fig. 3a 流程示意、Fig. 3b 单次实跑树结构、Fig. 3c 节点预算与自动评审分曲线、阶段产出与筛选记录</td>
 </tr>
 <tr>
-<td><strong>AutoResearch</strong>（commit <code>228791f</code>）</td>
-<td>按固定验证指标 <code>val_bpb</code> 比较候选，日志标记 <code>keep</code>（保留）、<code>discard</code>（丢弃）或 <code>crash</code>（崩溃，以 <code>0</code> 占位，读表须同步看状态）</td>
-<td>单次训练固定 <strong>5 分钟</strong>（训练时间，启动与编译另计）；单轮进程超时上限 <strong>10 分钟</strong>；外层循环控制见折叠分析</td>
+<td><strong>AutoResearch（commit <code>228791f</code>）</strong></td>
+<td>按验证指标 <code>val_bpb</code>（兼顾代码简洁度）比较候选；单次训练固定 <strong>5 分钟</strong>（启动与编译另计）；规程要求单轮超 <strong>10 分钟</strong>由 Agent 终止并按失败处置；台账标记 <code>keep / discard / crash</code>（<code>crash</code> 以 <code>0</code> 占位）</td>
+<td><code>prepare.py</code>（只读）、<code>train.py</code>、<code>program.md</code> 外层循环指令（链接与控制条款见折叠分析）、<code>results.tsv</code> 运行台账与状态列</td>
 </tr>
 </tbody>
 </table>
 <p><strong>先判断。</strong> ① 单次超时（7,200 s）与 Aider 调试重试上限（4 轮）分别约束哪一层？加上实验日志，能据此算出整条研究线的总账吗？② 对照 AutoResearch 的两项时间规则（5 分钟训练、10 分钟单轮超时），如果每轮都按时返回，它们能让系统停止启动下一轮吗？整条研究线还需要什么停止规则？③ Fig. 3c 中生成稿件的论文自动评审分随实验节点预算增至 32（四档各 <code>n = 30</code>）上升，它与树内节点评价有何不同？要判断稿件是否适合投稿，还需要谁查什么？</p>
 <details>
-<summary>展开系统案例分析</summary>
-<p><strong>单次限制、阶段搜索与整轮停止各有作用域。</strong> 模板模式中的调试上限（4 轮）限制为同一实验做多少轮修复，执行超时（7,200 s）限制单次执行的等待，两者都不核算整条研究线的总账。无模板模式把基线、超参调优、研究议程树搜索和消融组织为四阶段树搜索，树内节点扩展依据节点自身的执行状态、性能、训练动态与图表质量等评价推进；要核算整条研究线，还需计入节点与阶段范围、失败与重试、模型调用以及人工筛选付出的资源。AutoResearch 将单步训练预算（5 分钟）与单轮进程超时（10 分钟）分开，便于横向比较候选并拦住单次卡死，但其外层 <code>program.md</code> 指令写明持续循环（<code>NEVER STOP</code>），没有自动停机条件，何时收工完全交由人工手动停止；移植到已有总预算的项目时，必须为“是否启动下一步”另设可核查的准入与停止规则。</p>
-<p><strong>论文自动评审分不等于树内节点评价，投稿还经过人工筛选与会场口径对照。</strong> Fig. 3c 衡量的是不同实验节点预算（4、8、16、32 节点，每档样本量 <code>n = 30</code>）下<strong>生成稿件</strong>的自动评审分趋势，而非树搜索每一步扩展的直接判据。作者在<strong>各阶段人工筛选</strong>最有前景的产出，并说明即便省略筛选仍会生成这些稿件，同时会有更多其他稿件、总成本更高。作者按三条标准选出 <strong>3 篇</strong>投 ICLR 2025 ICBINB workshop：<strong>主题契合 workshop、代码正确实现思路且无错运行、排版格式正确</strong>。论文报告该 workshop 的整体录用率为 <strong>70%</strong>，ICLR 2025 主会为 <strong>32%</strong>。作者据投稿结果指出，该系统尚达不到顶会标准，也未能稳定达到 workshop 标准。见 <a href="https://www.nature.com/articles/s41586-026-10265-5">Lu et al. 正文与补充材料 A.4</a>。</p>
-<p><strong>读日志要保留状态。</strong> AutoResearch 的 <code>crash</code> 行以 <code>0</code> 占位表示缺少有效评价，不能拿占位值和正常 <code>val_bpb</code> 比较。回退候选时仍须保留这次尝试及其开销。用于本人项目时，先冻结指标定义、输入范围及保留规则，再查技术故障或协议问题是否影响了计分。</p>
+<summary>展开系统案例分析（公开网页供自学折叠核对，课堂投屏初判后展开）</summary>
+<p><strong>① 单次限制与日志均不算整条研究线的总账。</strong> Template-based 模式中的调试上限（4 轮）限制同一实验最多修几轮报错，执行超时（7,200 s）限制单次等待，两者都只管单次实验与局部修复，不核算整条研究线的总账；实验日志记录指标、图表与观察并给后续实验线索，同样不自带跨轮总额度核算。Template-free 模式把基线、超参调优、研究议程树搜索和消融组织为四阶段树搜索，要核算整条研究线，还必须计入节点与阶段范围、失败与重试、模型调用以及人工筛选付出的资源。</p>
+<p><strong>② 外层 <code>NEVER STOP</code> 无自动停机条件，何时收工由人工手动停止。</strong> AutoResearch 把单步训练预算（5 分钟，启动与编译另计）与单轮进程超时处置（10 分钟）分开，便于横向比较候选并拦住单次卡死；只要每轮都在超时前正常返回，这两项时间规则都不会阻止系统启动下一轮。其外层 <a href="https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md"><code>program.md</code>（commit <code>228791f</code>）</a> 指令写明持续循环（<code>NEVER STOP</code>），没有自动停机条件，何时收工完全交由人工手动停止。移植到已有总预算的项目时，必须为“是否启动下一步”另设可核查的准入与停止规则。同时读日志须保留状态：<code>crash</code> 行以 <code>0</code> 占位表示缺少有效评价，不能拿占位值和正常 <code>val_bpb</code> 比较，回退候选时仍须保留该次尝试及其开销。</p>
+<p><strong>③ 树内四项扩展依据不同于树外 Fig. 3c，投稿仍经过人工三条标准筛选。</strong> Template-free 模式中，树内节点扩展依据节点自身的<strong>执行状态、性能、训练动态与图表质量</strong>四项评价推进；而 <strong>Fig. 3c</strong> 衡量的是不同实验节点预算（4、8、16、32 节点，每档样本量 <code>n = 30</code>）下<strong>生成稿件</strong>的自动评审分趋势，而非树搜索每一步扩展的直接判据。作者在<strong>各阶段人工筛选</strong>最有前景的产出，并说明即便省略筛选仍会生成这些稿件，同时会有更多其他稿件、总成本更高。作者最终按三条标准选出 <strong>3 篇</strong>投 ICLR 2025 ICBINB workshop：<strong>主题契合 workshop、代码正确实现思路且无错运行、排版格式正确</strong>。论文报告该 workshop 的整体录用率为 <strong>70%</strong>，ICLR 2025 主会为 <strong>32%</strong>。作者据投稿结果指出，该系统尚达不到顶会标准，也未能稳定达到 workshop 标准。见 <a href="https://www.nature.com/articles/s41586-026-10265-5">Lu et al. 正文与补充材料 A.4</a>。</p>
 <p><img alt="单步、树搜索与整条研究线：各条控制规则管哪一层？" src="../assets/research-control-scopes.svg" /></p>
 </details>
 <p><strong>方法与边界。</strong> 把每条控制规则绑回它真正管的那一层——一次执行、一个候选、一轮搜索或整条研究线。判断能否继续时，同时核对本轮还能区分什么解释、整轮额度是否足以覆盖下一步、失败后是否有可追踪状态。同批投稿稿件中的具体质量缺陷将在<a href="../../lesson-14/handout/">第 14 课</a>结合同一系统进一步检查。</p>
-<p><strong>后续进展｜AI Scientist-v3。</strong> 后续系统 <em>The Agentic Scientist</em>（<code>AI-Scientist-v3</code>）把各研究步骤交给通用编程 Agent（如 Claude Code、Codex、OpenCode、Pi 等），由上层控制器在隔离环境中协调并行 Agent，并按各阶段的核验准则检查产出——工具更通用、运行链更长，反而让单步以外的预算上界、停止与恢复规则更关键（一手出处见文末延伸阅读）。</p>
+<p><strong>后续进展｜AI Scientist-v3。</strong> 后续系统 <em>The Agentic Scientist</em>（<code>AI-Scientist-v3</code>）把各研究步骤交给通用编程 Agent，由上层控制器在隔离环境中协调并行执行并逐阶段核验产出。工具更通用、运行链更长，反而让单步之外的预算上界、停止条件与恢复规则更关键；架构细节与一手出处见<a href="../case-reading-guide/#v3">案例与材料导读</a>及文末延伸阅读。</p>
 <h2 id="recovery-stop-case">案例二：Pi 首轮完成了前向计算，下一步该续接还是关闭？<a class="headerlink" href="#recovery-stop-case" title="Permanent link">&para;</a></h2>
-<p><strong>关键输入与数据。</strong> 以下是 <strong>2026-10-21 Pi 首轮试点记录</strong>的脱敏摘录，身份为<strong>课程内部开发记录（教学分析材料）</strong>。团队累计启动 <strong>6 次 Pi（执行研究的 Agent）研究执行、3 次 Codex 改进会话</strong>，对被测模型（<code>GPT-2 small</code>）完成 <strong>180 次</strong>真实模型前向计算，却只换回 <strong>0 份</strong>完整研究笔记。</p>
-<p><strong>先读懂任务代号与预算冲突（非 MI 方向可按通用科研任务读表）：</strong>
-- <strong>任务与拟比较版本代号</strong>：<code>T0 / T1</code> 是课程团队的两项测试用研究分析任务（<code>T0</code> 可调用受限脚本做补充测量，<code>T1</code> 只重分析已有记录，两者均要求产出带核验的研究笔记）；<code>H0 / Hg / Hd / Hc</code> 是拟在同一任务上比较的 4 个 Agent 执行版本（原版、两候选、组合版；其中 <code>Hc</code> 尚未试跑）。
-- <strong>前向计算 vs 研究笔记</strong>：180 次“真实模型前向计算”好比底层脚本已跑完 180 次被测模型（<code>GPT-2 small</code>）推理，但完整研究笔记还要求核验结果、解释发现并落盘保存。
-- <strong>估算预留 vs 后端单次上限</strong>：控制层发起请求前在用量估算中仅额外预留 <code>4,096</code> token，后端单次最大输出配置却允许高达 <code>65,536</code> token——好比刷卡前只在估算里多留 4 千预留，银行卡单笔限额却开到 6.5 万。</p>
+<p>若对任务代号（<code>T0 / T1</code>、<code>H0–Hc</code>）、“前向计算 vs 研究笔记”或 L09 对照背景不熟，请先看<a href="../case-reading-guide/#pi-context">案例与材料导读</a>完成背景扫盲，再回到下表完成初判。</p>
+<p><strong>关键输入与数据。</strong> 以下是 <strong>2026-10-21 Pi 首轮试点记录</strong>的脱敏摘录，身份为<strong>课程内部开发记录（教学分析材料）</strong>。团队累计启动 <strong>6 次 Pi 研究执行、3 次 Codex 改进会话</strong>，对被测模型（<code>GPT-2 small</code>）完成 <strong>180 次</strong>真实模型前向计算，却只换回 <strong>0 份</strong>完整研究笔记。</p>
 <table>
 <thead>
 <tr>
@@ -1596,12 +1645,86 @@
 <p><strong>先对齐验收对象。</strong> 已完成的 180 次模型前向计算只支持“工具执行发生过”；0 份完整研究笔记，意味着无法验收完整论证，更无法评估候选流程改进效果。T1 第三次的预算审计主动终止以及 T0 组合版 <code>Hc</code> 的预算准入拦截未试跑，必须分别登记，不能与“完整跑完但不支持假设的有效负结果”混为一谈。</p>
 <p><strong>核对准入用的是可执行上界还是估算，并修正未知总量。</strong> 消息字节只能作为估算输入，<code>4,096</code> token 的额外预留缺少后端限制保障；后端配置允许单次输出达 <code>65,536</code> token，既说明单步上界未被预留覆盖，也无法单凭该配置补齐已遗失的实际用量。原 <code>H0</code> 的 <code>11,595</code> 保留为已知用量，总量字段更正为 <strong><code>null</code>（未知）</strong>；实际总 token 与金额未知，因此<strong>无法认证本轮遵守 <code>250,000</code> token 上限</strong>。</p>
 <p><strong>按可验证条件立即关闭，划清离线回归的证据边界。</strong> 团队立即终止调度器和在途调用，冻结并拒绝重开本轮，完整保留原估算、失败日志与修正审计。控制层改为“未知实际用量即拒绝后续调用”。<strong>修复已通过离线回归检查，但尚未用新的真实调用证明完整预算控制。</strong> 如果另立新试点，须先核验请求级上限、未知用量时的拒绝行为以及交付闭环，再冻结新批条件。依据：课程团队 2026-10-21 首轮研究试点关闭审计，“实际完成与未完成”与“为什么关闭”。</p>
-<p><strong>反差对照：何时允许断点复用（对比 L09 独立冻结新批次）。</strong> 与必须立刻关停的 Pi 首轮不同，<a href="../../lesson-09/handout/#codex-case">第 9 课案例二</a>介绍的 <strong>2026-10-22 Codex 重分析</strong>是次日独立冻结的新批次（Pi 未参与）。该批从 <code>study-02</code> 到 <code>study-05</code>（按子任务编号分步执行）在修复两类确定性校验器缺陷（即只查格式/数值的确定性脚本 bug）后，因为输入、方法与协议身份清晰、预算与输出可核对，得以按断点续接，对指纹未变的已完成项直接复用——失败照实保留，复用的输出无需重跑，也不重复计为独立运行或新成本（其证据范围是跨校验修复的开发记录）。两批并置划出明确边界：<strong>身份与总账可核对时才可断点复用；控制缺口导致用量失真时必须关闭冻结，不得原地续跑。</strong></p>
+<p><strong>反差对照：何时允许断点复用（对比 L09 独立冻结新批次）。</strong> 与必须立刻关停的 Pi 首轮不同，<a href="../../lesson-09/handout/#codex-case">第 9 课案例二</a>介绍的 <strong>2026-10-22 Codex 重分析</strong>是次日独立冻结的新批次（Pi 未参与）。该批 <code>study-02</code> 连接失败关闭后，在 <code>study-03</code> 恢复并冻结输入、方法与协议，<code>study-04 / study-05</code> 沿用同一冻结条件并分别修复两类确定性校验器缺陷（即只查来源字段与引用格式的确定性脚本 bug）；在<strong>获准的研究调用与执行尝试次数额度（<code>21/30</code>、<code>10/12</code>）及已完成输出身份指纹清晰可核</strong>的前提下，得以对指纹未变的已完成项直接复用——失败照实保留，复用的输出无需重跑，也不重复计为独立运行或新成本，同时因 3 次调用缺用量，该批<strong>完整 token 总量仍如实记为 <code>null</code></strong>（其证据范围是跨校验修复的开发记录）。两批并置划出明确边界：<strong>冻结身份、获准次数额度与已完成输出指纹可核对时才可在边界内断点复用（未知 token 仍记未知）；准入控制缺口导致既无完整交付又无法认证预算上限时必须关闭冻结，不得原地续跑。</strong></p>
 <p><img alt="信息价值、恢复与停止：有依据的继续与停止路径，以及 Pi 关闭和独立批次的断点复用" src="../assets/info-value-recovery-stop.svg" /></p>
 </details>
 <p><strong>方法与边界。</strong> 先问下一步能否区分研究解释，再核对预算上界与中断留痕。三项都具备才在当前授权内做小检查。有缺口时，先审计已有状态，根据记录决定停在何处和什么条件下可重新开启。实际未知开销保留为未知，检查点复用沿已有状态记账。</p>
 <h3 id="selection">后续评价的问题<a class="headerlink" href="#selection" title="Permanent link">&para;</a></h3>
 <p>当迭代没有技术中断、单步预算也守住了，反复在多个候选中挑历史最高分，是否就能放心采用？下一课讨论怎样改动可复用流程，第 13 课用 <a href="../../lesson-13/handout/#audit-case">RSI 实跑案例</a>检验这个问题。</p>
+<h2 id="framework">从案例收束到通用控制框架<a class="headerlink" href="#framework" title="Permanent link">&para;</a></h2>
+<p>两套案例暴露的共同问题不是“工具跑不通”，而是单步限制、外层停止与恢复核账彼此脱节。把判断收束为可直接带入本人项目的三块控制框架：</p>
+<p><strong>三步准入口诀：先问值不值，再核拦不拦得住，最后查断了接不接得回。</strong></p>
+<h3 id="1">1. 下一动作准入的三问判据<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>信息价值（能区分什么解释）</strong>：拟议检查的不同结果分别会改变什么研究决定（继续、转向或停止）？代价和舍弃的覆盖是什么？若不同结果都改变不了后续决定，这步就没有启动价值。</li>
+<li><strong>可执行预算上界（而非估计预留）</strong>：准入核对的是后端或工具可强制执行的上界，还是仅仅写在调度里的经验预留？既有用量存在缺口或未知总量时，不得按局部已知数继续发起调用。</li>
+<li><strong>失败与状态可恢复身份</strong>：本步的输入、方法与评价协议版本是否已冻结？中断或失败后，能否唯一区分已完成、待办、技术失败与状态未知项而不错算或漏算？</li>
+</ul>
+<h3 id="2">2. 控制四要素的各自作用域<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>控制要素</th>
+<th>管住哪一层边界</th>
+<th>最常失效的错位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>固定指标</strong></td>
+<td>开跑前锁定操作定义、单位、分母、缺失处理与无效值占位</td>
+<td>运行中改口径（评价协议漂移），或把失败占位值当作正常成绩比较</td>
+</tr>
+<tr>
+<td><strong>预算与总账</strong></td>
+<td>既约束单步可执行上界，又把全部候选、重试、失败与恢复纳入整轮总账</td>
+<td>只设单步超时、不管外层总账，或用经验预留代替后端执行上限</td>
+</tr>
+<tr>
+<td><strong>停止规则</strong></td>
+<td>明确正常收尾、协议性关停（污染／漂移／未知账目）与优化停止条件</td>
+<td>外层无自动停机条件、全靠人工事后喊停，或提前择优收尾却隐去选择效应</td>
+</tr>
+<tr>
+<td><strong>回退留痕</strong></td>
+<td>恢复到最近已审核配置，同时保留失败日志、无效尝试与触发理由</td>
+<td>把回退当成删掉失败记录，或只记有效结果、不记失败成本</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3">3. 中断后四类处置与核账表<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>处置路线</th>
+<th>何时采用（身份与总账边界）</th>
+<th>必须留下的核账记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>断点恢复</strong></td>
+<td>原冻结输入、版本与协议可核对，总账无缺口，且能唯一划出已完成与待办</td>
+<td>中断点、已完成与待办清单、实际续接轨迹；指纹未变的复用项不重复计为独立运行</td>
+</tr>
+<tr>
+<td><strong>重试失败项</strong></td>
+<td>已确认技术失败且未污染其他项，同条件重试仍在可执行额度内</td>
+<td>新尝试 ID、原失败原因、重试理由与新增实耗（不覆盖原失败记录）</td>
+</tr>
+<tr>
+<td><strong>回退候选</strong></td>
+<td>新改动不可用或未过审，需要返回最近已审核配置</td>
+<td>回退目标、触发原因与先前运行记录</td>
+</tr>
+<tr>
+<td><strong>另立新实验／关闭</strong></td>
+<td>研究条件或冻结协议变更，或控制缺口导致用量失真、总账无法认证</td>
+<td>原批关闭依据与冻结边界、未知用量如实记为未知；新批独立版本与重新开启条件</td>
+</tr>
+</tbody>
+</table>
+<p>完整规范条目、循环五步记录、404／旧版构造短例与常见易混点见<a href="#after-class-reference">课后参考</a>（<code>#controls</code>、<code>#recovery</code>、<code>#records</code>、<code>#loop</code>）。</p>
 <h2 id="personal-practice">把继续或停止的决定带回本人项目<a class="headerlink" href="#personal-practice" title="Permanent link">&para;</a></h2>
 <h3 id="transfer">操作卡<a class="headerlink" href="#transfer" title="Permanent link">&para;</a></h3>
 <p>打开 L10 同一项目的实际输出与核验记录，写一句最影响下一步的不确定性。可请 AI 提出候选检查，再由你说明每个可能结果会如何改变决定、预估代价和覆盖。用<a href="../judgment-task/">任务页</a>记录共同诊断及个人处理。</p>
@@ -1615,25 +1738,20 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>第一段</strong></td>
-<td>在核准范围内实际做一项有区分力的小检查。保存输入、方法、协议、初次输出，以及已完成项与待办。</td>
-<td>实际打开已有输出、证据位置与使用账本，核对剩余额度及未决项，记下已核与待核内容。</td>
+<td><strong>课堂聚焦推进</strong></td>
+<td>选定最影响判断的一项疑问，在核准范围内聚焦完成一项有区分力的小检查；保存输入、方法／协议身份、已知用量、初次输出、可定位的检查点／恢复起点（已完成项与待办）及<strong>初步下一步决定</strong>。</td>
+<td>实际打开已有输出、证据位置与使用账本，完成首项实际证据审计，核对剩余额度、已知用量与未决项，写下已核内容、可定位的恢复起点（已核与待核清单）及<strong>初步下一步决定</strong>。</td>
 </tr>
 <tr>
-<td><strong>中点核对</strong></td>
-<td>确认检查确实针对那项疑问，额度覆盖剩余动作，当前状态可续接。</td>
-<td>确认停止依据来自实际记录，范围和未知值清楚，待审内容能从保存位置续接。</td>
-</tr>
-<tr>
-<td><strong>第二段</strong></td>
-<td>对回本人已有的实际恢复轨迹。如缺少，从本次安全检查点保存并实际续接待办。根据新证据决定继续、改变方向或停止。</td>
-<td>优先对回已有实际恢复轨迹，缺少时保存审计进度并实际从未核项续接。写明停止理由、仍成立的结论范围与重新开启条件，无需重启实验或追加模型调用。</td>
+<td><strong>课后原预算续接与恢复核对</strong></td>
+<td>核对本人已有的实际恢复轨迹；如缺少，优先利用既有记录或在课后原预算内从本次保存的检查点／恢复起点实际续接待办，核对身份一致与计数无误后，根据新证据更新继续、改变方向或停止的决定。</td>
+<td>优先核对本人已有的实际恢复轨迹；如缺少，在课后原预算内从保存的未核项实际续接审计，写明停止理由、仍成立的结论范围与重新开启条件，保持实验关闭，无需重启实验或追加模型调用。</td>
 </tr>
 </tbody>
 </table>
 <p>恢复后核对身份一致、已完成项未重复、未完成项未遗漏。为核验恢复而重复的同输入确定性结果只支持状态检查。用安全检查点暂停，避免为练习中断昂贵运行。</p>
 <p><strong>跨方向做法。</strong> 代码或系统项目可在固定小输入上分段查行为或日志；理论项目可核对一项关键前提或反例，并标明适用范围；文献项目可在固定来源版本上分段核对原文与主张。模型或网络不可用时，实际检查本人保存的真实 AI 产物或本地材料，缺失执行如实标待补。</p>
-<p><strong>最低产出。</strong> 新检查证据或实际证据审计记录、可定位的恢复依据、下一步决定。把证据位置、用量、失败或未决项写回已有项目。有依据地保留原方案、得到有效负结果或维持未决都可成立。课堂最低推进是累计工作流的过程证据，完整评价按<a href="../../../course/assignments/">项目里程碑</a>在第 13 课检查。</p>
+<p><strong>最低产出。</strong> 课堂须完成：选定最影响判断的疑问、实际完成首项小检查或实际证据审计，并保存可定位的检查点／恢复起点与<strong>初步下一步决定</strong>；课后在原预算内核对本人实际恢复轨迹或从未核项续接，补全证据位置、用量、失败或未决项并更新下一步决定，写回已有项目。有依据地保留原方案、得到有效负结果或维持未决都可成立。课堂推进是累计工作流的过程证据，完整评价按<a href="../../../course/assignments/">项目里程碑</a>在第 13 课检查。</p>
 <h2 id="after-class-reference">课后参考<a class="headerlink" href="#after-class-reference" title="Permanent link">&para;</a></h2>
 <h3 id="_3">信息价值与区分性检查短例<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p><strong>信息价值</strong>取决于拟议检查的不同结果能否改变当前决定。以一个教学构造情境为例：你想确认某条主张是否出自指定版本，一次查询返回 404，另一条路径只找到了旧版。再次读取旧版可以确认旧版内容，却填不上版本缺口。找指定版本的存档有机会区分两种情况：原文支持，就核对并引用对应段落；只能确认旧版，就收窄引用范围。若剩余额度内找不到足以区分的材料，记录未核实的位置与停止理由。</p>
@@ -1672,43 +1790,12 @@
 <h3 id="controls">固定指标、预算、停止与回退<a class="headerlink" href="#controls" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>固定指标</strong>。开跑前固定操作定义、单位、分母、缺失处理、标注协议与数据划分。前后核对评价定义与版本，发现漂移时暂停并人工审查。修实现后如影响既有计分，按同一修正版重算受影响的比较双方并保留旧记录。</li>
-<li><strong>预算</strong>。分清声明额度、实耗和可强制的上限。总账包含全部候选、重试、失败与实际恢复开销。准入核对剩余额度及下一步的可执行上界，缺失的实耗保留未知。比较同资源效果时控制额度，比较达到同质量的成本时固定达标标准，实际消耗分别报告。</li>
-<li><strong>停止</strong>。正常停止可由达到额度或完成队列触发；协议性停止可由数据污染、指标漂移或预算无法认证触发；优化停止按预定的收益、失败或资源条件触发。提前择优收尾会改变统计解释，序贯分析须与所用停止规则相匹配。开发中新发现的解释可以记录为探索线索，在下一轮另行检验。</li>
-<li><strong>回退</strong>。恢复到最近审核通过的配置，留下本次失败、反证和回退理由。改变授权、研究范围或评价协议时，保存现场并交研究者判断。</li>
+<li><strong>预算</strong>。分清声明额度、实耗和可强制上限；准入核对剩余额度、实耗状态及可执行上界，缺失的实耗保留未知。比较同资源效果时控制额度，比较达到同质量的成本时固定达标标准，实际消耗分别报告。</li>
+<li><strong>停止</strong>。正常停止由达到额度或完成队列触发；协议性停止由数据污染、指标漂移或预算无法认证触发；优化停止按预定收益、失败或资源条件触发。提前择优收尾会改变统计解释，序贯分析须与所用停止规则相匹配；开发中新发现的解释记为探索线索，在下一轮另行检验。</li>
+<li><strong>回退</strong>。恢复到最近审核通过的配置，保留本次失败、反证和回退理由。改变授权、研究范围或评价协议时，保存现场并交研究者判断。</li>
 </ul>
 <h3 id="recovery">恢复、重试与新实验<a class="headerlink" href="#recovery" title="Permanent link">&para;</a></h3>
-<p>请求已发出但结果未确认时，先核对工具端状态与已有工件，避免重复副作用。恢复以最后一个经核对的检查点为起点，逐项查输入、方法与协议身份以及剩余预算。</p>
-<table>
-<thead>
-<tr>
-<th>动作</th>
-<th>何时用</th>
-<th>留下什么</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>断点恢复</td>
-<td>原冻结输入、版本和协议可核对，能确定尚未完成项</td>
-<td>中断点、已完成与待办、实际续接轨迹。</td>
-</tr>
-<tr>
-<td>重试失败项</td>
-<td>已确认失败且同条件重试仍在额度内</td>
-<td>新尝试 ID、原失败、重试理由与新增实耗。</td>
-</tr>
-<tr>
-<td>回退候选</td>
-<td>需要返回已审核配置</td>
-<td>回退目标、触发原因与先前运行记录。</td>
-</tr>
-<tr>
-<td>另立新实验</td>
-<td>研究条件或冻结协议变更，或原批必须关闭</td>
-<td>新版本、原批关闭依据、两批的比较边界。</td>
-</tr>
-</tbody>
-</table>
+<p>请求已发出但结果未确认时，先核对工具端状态与已有工件，避免重复副作用。恢复以最后一个经核对的检查点为起点，逐项核查输入、方法与协议身份以及剩余预算，并按<a href="#framework">中断后四类处置</a>留存对应记录（断点恢复保留中断点、待办与续接轨迹；重试失败项保留新尝试 ID 与原失败；回退候选保留目标与原因；另立新实验保留原批关闭依据与两批比较边界）。</p>
 <p>无代码例：两份指定版本分别有一条待查主张，第一份已找到段落，第二份读取失败。保存第一份的段落位置与判断，从第二份待查项续接。若改查了其他版本，要记录版本变化，原待查项仍是未完成。</p>
 <h3 id="records">失败、负结果与记录核账<a class="headerlink" href="#records" title="Permanent link">&para;</a></h3>
 <p>对每次有效运行保留结果，包括与假设相反的证据。技术失败按超时、协议错误、污染、越权或其他实际原因落盘。保留失败和冲突证据以复原研究决定，具体要求见<a href="../../../course/assessment/">考核方案</a>。</p>

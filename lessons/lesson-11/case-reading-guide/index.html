@@ -1,0 +1,1883 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="上海交通大学研究生课程“智能科研方法”（AI for Research: Methods and Practice）">
+      
+      
+      
+        <link rel="canonical" href="https://jinyh.github.io/ai4research/lessons/lesson-11/case-reading-guide/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>第 11 课案例与材料导读｜AI Scientist、AutoResearch 与 Pi 试点背景 - 智能科研方法</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/course.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#11-ai-scientistautoresearch-pi" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="智能科研方法" class="md-header__button md-logo" aria-label="智能科研方法" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            智能科研方法
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 11 课案例与材料导读｜AI Scientist、AutoResearch 与 Pi 试点背景
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../learn/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  16 讲课程
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../project/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  项目与考核
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../templates/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  模板与资源
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../teacher/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  课程信息
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="智能科研方法" class="md-nav__button md-logo" aria-label="智能科研方法" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    智能科研方法
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../learn/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16 讲课程
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    16 讲课程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 · AI 辅助科研导论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 · 科研伦理与 Agent 边界
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 · 研究问题与多路发现
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 · 精读与深度分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 · 综述与证据地图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 · 问题定义与第一性原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 · 假设与区分实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 · 方案分享与公开质询
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 · 双基线与可复现性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 · 受限 Agent 执行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11 · 结果驱动迭代与恢复
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12 · 工作流改进与递归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13 · 效果、成本与迁移
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14 · 结果写成论证
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15 · 独立评审与作者回应
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16 · 个人展示与迁移判断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目与考核
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模板与资源
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    模板与资源
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模板与资源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/micro-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    教师 MI Demo 与学生个人研究项目
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../materials/reading-card/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阅读卡回放包
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/pi-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pi Agent 最小启动说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/metax-compute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    沐曦算力：申请与使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/reading-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    逐课参考阅读清单
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    资源索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../teacher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课程信息
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ai-scientist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part A · Nature 2026 The AI Scientist（v1 与 v2）机制与原图读法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part A · Nature 2026 The AI Scientist（v1 与 v2）机制与原图读法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 论文身份与仓库对应
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 先读懂四个高频术语
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 两种运行模式：输入 → 步骤 → 产出工件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 逐图扫盲：怎么读原论文里的关键图表
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 逐图扫盲：怎么读原论文里的关键图表">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1fig-1b-fig-1cthe-automated-reviewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （1）Fig. 1b 与 Fig. 1c：自动评审器（The Automated Reviewer）与跨代模型趋势
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2table-1-f1-fpr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （2）Table 1：不能只看“平衡准确率”和 F1，必须同时看 FPR 与方法备注
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3fig-3ab-fig-3c-vs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （3）Fig. 3a–b 与 Fig. 3c：树搜索过程图 vs 节点预算缩放曲线
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4fig-2-iclr-2025-icbinb-workshop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （4）Fig. 2 与 ICLR 2025 ICBINB Workshop 投稿实验事实
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoresearch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part B · Karpathy AutoResearch（commit 228791f）文件与日志读法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part B · Karpathy AutoResearch（commit 228791f）文件与日志读法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 三份核心文件与运行台账各管什么
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 核心时间预算与规程超时处置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-val_bpb-keep-discard-crash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. val_bpb 指标与 keep / discard / crash 日志读法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part C · 架构延伸：AI Scientist-v3（The Agentic Scientist）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part C · 架构延伸：AI Scientist-v3（The Agentic Scientist）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 从专有脚本转向“任务定义 → 上层编排通用编程 Agent”
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-rubric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 默认六阶段、逐阶段 Rubric 核验与双重防篡改设计
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 容器隔离、全工具权限与诚实降级报告
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pi-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part D · 案例二前置背景：Pi 首轮试点与 L09 Codex 批上下文
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part D · 案例二前置背景：Pi 首轮试点与 L09 Codex 批上下文">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 先把所有代号翻译成通用科研语言
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-2026-10-21-pi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 2026-10-21 Pi 首轮试点脱敏观察表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-2026-10-22l09-codex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 次日（2026-10-22）L09 Codex 独立批的背景身份
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="11-ai-scientistautoresearch-pi">第 11 课案例与材料导读｜AI Scientist、AutoResearch 与 Pi 试点背景<a class="headerlink" href="#11-ai-scientistautoresearch-pi" title="Permanent link">&para;</a></h1>
+<p>本页为面向<strong>未提前读过原论文与代码仓库</strong>的 CS/AI 研究生（含非机制可解释性方向）准备的<strong>课堂带读与课前按需自足导读</strong>（约 10–13 分钟阅读，不新增课外必读负担）。这里只把<strong>系统怎么跑、原图表和日志怎么读、试点代号各自指什么</strong>讲清楚，不提前替你下判断；读完各部分后，请回到对应讲义章节完成 <code>先判断</code>：</p>
+<ul>
+<li>读完 <strong>Part A–B</strong> → 回到 <a href="../handout/#systems">讲义案例一</a> 完成三题初判并展开三泳道对照；</li>
+<li>案例一揭示后再读 <strong>Part C</strong>（<code>AI Scientist-v3</code> 架构延伸）；</li>
+<li>读完 <strong>Part D</strong> → 回到 <a href="../handout/#recovery-stop-case">讲义案例二</a> 完成三题初判。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>导读部分</th>
+<th>对应讲义入口</th>
+<th>你在本页要掌握的读材重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Part A</strong></td>
+<td><a href="../handout/#systems">讲义案例一</a>（初判前）</td>
+<td><em>Nature</em> 2026 <em>The AI Scientist</em>（v1 模板模式 vs v2 无模板树搜索）的运行输入／步骤／工件，以及 Fig. 1a–c、Table 1、Fig. 3a–c、Fig. 2 的坐标与口径读法</td>
+</tr>
+<tr>
+<td><strong>Part B</strong></td>
+<td><a href="../handout/#systems">讲义案例一</a>（初判前）</td>
+<td>Karpathy AutoResearch（commit <code>228791f</code>）三份核心文件、运行台账 <code>results.tsv</code>、<code>val_bpb</code> 与 <code>keep / discard / crash</code> 日志读法、5 分钟训练与 10 分钟单轮超时规程</td>
+</tr>
+<tr>
+<td><strong>Part C</strong></td>
+<td><a href="../handout/#systems">讲义案例一</a>（揭示后延伸）</td>
+<td><em>AI Scientist-v3</em>（<code>arXiv:2610.18933v1</code> 摘要与官方 README 已核设计）：上层控制器调度通用编程 Agent、六阶段核验、容器隔离与降级报告</td>
+</tr>
+<tr>
+<td><strong>Part D</strong></td>
+<td><a href="../handout/#recovery-stop-case">讲义案例二</a>（初判前）</td>
+<td>2026-10-21 Pi 首轮试点的非 MI 通俗背景、脱敏记录表、账目与配置参数，以及次日（2026-10-22）L09 Codex 独立批的演进顺序与身份区分</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="ai-scientist">Part A · Nature 2026 <em>The AI Scientist</em>（v1 与 v2）机制与原图读法<a class="headerlink" href="#ai-scientist" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. 论文身份与仓库对应<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>讲义案例一的主论文是 Lu 等人发表于 <em>Nature</em> 的 <em>Towards end-to-end automation of AI research</em>（Lu et al., <em>Nature</em> 651, 914–919, 2026；<a href="https://www.nature.com/articles/s41586-026-10265-5">DOI: 10.1038/s41586-026-10265-5</a>）。论文把“科研自动化”放在计算型机器学习实验场景中评测（因为训练、推理与绘图都能直接在计算机上完成），并在同一篇文章中对比了系统的两种版本／模式（对应论文 <code>Code availability</code> 的两套开源仓库）：</p>
+<ul>
+<li><strong>Template-based（模板聚焦模式）</strong>：对应早期发布的 <a href="https://github.com/SakanaAI/AI-Scientist"><code>SakanaAI/AI-Scientist</code></a>（即 <strong>v1</strong>），从人类写好的起始代码模板出发。</li>
+<li><strong>Template-free（无模板树搜索模式）</strong>：对应 <a href="https://github.com/SakanaAI/AI-Scientist-v2"><code>SakanaAI/AI-Scientist-v2</code></a>（即 <strong>v2</strong>），不提供起始代码模板，改为由模型从零写代码并用树搜索推进实验。</li>
+</ul>
+<h3 id="2">2. 先读懂四个高频术语<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>Aider</code></strong>：一款开源命令行编程 Agent（由 Paul Gauthier 开发）。给它报错信息和代码文件，它会自动阅读代码、定位问题并直接改写文件打补丁（patch）。在 <code>Template-based</code> 模式中，它负责按实验计划修改模板代码并在出错时修 bug。</li>
+<li><strong><code>agentic tree search</code>（智能体树搜索）</strong>：不再“一条道线性走到黑”，而是把每一版可执行的实验想法和代码当作树上的一个<strong>节点</strong>。系统可并行跑多个分支，然后按节点运行情况挑选有希望的分支继续分叉扩展（比如修错或继续改进），把较弱的分支暂时搁置。</li>
+<li><strong><code>ablation</code>（消融实验）</strong>：在尽量保持其他条件不变的前提下，有针对性地去掉或改弱方法中的某一个组件、超参数或假设再重测一次，用来验证“这个组件到底起了多大作用”（例如 Fig. 3b 第四阶段测试 warm-up 时长、惩罚因子强度等）。</li>
+<li><strong><code>ICLR workshop</code>（顶会专题研讨会）</strong>：ICLR（International Conference on Learning Representations）是机器学习领域代表性的顶级国际会议；主会同期会举办多个主题研讨会（workshop）。Workshop 侧重早期想法交流、探索性成果或特定专题（如本文投稿的 ICBINB，即 <em>I Can't Believe It's Not Better</em>，关注深度学习的局限性与有价值的负结果），其定位与评审门槛不同于正式收录的主会。</li>
+</ul>
+<h3 id="3">3. 两种运行模式：输入 → 步骤 → 产出工件<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p><img alt="Fig. 1a｜The AI Scientist 端到端四阶段总流程图" src="../assets/nature-2026-fig1a.png" /></p>
+<p><em>图源：Lu et al., Nature 651, 914–919 (2026)，Fig. 1a（p. 915），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。</em></p>
+<p>论文 <strong>Fig. 1a</strong>（上图）给出系统四个总阶段：<strong>构思（Ideation）→ 四阶段实验（Experimentation：初步验证 → 超参调优 → 研究执行 → 消融研究，每阶段把 <code>[Best]</code> 节点传向下一阶段并写日志）→ 写稿（Write-up）→ 论文自动评审（Paper AI review）</strong>。两套模式在“实验阶段如何组织执行与调试”上差异最大（<code>Methods</code> 与 Fig. 3a–b）：</p>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>Template-based（v1，对应 Methods）</th>
+<th>Template-free（v2，对应 Fig. 1a、Fig. 3a–b 与 Methods）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>输入</strong></td>
+<td>指定 ML 研究子领域 + <strong>人类编写的起始代码模板</strong>（能复现某个经典算法在标准基准上的简单训练，如在 Shakespeare 数据集上训练小型 Transformer / nanoGPT；亦用于 enwiki8、text8）</td>
+<td>较宽泛的研究主题提示（<strong>无人类起始代码模板，也不使用 Aider</strong>）；模型可查询 HuggingFace Hub（提示中列出 10 个示例数据集并可扩充）或使用人类本地下载并注明用法的数据集（如 Waterbirds、CelebA、Crop Pest and Disease Detection）</td>
+</tr>
+<tr>
+<td><strong>核心步骤</strong></td>
+<td><strong>① 创意生成与查重</strong>：以起始模板实验为起点，迭代扩充想法档案（标题、假设、实验计划、1–10 分自评），调 Semantic Scholar API 最多 <strong>10 轮</strong>检索过滤太相似的想法。<br><strong>② 线性实验循环</strong>：选定一个想法后制订最多 <strong>5 项实验</strong>的顺序计划；调 <strong>Aider</strong> 改代码并运行，若出错则捕获报错日志让 Aider 修补，每次实验最多 <strong>4 轮</strong>调试重试；单次实验执行超时上限 <strong>7,200 s（2 小时）</strong>；每步的指标、图表与观察记入 <strong>实验日志（experimental journal）</strong> 供后续实验读取。<br><strong>③ 写稿与编译</strong>：Aider 据日志和图表逐节填入标准会议 LaTeX 模板，调 Semantic Scholar API 最多 <strong>20 轮</strong>检索生成相关工作与引用，并经多轮自动修改与最多 <strong>5 轮</strong> LaTeX 编译纠错</td>
+<td><strong>① 泛化构思</strong>：生成类似摘要的高级研究提案，并配合文献检索做多轮反思。<br><strong>② 四阶段 agentic tree search（Fig. 3a–b）</strong>：由“实验进度管理器”协调四阶段，每节点单次实验上限 <strong>1 小时</strong>，阶段结束时由 LLM 评估器选出最有希望的叶子节点（<code>Best</code>）作下一阶段起点：<br>· <strong>Stage 1 基线实现</strong>：写出可运行原型即停；<br>· <strong>Stage 2 超参调优</strong>：收敛且在至少 2 个数据集跑通即停（记录已测超参防重复）；<br>· <strong>Stage 3 研究议程树搜索</strong>：耗尽分配计算预算即停；<br>· <strong>Stage 4 消融实验</strong>：耗尽分配计算预算即停（记录已测条件防重复）。<br><strong>③ 直接写稿与排版反思</strong>：汇聚各阶段图表为复合图，由推理模型直接生成 LaTeX 并配合 LaTeX linter 与 VLM 图文对齐检查（全流程通常耗时<strong>数小时至 15 小时以上</strong>）</td>
+</tr>
+<tr>
+<td><strong>产出工件</strong></td>
+<td>修改后的代码、各实验图表与数据、实验日志 <code>experimental journal</code>、编译好的 LaTeX / PDF 论文稿件</td>
+<td>包含成功与失败节点的完整四阶段搜索树、聚合图表、LaTeX 源码与 PDF 论文稿件</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读懂 v2 树内单个节点是如何判断 <code>buggy</code> 还是 <code>non-buggy</code> 的（Methods）：</strong></p>
+<ol>
+<li>节点先由代码模型（默认 <code>Claude Sonnet 4</code>）写出实验计划与 Python 脚本，立即送入解释器运行；<strong>只要运行报错</strong>，直接记录报错堆栈并把节点标为 <strong><code>buggy</code></strong>，结束本节点周期。</li>
+<li>若运行成功，脚本将训练／验证损失与指标存为 <code>.npy</code>（numpy）文件并生成可视化图表；接着系统把<strong>图表直接交给视觉语言模型 VLM（<code>GPT-4o</code>）审图</strong>——如果 VLM 发现坐标轴无意义、图例缺失或图像有误导性等问题，该节点同样被标为 <strong><code>buggy</code></strong> 并留下修改建议；只有执行无误且通过 VLM 审图的节点才标为 <strong><code>non-buggy</code></strong>。</li>
+<li>并行扩展时，系统按预设概率抽取 <code>buggy</code> 节点尝试修错（<code>Debug</code>），其余情形则用 <strong><code>GPT-4o</code> 引导的 best-first search（最佳优先搜索）</strong> 从 <code>non-buggy</code> 节点中挑分支细化（<code>Refine</code>，并结合 <code>o3</code> 对运行后代码的评语；树内节点排序所看的具体评价维度见原文 Methods，留待你在讲义第③题中与 Fig. 3c 对比）。树中另设 <code>Replication</code>（换不同随机种子复现）与 <code>Aggregation</code>（只做结果均值／标准差汇总绘图，不新跑实验）专用节点。</li>
+</ol>
+<h3 id="4">4. 逐图扫盲：怎么读原论文里的关键图表<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<h4 id="1fig-1b-fig-1cthe-automated-reviewer">（1）Fig. 1b 与 Fig. 1c：自动评审器（The Automated Reviewer）与跨代模型趋势<a class="headerlink" href="#1fig-1b-fig-1cthe-automated-reviewer" title="Permanent link">&para;</a></h4>
+<p><img alt="Fig. 1b–c｜自动评审器随基础模型发布的论文分曲线（b）与跨截止期平衡准确率对比（c）" src="../assets/nature-2026-fig1bc.png" /></p>
+<p><em>图源：Lu et al., Nature 651, 914–919 (2026)，Fig. 1b–c（p. 915），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。</em></p>
+<p>论文需要批量给大量 AI 生成的稿件打分，于是用 <code>o4-mini</code> 搭了一套<strong>自动评审器</strong>：读取论文 PDF，依据 NeurIPS 官方审稿指南独立跑 <strong>5 次</strong>结构化审稿，再让一个充当 Area Chair（领域主席）的 LLM 汇总成一份元评审（meta-review），给出最终录用／拒稿决定和综合分（1–10 分制）。</p>
+<ul>
+<li><strong>Fig. 1b（跨模型发布时间的论文分数曲线）</strong>：</li>
+<li><strong>横轴</strong>：底层基础语言模型的发布日期（从 2023 年中的 <code>GPT-4</code>、2024 年春的 <code>Gemini-1.5</code> 与 <code>Sonnet-3</code>，一直到 2025 年中的 <code>o3</code>、<code>Sonnet-4</code>、<code>Gemini-2.5</code> 等）。</li>
+<li><strong>纵轴（特别注意）</strong>：<strong><code>AI reviewer paper score</code>——这是上述自动评审器给生成稿件打的论文分</strong>，而不是人类审稿会场的最终得分。</li>
+<li><strong>样本量与误差带</strong>：每个模型点标注均值，<code>template-free</code> 每点 <code>n = 6</code>、<code>template-based</code> 每点 <code>n = 3</code>；图内图例将拟合阴影标为 <code>95% confidence interval</code>，而正文 Fig. 1 图注称误差条与阴影区表示标准误（SE）。拟合结果给出 R² = 0.517，P &lt; 0.00001。</li>
+<li><strong>Fig. 1c（自动评审器 vs 人类历史审稿一致性）</strong>：</li>
+<li><strong>横轴与分组</strong>：两个测试时期——<code>Before cutoff (2017–2024)</code>（训练截止日期前，取自 OpenReview ICLR 数据集 <strong>1,000 篇</strong>论文）与 <code>After cutoff (2025)</code>（截止日期后的干净测试集）。图内用<strong>水平虚线</strong>标出 <code>Human</code> 基线（NeurIPS 2021 一致性实验中约 10% 随机送往两套独立评审委员会的双评人类一致度），每个时期并排三根柱子分别对应 <code>Reject</code>（全拒基线）、<code>Random</code>（随机基线）与 <code>Automated reviewer</code>。</li>
+<li><strong>纵轴与显著性检验</strong>：<strong>Balanced accuracy（平衡准确率）</strong>，误差条为 <strong>95% 自助法置信区间（5,000 次 bootstrap）</strong>。子抽样准确率双样本 z 检验（自动评审器 <code>n = 698 / 876</code>，人类 <code>n = 412</code>）显示，截止前（P = 0.319）与截止后（P = 0.921）在准确率上与人类一致度无显著差异；F1 分数的非参数 bootstrap 检验显示自动评审器高于人类组间一致性（P &lt; 0.001）。</li>
+</ul>
+<h4 id="2table-1-f1-fpr">（2）Table 1：不能只看“平衡准确率”和 F1，必须同时看 FPR 与方法备注<a class="headerlink" href="#2table-1-f1-fpr" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>评审组与测试期</th>
+<th>Balanced acc. (↑)</th>
+<th>Accuracy (↑)</th>
+<th>F1 score (↑)</th>
+<th>AUC (↑)</th>
+<th>FPR 假阳性率 (↓)</th>
+<th>FNR 假阴性率 (↓)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Human (NeurIPS 2021 一致性实验)</strong></td>
+<td><code>0.66</code></td>
+<td><code>0.73</code></td>
+<td><code>0.49</code></td>
+<td><code>0.65</code></td>
+<td><strong><code>0.17</code></strong></td>
+<td><code>0.52</code></td>
+</tr>
+<tr>
+<td><strong>截止前 (2017–2024)：Random / Always reject</strong></td>
+<td><code>0.50 / 0.50</code></td>
+<td><code>0.54 / 0.65</code></td>
+<td><code>0.47 / 0.00</code></td>
+<td><code>0.52 / 0.50</code></td>
+<td><code>0.47 / 0.00</code></td>
+<td><code>0.43 / 1.00</code></td>
+</tr>
+<tr>
+<td><strong>截止前 (2017–2024)：Automated Reviewer</strong></td>
+<td><code>0.69 ± 0.04</code></td>
+<td><code>0.65 ± 0.10</code></td>
+<td><code>0.62 ± 0.09</code></td>
+<td><code>0.69 ± 0.09</code></td>
+<td><strong><code>0.45 ± 0.10</code></strong></td>
+<td><code>0.17 ± 0.08</code></td>
+</tr>
+<tr>
+<td><strong>截止后 (2025)：Random / Always reject</strong></td>
+<td><code>0.52 / 0.50</code></td>
+<td><code>0.51 / 0.56</code></td>
+<td><code>0.48 / 0.00</code></td>
+<td><code>0.49 / 0.50</code></td>
+<td><code>0.50 / 0.00</code></td>
+<td><code>0.48 / 1.00</code></td>
+</tr>
+<tr>
+<td><strong>截止后 (2025)：Automated Reviewer</strong></td>
+<td><code>0.66 ± 0.03</code></td>
+<td><code>0.63 ± 0.09</code></td>
+<td><code>0.67 ± 0.09</code></td>
+<td><code>0.65 ± 0.10</code></td>
+<td><strong><code>0.52 ± 0.10</code></strong></td>
+<td><code>0.17 ± 0.07</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>注：表中 <code>±</code> 误差幅度表示 95% 自助法置信区间（bootstrapped confidence intervals）。</em></p>
+<p>读这张表要特别盯住三处原文亲自标明的边界（见 <em>Nature</em> 正文 <em>The automated reviewer</em> 一节及 <code>Methods</code> 评审器分析）：</p>
+<ol>
+<li><strong>错误方向相反（FPR 差异）</strong>：人类评审的<strong>假阳性率（FPR，把本该拒掉的错判为录用）只有 <code>0.17</code></strong>，代价是把不少稿件拒之门外（FNR <code>0.52</code>）；而自动评审器的 <strong>FPR 高达 <code>0.45</code>（截止前）与 <code>0.52</code>（截止后）</strong>，也就是接近一半不该录用的稿件在自动评审器这里能过关（FNR 仅 <code>0.17</code>），整体准确率（<code>0.65 / 0.63</code>）也低于人类的 <code>0.73</code>。</li>
+<li><strong>轻度数据污染线索</strong>：对比截止前（<code>0.69</code> 平衡准确率）与截止后（<code>0.66</code> 平衡准确率），分数微降，作者指出这表明大模型训练数据中<strong>可能存在轻度污染</strong>，不过影响有限，截止后仍保持在人类水平附近。</li>
+<li><strong>跨会议分布偏移（distribution shift）</strong>：人类一致性基线取自 <strong>NeurIPS 2021</strong> 投稿池，而自动评审器评估的是 <strong>ICLR</strong> 公开 OpenReview 投稿池（因为只有 ICLR 公开了全部拒稿记录，而现代双盲一致性实验只有 NeurIPS 2021 有）。作者明确说明两个投稿池并不同源，存在分布偏移，对比并非严格同池对照。</li>
+</ol>
+<h4 id="3fig-3ab-fig-3c-vs">（3）Fig. 3a–b 与 Fig. 3c：树搜索过程图 vs 节点预算缩放曲线<a class="headerlink" href="#3fig-3ab-fig-3c-vs" title="Permanent link">&para;</a></h4>
+<p><img alt="Fig. 3｜Template-free 四阶段树搜索流程示意（a）、抑制快捷学习特征实跑树样本（b）与实验节点预算 4–32 的生成稿件自动评审分曲线（c）" src="../assets/nature-2026-fig3.png" /></p>
+<p><em>图源：Lu et al., Nature 651, 914–919 (2026)，Fig. 3a–c（p. 918），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。</em></p>
+<ul>
+<li><strong>Fig. 3a（左上）与 Fig. 3b（右侧）</strong>：<strong>Fig. 3a</strong> 是 <code>Template-free</code>（v2）四阶段树搜索的流程与节点类型示意（用不同颜色和图标区分 <code>Non-buggy</code>、<code>Buggy</code>、<code>Best</code> 以及 <code>Debug</code> / <code>Refine</code> / <code>Hyperparameter</code> / <code>Ablation</code> / <code>Replication</code> / <code>Aggregation</code>）；<strong>Fig. 3b</strong> 才是一次真实的执行树样本（主题为抑制快捷学习特征 <code>suppressing fast-learning features to avoid shortcut reliance</code>），直观呈现一个分支从 <code>Root node</code> 出发，经报错修复、引入 CelebA / Waterbirds 数据集、直到 Stage 4 消融的完整轨迹。</li>
+<li><strong>Fig. 3c</strong>（上图左下，横轴与纵轴极易读混，请逐项核对）：</li>
+<li><strong>实验对象</strong>：<code>AI Scientist: template-free</code>（在 Waterbirds 与 CelebA 数据集上运行）。</li>
+<li><strong>横轴（<code>Number of experimental nodes</code>）</strong>：在树搜索中分配的实验节点预算，共设 <strong><code>4</code>、<code>8</code>、<code>16</code>、<code>32</code></strong> 四档（预算翻倍扩展）。</li>
+<li><strong>样本量 <code>n = 30</code> 与误差条</strong>：每一档节点预算均对应样本量 <strong><code>n = 30</code></strong> 篇生成稿件的均值，误差条是<strong>标准误（SE）</strong>（注意：<code>n = 30</code> 是每档评测的<strong>样本量</strong>，不是单棵树的节点上限）。</li>
+<li><strong>纵轴（<code>Paper scores given by the automated reviewer</code>）</strong>：自动评审器对最终生成稿件给出的论文分（图中随实验节点预算从 4 增至 32 呈上升趋势）。</li>
+</ul>
+<h4 id="4fig-2-iclr-2025-icbinb-workshop">（4）Fig. 2 与 ICLR 2025 ICBINB Workshop 投稿实验事实<a class="headerlink" href="#4fig-2-iclr-2025-icbinb-workshop" title="Permanent link">&para;</a></h4>
+<p><img alt="Fig. 2｜AI Scientist-v2 生成并通过顶会 Workshop 盲审一轮的投稿节选" src="../assets/nature-2026-fig2.png" /></p>
+<p><em>图源：Lu et al., Nature 651, 914–919 (2026)，Fig. 2（p. 917），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。</em></p>
+<p>为了观察真实人类同行评审的表现，作者在 <strong>UBC 行为研究伦理委员会协议（Protocol No. <code>H24-02652</code>）</strong> 批准以及 ICLR 大会主席与 workshop 组织者同意下，进行了一次真实投递：</p>
+<ul>
+<li><strong>投稿与伦理协议背景</strong>：用宽泛 workshop 主题提示运行 <code>Template-free</code> 模式后，作者向 ICLR 2025 ICBINB workshop 实际投递了 <strong>3 篇</strong>完整稿件（每篇选中后的生成流水线内部无人工修改稿件内容；关于作者如何筛选以及判定能否正式投稿还需核查什么，留待回到讲义完成后对照）。</li>
+<li><strong>盲审与撤稿事实</strong>：ICLR 2025 ICBINB workshop 共计 <strong>43 篇</strong>投稿进入评审。审稿人事先被告知提交稿件中含有少量 AI 生成论文（但不知具体篇目），并有权选择退出审稿。Fig. 2 展示了所投 3 篇中的 <strong>1 篇</strong>（报告了一项负结果，图内呈现其第 1、2、4、5 页局部），该篇在元评审前获得三位人类审稿人 <strong><code>6</code>（weak accept）、<code>7</code>（accept）、<code>6</code>（weak accept）</strong> 的分数，均分 <strong><code>6.33</code></strong>，排名进入所有投稿前 45% 并超过该 workshop 平均录用门槛。</li>
+<li><strong>审后撤稿</strong>：严格按照预先设定的伦理实验协议，<strong>所有 3 篇 AI 生成投稿在评审结束后无论结果全部撤稿</strong>，以避免在学术界尚无明确披露与规范前创下先例。</li>
+</ul>
+<blockquote>
+<p>读完 Part A 后，请带着这些结构事实回到 <a href="../handout/#systems">讲义案例一</a> 先自行思考 <code>先判断 ①</code> 与 <code>先判断 ③</code>（暂不急于展开折叠解析）。</p>
+</blockquote>
+<hr />
+<h2 id="autoresearch">Part B · Karpathy AutoResearch（commit 228791f）文件与日志读法<a class="headerlink" href="#autoresearch" title="Permanent link">&para;</a></h2>
+<p>讲义中用作短对照的是 Andrej Karpathy 开源的 <code>autoresearch</code>（课程分析固定为 commit <code>228791f</code>；完整 <code>program.md</code> 原文链接附于讲义折叠揭示区，以免提前剧透外层循环条款）。它比 <em>The AI Scientist</em> 轻量得多，聚焦单机训练实验的循环改代码。</p>
+<h3 id="1_1">1. 三份核心文件与运行台账各管什么<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h3>
+<p>按固定版本 README 组织，仓库由三份核心文件构成，运行中另维护一份台账：</p>
+<ul>
+<li><strong><code>prepare.py</code></strong>：只读脚本，负责数据准备、分词器与固定验证评估工具（Agent 不修改此文件）。</li>
+<li><strong><code>train.py</code></strong>：训练脚本，也是 Agent 在迭代过程中<strong>唯一改动</strong>的实验代码文件（围绕模型结构、优化器、超参数或训练技巧做修改并启动训练）。</li>
+<li><strong><code>program.md</code></strong>：给编程 Agent 读的“实验操作规程”。人类研究者事先把研究约定写在这份 Markdown 文档里——包括哪些文件能改、哪些不能改、指标如何读取、每步怎么记录日志以及如何判断留用或回退改动。</li>
+<li><strong><code>results.tsv</code></strong>（运行台账）：制表符（Tab）分隔的实验记录表，按顺序逐行记下每次尝试的提交标识、指标数值、显存占用、执行状态和改动摘要，供后续查账与比对。</li>
+</ul>
+<h3 id="2_1">2. 核心时间预算与规程超时处置<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h3>
+<p>固定版本 <code>program.md</code> 规定了两项清晰的时间规则，使不同候选改动尽量处于同一算力窗口下比较：</p>
+<ul>
+<li><strong>单次训练固定 <code>5 分钟</code></strong>：每次执行 <code>train.py</code> 的核心训练时长固定为 <strong>5 分钟</strong>（进程启动与编译时间另计，不挤占这 5 分钟训练对比窗）。</li>
+<li><strong>单轮进程超时处置 <code>10 分钟</code></strong>：<code>program.md</code> 规程要求 Agent 在某次运行（含启动、编译或训练卡死）总耗时超过 <strong>10 分钟</strong> 时主动终止该进程并按失败处置，防止单轮实验无限挂起（属于规程要求 Agent 执行的处置规则）。</li>
+</ul>
+<h3 id="3-val_bpb-keep-discard-crash">3. <code>val_bpb</code> 指标与 <code>keep / discard / crash</code> 日志读法<a class="headerlink" href="#3-val_bpb-keep-discard-crash" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>val_bpb</code></strong>：验证集上的 <strong>bits-per-byte（每字节比特数）</strong> 损失，用来衡量语言模型在验证数据上的预测误差；<strong>数值越低越好</strong>。</li>
+<li><strong>三种日志状态（<code>status</code>）</strong>：</li>
+<li><strong><code>keep</code>（保留）</strong>：代码成功跑完 5 分钟训练且 <code>val_bpb</code> 优于当前基线时保留该改动作为后续迭代的新起点；规程同时兼顾代码复杂度——若得分相当但实现显著更简洁也可保留，反之极小提升伴随过多复杂度则倾向不留。</li>
+<li><strong><code>discard</code>（丢弃）</strong>：代码跑完了但未满足保留条件，回退代码到上一次 <code>keep</code> 状态，但<strong>该次尝试的日志行保留</strong>，不抹去失败成本。</li>
+<li><strong><code>crash</code>（崩溃）</strong>：训练报错或因超过 10 分钟规程时限被终止而未产生有效评估。在 <code>results.tsv</code> 中，<code>crash</code> 行的 <code>val_bpb</code> 栏会以 <strong><code>0</code> 作为缺失占位符</strong>。读日志时必须把 <code>val_bpb</code> 和 <code>status</code> 绑在一起看——<code>0</code> 只表示“没有有效分”，<strong>绝不代表 <code>val_bpb</code> 降到了极佳的 <code>0</code></strong>，也不参与任何有效分数比较。</li>
+</ul>
+<p>以下按固定版本 <code>program.md</code>（commit <code>228791f</code>）中规定的五列字段与状态规则给出一条<strong>结构对照示意片段</strong>（仅用于展示列间对应与 <code>0</code> 占位读法，表内示例数值与改动文字为教学示意，非实跑分数）：</p>
+<div class="highlight"><pre><span></span><code>commit  val_bpb memory_gb   status  description
+a1b2c3d 1.012   44.0    keep    baseline run
+b2c3d4e 1.005   44.2    keep    tune learning rate schedule
+c3d4e5f 1.019   44.8    discard increase layer depth (worse val_bpb)
+d4e5f6g 0   0.0 crash   run aborted / OOM (placeholder 0, not a valid score)
+</code></pre></div>
+<blockquote>
+<p>读完 Part B 后，请回到 <a href="../handout/#systems">讲义案例一</a> 对照 5 分钟训练与 10 分钟超时，先完成全部三道 <code>先判断</code> 并展开对照；随后再回到下文 <strong>Part C</strong> 了解后续 <code>AI Scientist-v3</code> 架构延伸。</p>
+</blockquote>
+<hr />
+<h2 id="v3">Part C · 架构延伸：AI Scientist-v3（The Agentic Scientist）<a class="headerlink" href="#v3" title="Permanent link">&para;</a></h2>
+<p>在学习 v1（<code>Aider</code> 修错）和 v2（专门编写的 Python 树搜索框架）之后，你可能会问：如果今天已经有很多现成的通用编程 Agent（如 Claude Code、Codex、OpenCode、Pi 等），下一代科研自动化系统会怎样演进？</p>
+<p>讲义“后续进展”提到的 <strong>AI Scientist-v3</strong>——论文 <em>The Agentic Scientist: Orchestrating Coding Agents for Automated Scientific (Co-)Discovery</em>（Lange, Grillotti, Yamada, Charakorn &amp; Ha, Sakana AI，<a href="https://arxiv.org/abs/2610.18933v1"><code>arXiv:2610.18933v1</code></a>，2026-10-13 提交）及开源仓库 <a href="https://github.com/SakanaAI/AI-Scientist-v3#readme"><code>SakanaAI/AI-Scientist-v3</code></a>（Apache 2.0）——给出了代表性的架构路线。<strong>说明：本导读对 v3 仅依据已核的 <code>arXiv:2610.18933v1</code> 摘要与官方 README 介绍其架构与控制设计，不引用未另行逐节核验的正文实验与消融跑分数字。</strong></p>
+<h3 id="1-agent">1. 从专有脚本转向“任务定义 → 上层编排通用编程 Agent”<a class="headerlink" href="#1-agent" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>任务输入（<code>task.md</code> / <code>task/</code>）</strong>：研究者不再写死代码模板，而是通过结构化的任务描述（如 <code>task.md</code> 及配套工作区文件）定义研究目标与约束。</li>
+<li><strong>元控制器（meta-controller）调度</strong>：系统不自己重写一套只服务于写代码的底层代理，而是用上层元控制器在隔离环境中并行编排通用的外部编程 Agent——官方 README 列出支持 <strong><code>claude</code>、<code>codex</code>、<code>cursor</code>、<code>opencode</code>、<code>gemini</code>、<code>pi</code></strong> 等多种代理工具。</li>
+<li><strong>摘要定性结论</strong>：作者通过架构消融<strong>提示</strong>（suggesting），可靠的自主科研能力并不仅仅来自基座模型本身有多强，同样关键地依赖于<strong>跨 Agent 的上层编排层</strong>（orchestration layer）。</li>
+</ul>
+<h3 id="2-rubric">2. 默认六阶段、逐阶段 Rubric 核验与双重防篡改设计<a class="headerlink" href="#2-rubric" title="Permanent link">&para;</a></h3>
+<p>为了限制通用编程 Agent 在长链条运行中“自己改题”或“事后凑数”，v3 默认把端到端流程拆成<strong>六个阶段</strong>：</p>
+<p><code>task drafting</code>（任务起草）→ <code>investigation</code>（研究探索）→ <code>ablations</code>（消融）→ <code>sealed final evaluation</code>（密封终评）→ <code>post-hoc analysis</code>（事后分析）→ <code>paper</code>（论文撰写）</p>
+<p>其核心控制机制包括：</p>
+<ol>
+<li><strong>逐阶段 <code>rubric</code> 核验与自核验</strong>：不再等最后写完论文才抽检，而是在每个阶段结束时对照预先定义的核验准则（<code>rubric</code>）与自核验检查产出是否达标。</li>
+<li><strong>不可变 <code>task/</code> 快照</strong>：系统保留不可修改的 <code>task/</code> 快照，锁定最初冻结的任务边界与评测条件，防止 Agent 在探索中途顺手改写问题定义或评估规则。</li>
+<li><strong>密封终评（<code>final_evaluation/</code>）</strong>：将“允许反复试错调优的探索阶段”与“最终密封测试的终评阶段”在环境与目录上隔离开，避免探索过程污染终评。</li>
+</ol>
+<h3 id="3_1">3. 容器隔离、全工具权限与诚实降级报告<a class="headerlink" href="#3_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Docker 隔离与 <code>--allow yolo</code> 权限配置</strong>：默认在 <strong>Docker 容器</strong>中运行；容器内启动上述通用编程 Agent 时通常开启全工具自主权限（官方 README 标注参数为 <code>--allow yolo</code>），使 Agent 能在容器里自由读写和执行脚本。正因内部权限极高，官方 README 专门附上<strong>宿主机隔离安全警示</strong>，强调必须把外层容器与权限隔离守牢。</li>
+<li><strong>局部失败时的降级报告</strong>：只要<strong>研究探索（<code>investigation</code>）阶段成功且有不可变快照作为支撑</strong>，系统就可以基于已验证的探索证据撰写成文；若后续某些阶段失败，系统按协议<strong>如实降级报告</strong>失败与受限范围，而不是掩盖失败或强行补齐未完成的宣称。</li>
+<li><strong>共研（Co-scientist）定位</strong>：系统既可端到端自主运行，也可作为辅助人类科学家的共研工具——官方公开信息记录其早期开发版曾辅助研究团队完成 <strong>1 篇被 <code>ALIFE 2026</code> 录用的论文</strong>。</li>
+</ul>
+<p>从 v1 → v2 → v3 可以看到一条清晰线索：当底层执行器越来越通用、权限更大、阶段更长时，外层的阶段核验、冻结快照、隔离边界与预算／停止控制反而变得更关键——这也正是你在案例一和案例二要重点审查的核心。</p>
+<hr />
+<h2 id="pi-context">Part D · 案例二前置背景：Pi 首轮试点与 L09 Codex 批上下文<a class="headerlink" href="#pi-context" title="Permanent link">&para;</a></h2>
+<p><a href="../handout/#recovery-stop-case">讲义案例二</a> 分析的是一份<strong>课程团队内部开发记录（教学分析材料）</strong>：<strong>2026-10-21 Pi 首轮试点记录</strong>，并与次日（2026-10-22）L09 介绍的独立批作对照。如果你不是机械可解释性（MI）方向的同学，完全可以把本案当作“一个科研 Agent 执行脚本测试与记账审计”的通用工程案例来读。</p>
+<h3 id="1_2">1. 先把所有代号翻译成通用科研语言<a class="headerlink" href="#1_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>Pi</code> 与 <code>Codex</code></strong>：试点里的两个不同角色——<strong><code>Pi</code></strong> 是实际执行研究任务（跑测量脚本、整理笔记）的 Agent；<strong><code>Codex</code></strong> 是负责修改和改进这套研究工作流／控制脚本的改进代理。</li>
+<li><strong><code>GPT-2 small</code></strong>：本试点中的<strong>被测实验对象</strong>（一个开源小型语言模型）。非 MI 方向同学只需把它类比成“程序测试里的被测系统”或“生物实验里等待测量的样本”，不需要懂它内部的注意力头结构。</li>
+<li><strong><code>T0</code> 与 <code>T1</code>（两项测试分析任务）</strong>：课程团队用来检验这套研究流程的两项小任务——<strong><code>T0</code></strong> 允许调用受限脚本对被测模型做补充测量；<strong><code>T1</code></strong> 不做新测量，只对已有运行记录做重分析。<strong>两项任务都明确要求最终交付带核验的完整研究笔记</strong>。</li>
+<li><strong><code>H0 / Hg / Hd / Hc</code>（四套待比较的 Agent 执行版本）</strong>：<code>H0</code> 是原始基线版本；<code>Hg</code> 和 <code>Hd</code> 是两个试图改进它的候选版本；<code>Hc</code> 是把候选特点合在一起的组合版本（本轮中 <code>Hc</code> 还未实际试跑）。</li>
+<li><strong>“180 次前向计算” vs “0 份完整研究笔记”</strong>：<code>180 次前向计算</code>意味着底层程序确实在 <code>GPT-2 small</code> 上跑完过 180 次真实模型推理运算；但“完整研究笔记”不只是把底层数据算出来，还要求对结果完成核验、写出有依据的解释并正式落盘保存。</li>
+<li><strong>“估算只多留 <code>4,096</code> token” vs “后端单次最大输出配置 <code>65,536</code> token”</strong>：试点为整轮设定的总开销上限是 <strong><code>250,000</code> token</strong>。但初始控制层在决定“是否放行下一步请求”时，把中断返回的已知用量加上按消息字节做的粗略估算，<strong>估算里只额外预留了 <code>4,096</code> token 缓冲</strong>；与此同时，后台模型 API 配置的<strong>单次最大输出限额却允许一次吐出高达 <code>65,536</code> token</strong>。打个生活比方：就像发请求扣款前，记账程序只在估算里多留了 4 千元准备金，但银行卡实际设置的单笔最高支付限额却开到了 6.5 万元。</li>
+</ul>
+<h3 id="2-2026-10-21-pi">2. 2026-10-21 Pi 首轮试点脱敏观察表<a class="headerlink" href="#2-2026-10-21-pi" title="Permanent link">&para;</a></h3>
+<p>首轮试点累计启动 <strong>6 次 Pi 研究执行、3 次 Codex 改进会话</strong>，共产生 <strong>180 次</strong>真实模型前向计算，最终交付 <strong>0 份</strong>完整研究笔记。逐项记录如下：</p>
+<table>
+<thead>
+<tr>
+<th>任务与版本</th>
+<th>观察到的运行与控制动作</th>
+<th>笔记与交付状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>T0</code>，<code>H0 / Hg / Hd</code></strong></td>
+<td>三个版本均完成了底层前向计算，但都在运行到 <strong><code>240 s</code></strong> 时被中断</td>
+<td><strong>均未保存完整研究笔记</strong>；仅 <code>Hd</code> 在日志中留下一句“测量完成，现整理笔记”</td>
+</tr>
+<tr>
+<td><strong><code>T0</code>，组合版 <code>Hc</code></strong></td>
+<td>在启动前被预算准入机制拦截，<strong>未试跑</strong></td>
+<td>无运行交付</td>
+</tr>
+<tr>
+<td><strong><code>T1</code>，<code>H0</code></strong></td>
+<td>前两次运行均在 <strong><code>240 s</code></strong> 时中断；第三次因触发预算审计而被主动终止</td>
+<td>三次均<strong>无研究笔记</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>同批账目与配置核对细节：</strong></p>
+<ul>
+<li><strong>准入估算 vs 后端配置</strong>：发起请求前控制层估算额外预留 <strong><code>4,096</code> token</strong>，后端单次最大输出允许 <strong><code>65,536</code> token</strong>，试点预设整轮总上限为 <strong><code>250,000</code> token</strong>。</li>
+<li><strong>总量字段填写</strong>：原 <code>H0</code> 结果记录曾把已知的 <strong><code>11,595</code> token</strong> 直接填入了“总量”字段中。</li>
+</ul>
+<h3 id="3-2026-10-22l09-codex">3. 次日（2026-10-22）L09 Codex 独立批的背景身份<a class="headerlink" href="#3-2026-10-22l09-codex" title="Permanent link">&para;</a></h3>
+<p>阅读案例二时，讲义还会把另一份开发记录并置作为反差参照——即 <a href="../../lesson-09/handout/#codex-case">第 9 课案例二</a> 介绍的 <strong>2026-10-22 Codex 重分析</strong>：</p>
+<ul>
+<li><strong>批次与参与方身份</strong>：它是 10-21 Pi 首轮次日（<strong>2026-10-22</strong>）<strong>独立冻结的新批次</strong>，<strong>Pi 完全未参与</strong>；其证据身份是跨校验修复的开发记录。</li>
+<li><strong>演进顺序与核对口径</strong>：该批按子任务依次推进——<code>study-02</code> 因两次连接失败关闭；恢复后的 <strong><code>study-03</code></strong> 冻结方法、任务与评价输入；<strong><code>study-04 / study-05</code></strong> 沿用同一冻结条件，并分别修复两类<strong>确定性校验器脚本 bug</strong>（即仅检查来源字段与运行引用格式的确定性脚本缺陷，不涉及重改研究目标或评估语义）。该批在获准的研究调用次数（<code>21/30</code>）、执行尝试次数（<code>10/12</code>）及已完成输出身份指纹清晰可核的前提下推进（其中 3 次调用缺用量，因此该批<strong>完整 token 总量仍记为未知</strong>）。</li>
+</ul>
+<blockquote>
+<p>读完 Part D 后，请回到 <a href="../handout/#recovery-stop-case">讲义案例二</a>，根据本页整理好的输入表与账目事实，先独立完成案例二的三道 <code>先判断</code>，再展开折叠区对照核对。</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

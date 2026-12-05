@@ -1488,8 +1488,12 @@
 </tr>
 </tbody>
 </table>
+<div>
 <blockquote>
 <p>来源参考：Lu, C. et al. "Towards end-to-end automation of AI research." <em>Nature</em> (2026). DOI: <a href="https://www.nature.com/articles/s41586-026-10265-5">10.1038/s41586-026-10265-5</a>。用途：分析端到端自动化的任务范围、评价证据和仍需人工判断的边界。<strong>不外推为通用自主科研能力</strong>——论文报告的是特定机器学习研究设置下的系统表现；三篇送审稿中一篇评分超过工作坊平均接收阈值，但按预设协议在审后撤回；该工作坊接收率为 70%，研究团队内部判断三篇均未达到 ICLR 主会标准。这不等于顶会正式接收，也不适用于所有学科。</p>
+</blockquote>
+</div>
+<blockquote>
 <p>来源参考：Karpathy. <a href="https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117"><em>AutoResearch</em>（commit <code>228791f</code>）</a>。用途：分析固定时间预算、固定 <code>val_bpb</code> 评价、<code>keep/discard/crash</code> 日志和回退的最小循环骨架。它是 2026 年工程案例，不是经典理论，也不证明通用自主科研能力。</p>
 </blockquote>
 <p>该系统的工件分析绑定该 commit 的 <a href="https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md"><code>program.md</code></a>，只摘出可核对字段：仅修改 <code>train.py</code>、单次固定时间预算、以 <code>val_bpb</code> 为评价指标，并记录 <code>keep / discard / crash</code>。这是源文档字段的课堂重绘，不是系统运行截图或实验结果。</p>
@@ -1574,8 +1578,10 @@
 <p>另一个按固定版本保留的分析对象是 Prime Agent（PrimeIntellect，构建于极简 harness pi 之上）代表另一个值得对照的设计方向：<strong>把循环的约束本身做成可持久化的状态</strong>——其 <code>/autonomous</code> 模式在 turn/token/time 预算内运行并可配置质量门，官方明确自述"通过一个门只证明该门所验证的内容，到达预算上限不等于任务成功"；其 Continual Harness 机制则尝试让 harness 的补充说明、记忆与子 Agent 规格以证据支撑的小步更新持久化（支撑论文 arXiv:2605.09998 与 arXiv:2512.24601 均为预印本，未经同行评议）。</p>
 <p>用本课四约束审视它：预算与质量门设计可与 讲义第三节 逐项对照，但"通过门 ≠ 任务成功"恰恰说明——无论 harness 多复杂，停止条件的解释权和回退决定仍必须由研究者保留。本课程现有材料未提供该版本的独立复现，因此只把它作为分析对象：钉死版本的 README 见 <a href="../../../../course/reading-list/">reading-list.md</a> 第 11 课新增案例条目；不进学生安装清单，不外推为"AI 已能自主科研"的任何变体。</p>
 <hr />
+<div>
 <h3 id="2026-10-22">2026-10-22 原文校准：单次限时与总循环额度<a class="headerlink" href="#2026-10-22" title="Permanent link">&para;</a></h3>
 <p>复核上述固定版本的<code>program.md</code>：单次训练固定5分钟，另给单次异常超时处理；外层明确要求持续循环，直到人工停止。因此不能把它描述为已具备有限总次数／总时长的完整课程循环。课程另加总额度、失败计数和最终评价隔离，是课程设计要求。原文件用0作为崩溃指标占位，读表必须同时读<code>crash</code>状态；本课程未知用量仍记为未知，不能抄成零成本。规则声明也不证明系统权限隔离已被验证。</p>
+</div>
 
 
 
