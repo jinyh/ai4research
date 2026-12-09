@@ -1588,8 +1588,8 @@
 </tr>
 <tr>
 <td><strong>核心步骤</strong></td>
-<td><strong>① 创意生成与查重</strong>：以起始模板实验为起点，迭代扩充想法档案（标题、假设、实验计划、1–10 分自评），调 Semantic Scholar API 最多 <strong>10 轮</strong>检索过滤太相似的想法。<br><strong>② 线性实验循环</strong>：选定一个想法后制订最多 <strong>5 项实验</strong>的顺序计划；调 <strong>Aider</strong> 改代码并运行，若出错则捕获报错日志让 Aider 修补，每次实验最多 <strong>4 轮</strong>调试重试；单次实验执行超时上限 <strong>7,200 s（2 小时）</strong>；每步的指标、图表与观察记入 <strong>实验日志（experimental journal）</strong> 供后续实验读取。<br><strong>③ 写稿与编译</strong>：Aider 据日志和图表逐节填入标准会议 LaTeX 模板，调 Semantic Scholar API 最多 <strong>20 轮</strong>检索生成相关工作与引用，并经多轮自动修改与最多 <strong>5 轮</strong> LaTeX 编译纠错</td>
-<td><strong>① 泛化构思</strong>：生成类似摘要的高级研究提案，并配合文献检索做多轮反思。<br><strong>② 四阶段 agentic tree search（Fig. 3a–b）</strong>：由“实验进度管理器”协调四阶段，每节点单次实验上限 <strong>1 小时</strong>，阶段结束时由 LLM 评估器选出最有希望的叶子节点（<code>Best</code>）作下一阶段起点：<br>· <strong>Stage 1 基线实现</strong>：写出可运行原型即停；<br>· <strong>Stage 2 超参调优</strong>：收敛且在至少 2 个数据集跑通即停（记录已测超参防重复）；<br>· <strong>Stage 3 研究议程树搜索</strong>：耗尽分配计算预算即停；<br>· <strong>Stage 4 消融实验</strong>：耗尽分配计算预算即停（记录已测条件防重复）。<br><strong>③ 直接写稿与排版反思</strong>：汇聚各阶段图表为复合图，由推理模型直接生成 LaTeX 并配合 LaTeX linter 与 VLM 图文对齐检查（全流程通常耗时<strong>数小时至 15 小时以上</strong>）</td>
+<td><strong>① 创意生成与查重</strong>：以起始模板实验为起点，迭代扩充想法档案（标题、假设、实验计划、1–10 分自评），调 Semantic Scholar API 最多 <strong>10 轮</strong>检索过滤太相似的想法。<br><strong>② 线性实验循环</strong>：选定一个想法后制订最多 <strong>5 项实验</strong>的顺序计划；调 <strong>Aider</strong> 改代码并运行，若出错则捕获报错日志让 Aider 修补，每次实验最多 <strong>4 轮</strong>调试重试；单次实验执行超时上限 <strong>7,200 s（2 小时）</strong>；每步的指标、图表与观察记入 <strong>实验日志（experimental journal）</strong> 供后续实验读取。<br><strong>③ 写稿与编译</strong>：Aider 据日志和图表逐节填入标准会议 LaTeX 模板，调 Semantic Scholar API 最多 <strong>20 轮</strong>检索生成相关工作与引用，并经多轮自动修改与最多 <strong>5 轮</strong> LaTeX 编译纠错。<br><strong>④ 自动评审</strong>：成稿送入自动评审器打分（见下文第 4 节）</td>
+<td><strong>① 泛化构思</strong>：由 <strong><code>OpenAI o3</code></strong> 生成类似摘要的高级研究提案，并配合文献检索做多轮反思。<br><strong>② 四阶段 agentic tree search（Fig. 3a–b）</strong>：由“实验进度管理器”协调四阶段，每节点单次实验上限 <strong>1 小时</strong>，阶段结束时由 LLM 评估器选出最有希望的叶子节点（<code>Best</code>）作下一阶段起点：<br>· <strong>Stage 1 基线实现</strong>：写出可运行原型即停；<br>· <strong>Stage 2 超参调优</strong>：收敛且在至少 2 个数据集跑通即停（记录已测超参防重复）；<br>· <strong>Stage 3 研究议程树搜索</strong>：耗尽分配计算预算即停；<br>· <strong>Stage 4 消融实验</strong>：耗尽分配计算预算即停（记录已测条件防重复）。<br><strong>③ 直接写稿与排版反思</strong>：先汇聚各阶段图表为复合图，再由推理模型（原文示例为 <strong><code>OpenAI o1</code></strong>）结合特定 workshop 格式提示（如 ICBINB 侧重负结果）直接生成 LaTeX，并经多轮 LaTeX linter 与 <strong><code>GPT-4o</code> VLM</strong> 图文对齐反思（全流程通常耗时<strong>数小时至 15 小时以上</strong>）。<br><strong>④ 自动评审</strong>：成稿同样送入自动评审器（<code>o4-mini</code>）打分</td>
 </tr>
 <tr>
 <td><strong>产出工件</strong></td>
@@ -1598,11 +1598,49 @@
 </tr>
 </tbody>
 </table>
+<p><strong>v2 并非由单个模型包打天下，而是按能力与性价比做多模型异构分工（Methods）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>承担环节</th>
+<th>原文选择理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>OpenAI o3</code></strong></td>
+<td>① 泛化构思（idea generation）；② 实验脚本跑完后的代码评语（code critique）</td>
+<td>强推理能力</td>
+</tr>
+<tr>
+<td><strong><code>Anthropic Claude Sonnet 4</code></strong></td>
+<td>默认代码生成（为每个节点及 <code>Debug / Refine</code> 子节点生成实验计划与 Python 脚本）</td>
+<td>代码实现能力</td>
+</tr>
+<tr>
+<td><strong><code>OpenAI GPT-4o</code></strong></td>
+<td>① 实验阶段 VLM 审图；② 树内 <code>non-buggy</code> 节点的 best-first search 选点；③ 写稿阶段 VLM 审阅图—图注—正文对齐</td>
+<td>高性价比的视觉语言理解与候选评估</td>
+</tr>
+<tr>
+<td><strong><code>OpenAI o4-mini</code></strong></td>
+<td>论文自动评审器（5 次独立审稿 + Area Chair 元评审）</td>
+<td>评审阶段高性价比推理</td>
+</tr>
+<tr>
+<td><strong><code>OpenAI o1</code></strong> <em>(写稿示例)</em></td>
+<td>写稿阶段直接生成 LaTeX 论文稿件（替代 v1 的 Aider，随后接 linter 与 <code>GPT-4o</code> 反思）</td>
+<td>推理模型直接成稿（Methods 原文写作 <code>such as OpenAI's o1</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：每个阶段结束后负责评估叶节点并挑出 <code>[Best]</code> 的 <code>LLM-based evaluator</code>，原文 <code>Methods</code> 未单独指明具体模型名。阅读下文 </em><em>Fig. 1b</em><em> 时也要把两者分开：默认流水线按上表多模型协同，而 Fig. 1b 是把</em><em>核心执行／生成基础模型</em><em>替换成不同发布日期的模型后，统一由 <code>o4-mini</code> 自动评审器打出的跨代趋势。</em></p>
 <p><strong>读懂 v2 树内单个节点是如何判断 <code>buggy</code> 还是 <code>non-buggy</code> 的（Methods）：</strong></p>
 <ol>
 <li>节点先由代码模型（默认 <code>Claude Sonnet 4</code>）写出实验计划与 Python 脚本，立即送入解释器运行；<strong>只要运行报错</strong>，直接记录报错堆栈并把节点标为 <strong><code>buggy</code></strong>，结束本节点周期。</li>
-<li>若运行成功，脚本将训练／验证损失与指标存为 <code>.npy</code>（numpy）文件并生成可视化图表；接着系统把<strong>图表直接交给视觉语言模型 VLM（<code>GPT-4o</code>）审图</strong>——如果 VLM 发现坐标轴无意义、图例缺失或图像有误导性等问题，该节点同样被标为 <strong><code>buggy</code></strong> 并留下修改建议；只有执行无误且通过 VLM 审图的节点才标为 <strong><code>non-buggy</code></strong>。</li>
-<li>并行扩展时，系统按预设概率抽取 <code>buggy</code> 节点尝试修错（<code>Debug</code>），其余情形则用 <strong><code>GPT-4o</code> 引导的 best-first search（最佳优先搜索）</strong> 从 <code>non-buggy</code> 节点中挑分支细化（<code>Refine</code>，并结合 <code>o3</code> 对运行后代码的评语；树内节点排序所看的具体评价维度见原文 Methods，留待你在讲义第③题中与 Fig. 3c 对比）。树中另设 <code>Replication</code>（换不同随机种子复现）与 <code>Aggregation</code>（只做结果均值／标准差汇总绘图，不新跑实验）专用节点。</li>
+<li>若运行成功，脚本将训练／验证损失与指标存为 <code>.npy</code>（numpy）文件并生成可视化图表，同时由 <strong><code>OpenAI o3</code></strong> 对运行后的脚本给出代码评语并存入该节点记录；接着系统把<strong>图表直接交给视觉语言模型 VLM（<code>GPT-4o</code>）审图</strong>——如果 VLM 发现坐标轴无意义、图例缺失或图像有误导性等问题，该节点同样被标为 <strong><code>buggy</code></strong> 并留下修改建议；只有执行无误且通过 VLM 审图的节点才标为 <strong><code>non-buggy</code></strong>。</li>
+<li>并行扩展时，系统按预设概率抽取 <code>buggy</code> 节点尝试修错（<code>Debug</code>），其余情形则用 <strong><code>GPT-4o</code> 引导的 best-first search（最佳优先搜索）</strong> 从 <code>non-buggy</code> 节点中挑分支细化（<code>Refine</code>；树内节点排序所看的具体评价维度见原文 Methods，留待你在讲义第③题中与 Fig. 3c 对比）。不论 <code>Debug</code> 还是 <code>Refine</code>，新子节点的计划与代码均由 <code>Claude Sonnet 4</code> 生成并<strong>并发执行</strong>。除 <code>Hyperparameter</code>（Stage 2）与 <code>Ablation</code>（Stage 4）外，树中还常在各阶段 <code>[Best]</code> 节点下设 <code>Replication</code>（换不同随机种子复现）与 <code>Aggregation</code>（只做结果均值／标准差汇总绘图，不新跑实验）专用节点。</li>
 </ol>
 <h3 id="4">4. 逐图扫盲：怎么读原论文里的关键图表<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
 <h4 id="1fig-1b-fig-1cthe-automated-reviewer">（1）Fig. 1b 与 Fig. 1c：自动评审器（The Automated Reviewer）与跨代模型趋势<a class="headerlink" href="#1fig-1b-fig-1cthe-automated-reviewer" title="Permanent link">&para;</a></h4>
@@ -1611,12 +1649,12 @@
 <p>论文需要批量给大量 AI 生成的稿件打分，于是用 <code>o4-mini</code> 搭了一套<strong>自动评审器</strong>：读取论文 PDF，依据 NeurIPS 官方审稿指南独立跑 <strong>5 次</strong>结构化审稿，再让一个充当 Area Chair（领域主席）的 LLM 汇总成一份元评审（meta-review），给出最终录用／拒稿决定和综合分（1–10 分制）。</p>
 <ul>
 <li><strong>Fig. 1b（跨模型发布时间的论文分数曲线）</strong>：</li>
-<li><strong>横轴</strong>：底层基础语言模型的发布日期（从 2023 年中的 <code>GPT-4</code>、2024 年春的 <code>Gemini-1.5</code> 与 <code>Sonnet-3</code>，一直到 2025 年中的 <code>o3</code>、<code>Sonnet-4</code>、<code>Gemini-2.5</code> 等）。</li>
-<li><strong>纵轴（特别注意）</strong>：<strong><code>AI reviewer paper score</code>——这是上述自动评审器给生成稿件打的论文分</strong>，而不是人类审稿会场的最终得分。</li>
-<li><strong>样本量与误差带</strong>：每个模型点标注均值，<code>template-free</code> 每点 <code>n = 6</code>、<code>template-based</code> 每点 <code>n = 3</code>；图内图例将拟合阴影标为 <code>95% confidence interval</code>，而正文 Fig. 1 图注称误差条与阴影区表示标准误（SE）。拟合结果给出 R² = 0.517，P &lt; 0.00001。</li>
+<li><strong>横轴</strong>：替换掉的核心基础语言模型的发布日期（从 2023 年中的 <code>GPT-4</code>、2024 年春的 <code>Gemini-1.5</code> 与 <code>Sonnet-3</code>，一直到 2025 年中的 <code>o3</code>、<code>Sonnet-4</code>、<code>Gemini-2.5</code> 等；图中 <code>GPT-4o</code>、<code>Sonnet-3.5</code> 各出现两次，分别对应不同发布日期的子版本）。</li>
+<li><strong>纵轴（特别注意）</strong>：<strong><code>AI reviewer paper score</code>——这是上述 <code>o4-mini</code> 自动评审器给生成稿件打的论文分（1–10 分制）</strong>，而不是人类审稿会场的最终得分；即使最新一代模型，均值也在约 <strong><code>3.5–4.5</code></strong> 分区间，正文表述为“平均<strong>接近</strong>机器学习会议 workshop 的临界可接受线（borderline acceptability）”。</li>
+<li><strong>样本量与误差带</strong>：每个模型点标注均值，<code>template-free</code>（红圆点）每点 <code>n = 6</code>、<code>template-based</code>（蓝方块）每点 <code>n = 3</code>，绿色拟合线将两组数据合并拟合（R² = 0.517，P &lt; 0.00001）；图内图例将拟合阴影标为 <code>95% confidence interval</code>，而正文 Fig. 1 图注称误差条与阴影区表示标准误（SE）。</li>
 <li><strong>Fig. 1c（自动评审器 vs 人类历史审稿一致性）</strong>：</li>
 <li><strong>横轴与分组</strong>：两个测试时期——<code>Before cutoff (2017–2024)</code>（训练截止日期前，取自 OpenReview ICLR 数据集 <strong>1,000 篇</strong>论文）与 <code>After cutoff (2025)</code>（截止日期后的干净测试集）。图内用<strong>水平虚线</strong>标出 <code>Human</code> 基线（NeurIPS 2021 一致性实验中约 10% 随机送往两套独立评审委员会的双评人类一致度），每个时期并排三根柱子分别对应 <code>Reject</code>（全拒基线）、<code>Random</code>（随机基线）与 <code>Automated reviewer</code>。</li>
-<li><strong>纵轴与显著性检验</strong>：<strong>Balanced accuracy（平衡准确率）</strong>，误差条为 <strong>95% 自助法置信区间（5,000 次 bootstrap）</strong>。子抽样准确率双样本 z 检验（自动评审器 <code>n = 698 / 876</code>，人类 <code>n = 412</code>）显示，截止前（P = 0.319）与截止后（P = 0.921）在准确率上与人类一致度无显著差异；F1 分数的非参数 bootstrap 检验显示自动评审器高于人类组间一致性（P &lt; 0.001）。</li>
+<li><strong>纵轴与显著性检验</strong>：图柱画的是 <strong>Balanced accuracy（平衡准确率）</strong>，误差条为 <strong>95% 自助法置信区间（5,000 次 bootstrap）</strong>。需注意图注中的双样本 z 检验（自动评审器 <code>n = 698 / 876</code>，人类 <code>n = 412</code>）针对的是下表中的<strong>子抽样整体准确率（Accuracy）</strong>而非平衡准确率，显示截止前（P = 0.319）与截止后（P = 0.921）与人类一致度无显著差异；F1 分数的非参数 bootstrap 检验显示自动评审器高于人类组间一致性（P &lt; 0.001）。</li>
 </ul>
 <h4 id="2table-1-f1-fpr">（2）Table 1：不能只看“平衡准确率”和 F1，必须同时看 FPR 与方法备注<a class="headerlink" href="#2table-1-f1-fpr" title="Permanent link">&para;</a></h4>
 <table>
@@ -1682,7 +1720,7 @@
 <p><em>注：表中 <code>±</code> 误差幅度表示 95% 自助法置信区间（bootstrapped confidence intervals）。</em></p>
 <p>读这张表要特别盯住三处原文亲自标明的边界（见 <em>Nature</em> 正文 <em>The automated reviewer</em> 一节及 <code>Methods</code> 评审器分析）：</p>
 <ol>
-<li><strong>错误方向相反（FPR 差异）</strong>：人类评审的<strong>假阳性率（FPR，把本该拒掉的错判为录用）只有 <code>0.17</code></strong>，代价是把不少稿件拒之门外（FNR <code>0.52</code>）；而自动评审器的 <strong>FPR 高达 <code>0.45</code>（截止前）与 <code>0.52</code>（截止后）</strong>，也就是接近一半不该录用的稿件在自动评审器这里能过关（FNR 仅 <code>0.17</code>），整体准确率（<code>0.65 / 0.63</code>）也低于人类的 <code>0.73</code>。</li>
+<li><strong>错误方向相反（FPR 差异）</strong>：人类评审的<strong>假阳性率（FPR，把本该拒掉的错判为录用）只有 <code>0.17</code></strong>，代价是把不少稿件拒之门外（FNR <code>0.52</code>）；而自动评审器的 <strong>FPR 高达 <code>0.45</code>（截止前）与 <code>0.52</code>（截止后）</strong>，也就是接近一半不该录用的稿件在自动评审器这里能过关（FNR 仅 <code>0.17</code>），整体准确率（<code>0.65 / 0.63</code>）不仅低于人类的 <code>0.73</code>，在截止前甚至与全拒基线（<code>Always reject</code> <code>0.65</code>）持平——这也说明只看单一准确率极易失真。</li>
 <li><strong>轻度数据污染线索</strong>：对比截止前（<code>0.69</code> 平衡准确率）与截止后（<code>0.66</code> 平衡准确率），分数微降，作者指出这表明大模型训练数据中<strong>可能存在轻度污染</strong>，不过影响有限，截止后仍保持在人类水平附近。</li>
 <li><strong>跨会议分布偏移（distribution shift）</strong>：人类一致性基线取自 <strong>NeurIPS 2021</strong> 投稿池，而自动评审器评估的是 <strong>ICLR</strong> 公开 OpenReview 投稿池（因为只有 ICLR 公开了全部拒稿记录，而现代双盲一致性实验只有 NeurIPS 2021 有）。作者明确说明两个投稿池并不同源，存在分布偏移，对比并非严格同池对照。</li>
 </ol>
@@ -1690,20 +1728,20 @@
 <p><img alt="Fig. 3｜Template-free 四阶段树搜索流程示意（a）、抑制快捷学习特征实跑树样本（b）与实验节点预算 4–32 的生成稿件自动评审分曲线（c）" src="../assets/nature-2026-fig3.png" /></p>
 <p><em>图源：Lu et al., Nature 651, 914–919 (2026)，Fig. 3a–c（p. 918），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。</em></p>
 <ul>
-<li><strong>Fig. 3a（左上）与 Fig. 3b（右侧）</strong>：<strong>Fig. 3a</strong> 是 <code>Template-free</code>（v2）四阶段树搜索的流程与节点类型示意（用不同颜色和图标区分 <code>Non-buggy</code>、<code>Buggy</code>、<code>Best</code> 以及 <code>Debug</code> / <code>Refine</code> / <code>Hyperparameter</code> / <code>Ablation</code> / <code>Replication</code> / <code>Aggregation</code>）；<strong>Fig. 3b</strong> 才是一次真实的执行树样本（主题为抑制快捷学习特征 <code>suppressing fast-learning features to avoid shortcut reliance</code>），直观呈现一个分支从 <code>Root node</code> 出发，经报错修复、引入 CelebA / Waterbirds 数据集、直到 Stage 4 消融的完整轨迹。</li>
+<li><strong>Fig. 3a（左上）与 Fig. 3b（右侧）</strong>：<strong>Fig. 3a</strong> 是 <code>Template-free</code>（v2）四阶段树搜索的流程与节点类型示意（用边框与填充色区分 <code>Non-buggy</code>、<code>Buggy</code>、<code>Best</code> 以及 <code>Debug</code> / <code>Refine</code> / <code>Hyperparameter</code> / <code>Ablation</code> / <code>Replication</code> / <code>Aggregation</code>）；<strong>Fig. 3b</strong> 是一次真实的执行树样本（主题为抑制快捷学习特征 <code>suppressing fast-learning features to avoid shortcut reliance</code>），直观呈现一个分支从 <code>Root node</code> 出发，经报错修复、引入 CelebA / Waterbirds 数据集、直到 Stage 4 消融的完整轨迹。<strong>读图特别注意颜色编码不通用</strong>：Fig. 3a 图例里红框代表 <code>Buggy</code>、蓝框代表 <code>Non-buggy</code>，但右侧 <strong>Fig. 3b 的填充色只代表所属阶段（红＝Stage 2、蓝＝Stage 3、黄＝Stage 4，带绿勾的才是胜出主干路径）</strong>，切勿把 Fig. 3b Stage 2 那一排红方块误读成“全是 Buggy 节点”。</li>
 <li><strong>Fig. 3c</strong>（上图左下，横轴与纵轴极易读混，请逐项核对）：</li>
 <li><strong>实验对象</strong>：<code>AI Scientist: template-free</code>（在 Waterbirds 与 CelebA 数据集上运行）。</li>
 <li><strong>横轴（<code>Number of experimental nodes</code>）</strong>：在树搜索中分配的实验节点预算，共设 <strong><code>4</code>、<code>8</code>、<code>16</code>、<code>32</code></strong> 四档（预算翻倍扩展）。</li>
 <li><strong>样本量 <code>n = 30</code> 与误差条</strong>：每一档节点预算均对应样本量 <strong><code>n = 30</code></strong> 篇生成稿件的均值，误差条是<strong>标准误（SE）</strong>（注意：<code>n = 30</code> 是每档评测的<strong>样本量</strong>，不是单棵树的节点上限）。</li>
-<li><strong>纵轴（<code>Paper scores given by the automated reviewer</code>）</strong>：自动评审器对最终生成稿件给出的论文分（图中随实验节点预算从 4 增至 32 呈上升趋势）。</li>
+<li><strong>纵轴（<code>Paper scores given by the automated reviewer</code>）</strong>：自动评审器对最终生成稿件给出的论文分（10 分制）。<strong>注意纵轴截断放大在 <code>3.2–4.1</code> 区间</strong>：<code>4 → 8 → 16</code> 节点间均值增幅平缓（约 <code>3.30 → 3.37 → 3.40</code>，误差条明显重叠），主要跃升出现在 <code>32</code> 节点（约 <code>3.93</code>，全段总增幅约 <code>0.6</code> 分）。</li>
 </ul>
 <h4 id="4fig-2-iclr-2025-icbinb-workshop">（4）Fig. 2 与 ICLR 2025 ICBINB Workshop 投稿实验事实<a class="headerlink" href="#4fig-2-iclr-2025-icbinb-workshop" title="Permanent link">&para;</a></h4>
 <p><img alt="Fig. 2｜AI Scientist-v2 生成并通过顶会 Workshop 盲审一轮的投稿节选" src="../assets/nature-2026-fig2.png" /></p>
 <p><em>图源：Lu et al., Nature 651, 914–919 (2026)，Fig. 2（p. 917），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。</em></p>
 <p>为了观察真实人类同行评审的表现，作者在 <strong>UBC 行为研究伦理委员会协议（Protocol No. <code>H24-02652</code>）</strong> 批准以及 ICLR 大会主席与 workshop 组织者同意下，进行了一次真实投递：</p>
 <ul>
-<li><strong>投稿与伦理协议背景</strong>：用宽泛 workshop 主题提示运行 <code>Template-free</code> 模式后，作者向 ICLR 2025 ICBINB workshop 实际投递了 <strong>3 篇</strong>完整稿件（每篇选中后的生成流水线内部无人工修改稿件内容；关于作者如何筛选以及判定能否正式投稿还需核查什么，留待回到讲义完成后对照）。</li>
-<li><strong>盲审与撤稿事实</strong>：ICLR 2025 ICBINB workshop 共计 <strong>43 篇</strong>投稿进入评审。审稿人事先被告知提交稿件中含有少量 AI 生成论文（但不知具体篇目），并有权选择退出审稿。Fig. 2 展示了所投 3 篇中的 <strong>1 篇</strong>（报告了一项负结果，图内呈现其第 1、2、4、5 页局部），该篇在元评审前获得三位人类审稿人 <strong><code>6</code>（weak accept）、<code>7</code>（accept）、<code>6</code>（weak accept）</strong> 的分数，均分 <strong><code>6.33</code></strong>，排名进入所有投稿前 45% 并超过该 workshop 平均录用门槛。</li>
+<li><strong>投稿与伦理协议背景</strong>：用宽泛 workshop 主题提示运行 <code>Template-free</code> 模式后，作者向 ICLR 2025 ICBINB workshop 实际投递了 <strong>3 篇</strong>完整稿件（该 workshop 是作者<strong>唯一投稿场所</strong>，未海投挑选；每篇选中后的生成流水线内部无人工修改稿件内容；关于作者如何筛选以及判定能否正式投稿还需核查什么，留待回到讲义完成后对照）。</li>
+<li><strong>盲审与撤稿事实</strong>：ICLR 2025 ICBINB workshop 共计 <strong>43 篇</strong>投稿进入评审。审稿人事先被告知提交稿件中含有少量 AI 生成论文（但不知具体篇目），并有权选择退出审稿。所投 3 篇中，<strong>Fig. 2 展示了过线的 1 篇</strong>（研究在合成算术表达式上用 LSTM 测试组合正则化的负结果，图内呈现其第 1、2、4、5 页局部，也是第 14 课将进一步细查的同源稿件），该篇在元评审前获得三位人类审稿人 <strong><code>6</code>（weak accept）、<code>7</code>（accept）、<code>6</code>（weak accept）</strong> 的分数，均分 <strong><code>6.33</code></strong>，排名进入所有投稿前 45% 并超过该 workshop 平均录用门槛；<strong>其余 2 篇未达到录用门槛</strong>。</li>
 <li><strong>审后撤稿</strong>：严格按照预先设定的伦理实验协议，<strong>所有 3 篇 AI 生成投稿在评审结束后无论结果全部撤稿</strong>，以避免在学术界尚无明确披露与规范前创下先例。</li>
 </ul>
 <blockquote>
@@ -1728,11 +1766,11 @@
 </ul>
 <h3 id="3-val_bpb-keep-discard-crash">3. <code>val_bpb</code> 指标与 <code>keep / discard / crash</code> 日志读法<a class="headerlink" href="#3-val_bpb-keep-discard-crash" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong><code>val_bpb</code></strong>：验证集上的 <strong>bits-per-byte（每字节比特数）</strong> 损失，用来衡量语言模型在验证数据上的预测误差；<strong>数值越低越好</strong>。</li>
+<li><strong><code>val_bpb</code></strong>：验证集上的 <strong>bits-per-byte（每字节比特数）</strong> 损失，用来衡量语言模型在验证数据上的预测误差；<strong>数值越低越好</strong>，且与词表大小无关，便于跨架构或配置改动公平比较。</li>
 <li><strong>三种日志状态（<code>status</code>）</strong>：</li>
 <li><strong><code>keep</code>（保留）</strong>：代码成功跑完 5 分钟训练且 <code>val_bpb</code> 优于当前基线时保留该改动作为后续迭代的新起点；规程同时兼顾代码复杂度——若得分相当但实现显著更简洁也可保留，反之极小提升伴随过多复杂度则倾向不留。</li>
-<li><strong><code>discard</code>（丢弃）</strong>：代码跑完了但未满足保留条件，回退代码到上一次 <code>keep</code> 状态，但<strong>该次尝试的日志行保留</strong>，不抹去失败成本。</li>
-<li><strong><code>crash</code>（崩溃）</strong>：训练报错或因超过 10 分钟规程时限被终止而未产生有效评估。在 <code>results.tsv</code> 中，<code>crash</code> 行的 <code>val_bpb</code> 栏会以 <strong><code>0</code> 作为缺失占位符</strong>。读日志时必须把 <code>val_bpb</code> 和 <code>status</code> 绑在一起看——<code>0</code> 只表示“没有有效分”，<strong>绝不代表 <code>val_bpb</code> 降到了极佳的 <code>0</code></strong>，也不参与任何有效分数比较。</li>
+<li><strong><code>discard</code>（丢弃）</strong>：代码跑完了但未满足保留条件，通过 git 回退代码到上一次 <code>keep</code> 状态；由于规程要求 <strong><code>results.tsv</code> 保持 git untracked（不提交进 git）</strong>，代码回退不会抹去该次尝试的日志行与失败成本。</li>
+<li><strong><code>crash</code>（崩溃）</strong>：训练报错或因超过 10 分钟规程时限被终止而未产生有效评估。按规程：若是简单拼写／导入等小错可快速修复重跑；若方案本身不可行（如显存溢出 OOM、训练发散或超时强杀），则记为 <code>crash</code> 并<strong>同样回退代码到上一次 <code>keep</code> 状态</strong>（绝不沿崩溃代码继续推演）。在 <code>results.tsv</code> 中，<code>crash</code> 行的 <code>val_bpb</code> 栏会以 <strong><code>0</code>（原格式常写 <code>0.000000</code>，显存 <code>0.0</code>）作为缺失占位符</strong>。读日志时必须把 <code>val_bpb</code> 和 <code>status</code> 绑在一起看——<code>0</code> 只表示“没有有效分”，<strong>绝不代表 <code>val_bpb</code> 降到了极佳的 <code>0</code></strong>，也不参与任何有效分数比较。</li>
 </ul>
 <p>以下按固定版本 <code>program.md</code>（commit <code>228791f</code>）中规定的五列字段与状态规则给出一条<strong>结构对照示意片段</strong>（仅用于展示列间对应与 <code>0</code> 占位读法，表内示例数值与改动文字为教学示意，非实跑分数）：</p>
 <div class="highlight"><pre><span></span><code>commit  val_bpb memory_gb   status  description
@@ -1761,13 +1799,13 @@ d4e5f6g 0   0.0 crash   run aborted / OOM (placeholder 0, not a valid score)
 <ol>
 <li><strong>逐阶段 <code>rubric</code> 核验与自核验</strong>：不再等最后写完论文才抽检，而是在每个阶段结束时对照预先定义的核验准则（<code>rubric</code>）与自核验检查产出是否达标。</li>
 <li><strong>不可变 <code>task/</code> 快照</strong>：系统保留不可修改的 <code>task/</code> 快照，锁定最初冻结的任务边界与评测条件，防止 Agent 在探索中途顺手改写问题定义或评估规则。</li>
-<li><strong>密封终评（<code>final_evaluation/</code>）</strong>：将“允许反复试错调优的探索阶段”与“最终密封测试的终评阶段”在环境与目录上隔离开，避免探索过程污染终评。</li>
+<li><strong>密封终评（<code>final_evaluation/</code>）</strong>：将“允许反复试错调优的探索阶段”与“最终密封测试的终评阶段”在环境与目录上隔离开，防止通用编程 Agent 在探索中顺手改写评测代码或对测试脚本过拟合，避免探索过程污染终评。</li>
 </ol>
 <h3 id="3_1">3. 容器隔离、全工具权限与诚实降级报告<a class="headerlink" href="#3_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Docker 隔离与 <code>--allow yolo</code> 权限配置</strong>：默认在 <strong>Docker 容器</strong>中运行；容器内启动上述通用编程 Agent 时通常开启全工具自主权限（官方 README 标注参数为 <code>--allow yolo</code>），使 Agent 能在容器里自由读写和执行脚本。正因内部权限极高，官方 README 专门附上<strong>宿主机隔离安全警示</strong>，强调必须把外层容器与权限隔离守牢。</li>
 <li><strong>局部失败时的降级报告</strong>：只要<strong>研究探索（<code>investigation</code>）阶段成功且有不可变快照作为支撑</strong>，系统就可以基于已验证的探索证据撰写成文；若后续某些阶段失败，系统按协议<strong>如实降级报告</strong>失败与受限范围，而不是掩盖失败或强行补齐未完成的宣称。</li>
-<li><strong>共研（Co-scientist）定位</strong>：系统既可端到端自主运行，也可作为辅助人类科学家的共研工具——官方公开信息记录其早期开发版曾辅助研究团队完成 <strong>1 篇被 <code>ALIFE 2026</code> 录用的论文</strong>。</li>
+<li><strong>共研（Co-scientist）定位</strong>：系统既可端到端自主运行，也可作为辅助人类科学家的共研工具——官方公开信息记录其早期开发版曾辅助研究团队完成 <strong>1 篇经人类研究者核验与编辑后被 <code>ALIFE 2026</code> 录用的论文</strong>。</li>
 </ul>
 <p>从 v1 → v2 → v3 可以看到一条清晰线索：当底层执行器越来越通用、权限更大、阶段更长时，外层的阶段核验、冻结快照、隔离边界与预算／停止控制反而变得更关键——这也正是你在案例一和案例二要重点审查的核心。</p>
 <hr />
@@ -1775,15 +1813,15 @@ d4e5f6g 0   0.0 crash   run aborted / OOM (placeholder 0, not a valid score)
 <p><a href="../handout/#recovery-stop-case">讲义案例二</a> 分析的是一份<strong>课程团队内部开发记录（教学分析材料）</strong>：<strong>2026-10-21 Pi 首轮试点记录</strong>，并与次日（2026-10-22）L09 介绍的独立批作对照。如果你不是机械可解释性（MI）方向的同学，完全可以把本案当作“一个科研 Agent 执行脚本测试与记账审计”的通用工程案例来读。</p>
 <h3 id="1_2">1. 先把所有代号翻译成通用科研语言<a class="headerlink" href="#1_2" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong><code>Pi</code> 与 <code>Codex</code></strong>：试点里的两个不同角色——<strong><code>Pi</code></strong> 是实际执行研究任务（跑测量脚本、整理笔记）的 Agent；<strong><code>Codex</code></strong> 是负责修改和改进这套研究工作流／控制脚本的改进代理。</li>
+<li><strong><code>Pi</code> 与 <code>Codex</code></strong>：试点里的两个不同角色——<strong><code>Pi</code></strong> 是实际执行研究任务（跑测量脚本、整理笔记）的 Agent；<strong><code>Codex</code></strong> 是根据运行轨迹提出和改进候选执行版本（<code>Hg / Hd / Hc</code>）的改进代理（并非外层预算控制脚本本身）。</li>
 <li><strong><code>GPT-2 small</code></strong>：本试点中的<strong>被测实验对象</strong>（一个开源小型语言模型）。非 MI 方向同学只需把它类比成“程序测试里的被测系统”或“生物实验里等待测量的样本”，不需要懂它内部的注意力头结构。</li>
 <li><strong><code>T0</code> 与 <code>T1</code>（两项测试分析任务）</strong>：课程团队用来检验这套研究流程的两项小任务——<strong><code>T0</code></strong> 允许调用受限脚本对被测模型做补充测量；<strong><code>T1</code></strong> 不做新测量，只对已有运行记录做重分析。<strong>两项任务都明确要求最终交付带核验的完整研究笔记</strong>。</li>
-<li><strong><code>H0 / Hg / Hd / Hc</code>（四套待比较的 Agent 执行版本）</strong>：<code>H0</code> 是原始基线版本；<code>Hg</code> 和 <code>Hd</code> 是两个试图改进它的候选版本；<code>Hc</code> 是把候选特点合在一起的组合版本（本轮中 <code>Hc</code> 还未实际试跑）。</li>
+<li><strong><code>H0 / Hg / Hd / Hc</code>（四套待比较的 Agent 执行版本）</strong>：<code>H0</code> 是原始基线版本；<code>Hg</code>（通用改进）与 <code>Hd</code>（领域改进）是两个试图改进它的候选版本；<code>Hc</code>（组合版）是把候选特点合在一起的组合版本（本轮中 <code>Hc</code> 还未实际试跑）。</li>
 <li><strong>“180 次前向计算” vs “0 份完整研究笔记”</strong>：<code>180 次前向计算</code>意味着底层程序确实在 <code>GPT-2 small</code> 上跑完过 180 次真实模型推理运算；但“完整研究笔记”不只是把底层数据算出来，还要求对结果完成核验、写出有依据的解释并正式落盘保存。</li>
 <li><strong>“估算只多留 <code>4,096</code> token” vs “后端单次最大输出配置 <code>65,536</code> token”</strong>：试点为整轮设定的总开销上限是 <strong><code>250,000</code> token</strong>。但初始控制层在决定“是否放行下一步请求”时，把中断返回的已知用量加上按消息字节做的粗略估算，<strong>估算里只额外预留了 <code>4,096</code> token 缓冲</strong>；与此同时，后台模型 API 配置的<strong>单次最大输出限额却允许一次吐出高达 <code>65,536</code> token</strong>。打个生活比方：就像发请求扣款前，记账程序只在估算里多留了 4 千元准备金，但银行卡实际设置的单笔最高支付限额却开到了 6.5 万元。</li>
 </ul>
 <h3 id="2-2026-10-21-pi">2. 2026-10-21 Pi 首轮试点脱敏观察表<a class="headerlink" href="#2-2026-10-21-pi" title="Permanent link">&para;</a></h3>
-<p>首轮试点累计启动 <strong>6 次 Pi 研究执行、3 次 Codex 改进会话</strong>，共产生 <strong>180 次</strong>真实模型前向计算，最终交付 <strong>0 份</strong>完整研究笔记。逐项记录如下：</p>
+<p>首轮试点累计启动 <strong>6 次 Pi 研究执行、3 次 Codex 改进会话</strong>，共产生 <strong>180 次</strong>真实模型前向计算，最终交付 <strong>0 份</strong>完整研究笔记。账目拆解如下：<code>T0</code> 的 <code>H0 / Hg / Hd</code> 各跑 1 次 Pi、每次 60 次前向计算（共 180 次）；<code>T1</code> 跑 3 次 <code>H0</code>（不做新测量，合计 3 + 3 = 6 次 Pi 执行）；3 次 Codex 改进会话分别用于提出 <code>Hg</code>、<code>Hd</code> 与未试跑的 <code>Hc</code>。逐项记录如下：</p>
 <table>
 <thead>
 <tr>
