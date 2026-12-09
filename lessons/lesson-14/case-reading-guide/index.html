@@ -1502,7 +1502,40 @@
 <h2 id="ai-scientist-v2">Part A · <em>The AI Scientist-v2</em> 投稿过程、双套图号与原图读法<a class="headerlink" href="#ai-scientist-v2" title="Permanent link">&para;</a></h2>
 <h3 id="1">1. 论文身份与同源线索<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
 <p>讲义案例一的主材料是 Yamada 等人的预印本 <em>The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search</em>（Yamada, Lange, Lu, Hu, Lu, Foerster, Clune &amp; Ha, Sakana AI，<a href="https://arxiv.org/abs/2504.08066v1"><code>arXiv:2504.08066v1</code></a>，2025-04，<a href="https://arxiv.org/html/2504.08066v1">HTML 全文</a>，许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。</p>
-<p><strong>与第 11 课的同源线索</strong>：这篇预印本报道的正是你在<a href="../../lesson-11/handout/#paper-case">第 11 课</a>读过的 Lu et al., <em>Nature</em> 651 (2026) 中的 <code>Template-free</code>（v2）同一套系统，以及同一批送往 ICLR 2025 ICBINB workshop 的 3 篇 AI 生成投稿。两篇文章分别发布于不同载体，如果都要在研究报告里引用这批投稿记录，在证据追踪时应当计作几份独立证据？请把你的判断留到<a href="../handout/#paper-case">讲义案例一</a>的 <code>先判断</code> 中作答。</p>
+<p><strong>与第 11 课的同源线索及模型栈代差</strong>：这篇预印本报道的正是你在<a href="../../lesson-11/handout/#paper-case">第 11 课</a>读过的 Lu et al., <em>Nature</em> 651 (2026) 中的 <code>Template-free</code>（v2）同一套系统，以及同一批送往 ICLR 2025 ICBINB workshop 的 3 篇 AI 生成投稿。两篇文章分别发布于不同载体，如果都要在研究报告里引用这批投稿记录，在证据追踪时应当计作几份独立证据？请把你的判断留到<a href="../handout/#paper-case">讲义案例一</a>的 <code>先判断</code> 中作答。</p>
+<p><strong>注意区分预印本（2025-04）与第 11 课 <em>Nature</em> 2026 正式版的模型配置代差（§3 &amp; Appendix A Table 2–3）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>本预印本（<code>arXiv:2504.08066v1</code>，2025-04）</th>
+<th>第 11 课 <em>Nature</em> 2026 正式版后续实验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>实验树搜索代码生成</strong>（§3.2）</td>
+<td><strong><code>Claude 3.5 Sonnet (v2)</code></strong>（<code>max_tokens=8,192</code>，<code>T=0.5</code>）</td>
+<td>升级为 <code>Claude Sonnet 4</code></td>
+</tr>
+<tr>
+<td><strong>LLM / VLM 反馈与汇总报告</strong>（§3.4）</td>
+<td><strong><code>GPT-4o</code></strong>（反馈 <code>T=0.5</code>、汇总报告 <code>T=1.0</code>）</td>
+<td>仍用 <code>GPT-4o</code>（审图、选点、图文对齐）</td>
+</tr>
+<tr>
+<td><strong>写稿与反思阶段示例</strong>（§3）</td>
+<td>推理模型如 <strong><code>OpenAI o1</code></strong>（替代 v1 的 Aider）</td>
+<td>同举 <code>OpenAI o1</code> 示例</td>
+</tr>
+<tr>
+<td><strong>原文未单列项与代差提醒</strong></td>
+<td>Appendix A Table 2 <strong>未单独指明</strong>构思阶段（§3.1）、阶段末 Best 节点评估器与文献检索的具体模型版本；全文不含 <code>o3 / Claude Sonnet 4 / o4-mini</code></td>
+<td>正式版后续实验升级为 <code>o3</code>（构思与代码评语）＋ <code>o4-mini</code>（自动评审器）</td>
+</tr>
+</tbody>
+</table>
+<p><em>读材提醒：ICLR 2025 ICBINB 这 3 篇投稿产出于 2025 年初的预印本模型栈，</em><em>切勿把第 11 课 </em>Nature<em> 2026 升级后的模型名（<code>o3 / Claude Sonnet 4 / o4-mini</code>）倒推到本批投稿上</em><em>。另据 Appendix A Table 3（p. 21），本预印本树搜索单节点限时 1 小时、整篇限时 15 小时、四阶段节点配额为 <code>21 / 12 / 12 / 12</code>、最大调试深度 <code>3</code>。</em></p>
 <h3 id="2">2. 基础术语说明<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
 <p>不熟悉循环神经网络或组合泛化方向的同学，先了解下面七个概念即可读懂案例一的全部材料：</p>
 <ul>
@@ -1520,9 +1553,40 @@
 <p>为观察 AI 生成稿件在真实人类同行评审下的表现，研究团队在<strong>不列颠哥伦比亚大学行为研究伦理委员会批准（UBC IRB <code>H24-02652</code>）</strong>及 ICLR 领导层与 workshop 组织者事先同意下，执行了如下流程：</p>
 <ol>
 <li><strong>第一步人工筛选（约 40 想法池 → 挑 3 个主题，§4.2）</strong>：团队用 ICBINB workshop 主题（负结果与意外发现）提示系统，先后生成核心机器学习方向约 20 个、实际应用方向约 20 个，合并约 <strong>40 个</strong>候选研究想法。作者从中人工挑选 <strong>3 个</strong>不同研究方向的主题（核心 ML 2 个、应用方向 1 个）进入完整实验流程，过程中不修改想法本身。</li>
-<li><strong>单篇撰稿无人工改稿 ＋ 第二步多种子择优（§4.1–§4.2）</strong>：对选出的 3 个主题，系统分别用多个不同随机种子独立运行完整的端到端树搜索、实验、绘图与 LaTeX 撰稿流程——<strong>在每一条单次运行内部，没有任何人工修改代码、数据、图表或稿件文字</strong>。随后作者审视同一主题下多个种子产出的完整稿件，按整体连贯性与科学质量<strong>各挑出 1 篇</strong>（共 <strong>3 篇</strong>）送审。</li>
-<li><strong>盲审结果与审后撤回（§4.1）</strong>：这 <strong>3 篇</strong>完整稿件混入 ICLR 2025 ICBINB workshop 共 <strong>43 篇</strong>投稿。审稿人事先被告知投稿池中可能含 AI 生成论文且可选择退出审稿，但不知具体篇目。其中 <strong>1 篇</strong>（题为 <em>Compositional Regularization: Unexpected Obstacles in Enhancing Neural Network Generalization</em>，报告一项负结果）获得三位人类审稿人评分 <strong><code>[6, 6, 7]</code></strong>、均分 <strong><code>6.33 / 10</code></strong>（排名进入该 workshop 投稿前 45%，达到录用门槛），另外 2 篇未过线。预印本 §4.1 写明，获录用线的过线稿件按预先约定于审后撤回，未进入正式出版记录（同批 3 篇投稿的整体研究背景亦见<a href="../../lesson-11/handout/#paper-case">第 11 课</a> <em>Nature</em> 2026 正文与 Methods）。</li>
+<li><strong>单篇撰稿无人工改稿 ＋ 第二步多种子择优（§4.1–§4.2）</strong>：对选出的 3 个主题，系统分别用多个不同随机种子独立运行完整的端到端树搜索、实验、绘图与 LaTeX 撰稿流程——<strong>在每一条单次运行内部，没有任何人工修改生成的代码、实验结果、图表或稿件文字</strong>（注：其中第 3 篇应用方向主题在启动实验前，因系统难以自动获取外部真实数据，作者按 Appendix C.3.1 手动从 Kaggle 下载 <code>Crop Pest and Disease Detection</code> 数据集并缩减至 <code>1/10</code> 规模作为输入）。随后作者审视同一主题下多个种子产出的完整稿件，按整体连贯性与科学质量<strong>各挑出 1 篇</strong>（共 <strong>3 篇</strong>）送审。</li>
+<li><strong>盲审结果与审后撤回（§4.1、Table 4）</strong>：这 <strong>3 篇</strong>完整稿件混入 ICLR 2025 ICBINB workshop 共 <strong>43 篇</strong>投稿。审稿人事先被告知投稿池中可能含 AI 生成论文且可选择退出审稿，但不知具体篇目。3 篇送审稿的公开盲审结果如下（Table 4，p. 31；Appendix C.2.4 &amp; C.3.4）：</li>
 </ol>
+<table>
+<thead>
+<tr>
+<th>编号与方向</th>
+<th>送审题目简述</th>
+<th style="text-align: center;">公开人类盲审分数</th>
+<th>盲审结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Paper 1</strong>（核心 ML）</td>
+<td><em>Compositional Regularization...</em>（合成算术负结果，即本课重点审查篇目）</td>
+<td style="text-align: center;"><strong><code>[6, 6, 7]</code></strong>（均分 <code>6.33 / 10</code>，前 45%）</td>
+<td>达到录用门槛，<strong>审后按约定撤回</strong></td>
+</tr>
+<tr>
+<td><strong>Paper 2</strong>（核心 ML）</td>
+<td><em>Unveiling the Impact of Label Noise on Model Calibration...</em></td>
+<td style="text-align: center;"><strong><code>[3, 3]</code></strong></td>
+<td>未过线（拒稿）</td>
+</tr>
+<tr>
+<td><strong>Paper 3</strong>（应用方向）</td>
+<td><em>Real-world Challenges in Pest Detection using Deep Learning...</em></td>
+<td style="text-align: center;"><strong><code>[3, 7, 4]</code></strong>（均分 <code>4.67 / 10</code>，分歧较大）</td>
+<td>未过线（拒稿）</td>
+</tr>
+</tbody>
+</table>
+<p>预印本 §4.1 写明达到录用线的过线稿件按预先约定于审后撤回，§5 与第 11 课 <em>Nature</em> 2026 正文／Methods 亦进一步明确<strong>全部 3 篇 AI 生成投稿均已撤稿且不进入 OpenReview 公开记录</strong>。</p>
 <h3 id="4">4. 双套图号防混对照表<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
 <p>阅读 <code>arXiv:2504.08066v1</code> 时最容易踩的一个坑，是<strong>把预印本自身的图号（Preprint Figures）与它附录里重印的那篇 AI 生成稿件内部图号（Generated Paper Figures）混为一谈</strong>。请先用下表把两套编号彻底分开：</p>
 <table>
@@ -1537,8 +1601,8 @@
 <tbody>
 <tr>
 <td><strong>预印本自身图号（Preprint Figures）</strong></td>
-<td><code>arXiv:2504.08066v1</code> 正文 §3、§4 与 Appendix C.1.2 代码审查</td>
-<td><strong><code>Preprint Fig. 1</code></strong>：AI Scientist-v2 端到端总流程图<br><strong><code>Preprint Fig. 2</code></strong>：四阶段树搜索实验过程图<br><strong><code>Preprint Fig. 3</code>（PDF p. 8）</strong>：过线 AI 生成稿件的 <strong>8 页全貌缩略图</strong>（即下文第 1 张插图）<br><strong><code>Preprint Figs. 4–7</code>（Appendix C.1.2）</strong>：作者审查该稿件源码时截取的四段生成代码（数据生成函数、模型类、训练循环与正则项、准确率回归函数）</td>
+<td><code>arXiv:2504.08066v1</code> 正文 §3、§4 与 Appendix C.1.2–C.3.3 代码审查</td>
+<td><strong><code>Preprint Fig. 1</code></strong>：AI Scientist-v2 端到端总流程图<br><strong><code>Preprint Fig. 2</code></strong>：四阶段树搜索实验过程图<br><strong><code>Preprint Fig. 3</code>（PDF p. 8）</strong>：过线 AI 生成稿件的 <strong>8 页全貌缩略图</strong>（带双盲送审行号 <code>000–431</code>，即下文第 1 张插图）<br><strong><code>Preprint Figs. 4–7</code>（PDF pp. 42–43，Appendix C.1.2）</strong>：作者审查 Paper 1 源码截取的四段代码（数据生成函数、模型类、训练循环与正则项、准确率回归函数；Paper 2/3 源码审查在 C.2.3/C.3.3 续编至 <code>Preprint Fig. 13</code>）</td>
 <td>这里的 <code>Figure 3</code> 是 8 页稿件全景图，<code>Figure 5</code> 是模型类代码截图，<strong>都不是</strong>生成稿件里的实验曲线或柱状图</td>
 </tr>
 <tr>
@@ -1550,7 +1614,7 @@
 </tbody>
 </table>
 <h3 id="5">5. 三张去批注原图与读图指导<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
-<p>以下三张插图直接裁自开放获取原预印本 PDF（<code>arXiv:2504.08066v1</code>，CC BY 4.0）。第 2、3 张已去除预印本附录页边的作者批注框，保留完整的原始子图、坐标轴标签与英文原图注。</p>
+<p>以下三张插图直接裁自开放获取原预印本 PDF（<code>arXiv:2504.08066v1</code>，CC BY 4.0）。第 2、3 张已去除预印本附录页边的作者批注框，保留完整的原始子图、坐标轴标签与英文原图注（图面背后的浅灰斜向水印 <code>CAUTION!! THIS PAPER WAS AUTONOMOUSLY GENERATED BY THE AI SCIENTIST-V2</code> 是预印本附录为 AI 生成稿件统一加注的公开警示标识）。</p>
 <h4 id="1preprint-figure-3-ai-8">（1）Preprint Figure 3：过线 AI 生成稿件 8 页全貌缩略图<a class="headerlink" href="#1preprint-figure-3-ai-8" title="Permanent link">&para;</a></h4>
 <p><img alt="Preprint Figure 3｜过线 AI 生成稿件 8 页全貌缩略图" src="../assets/ai-scientist-v2-fig3-overview.png" /></p>
 <p><em>图源：Yamada et al., <a href="https://arxiv.org/abs/2504.08066v1"><code>arXiv:2504.08066v1</code></a>，Preprint Figure 3（PDF p. 8），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原预印本 PDF 第 8 页，未改动图内内容与数据。</em></p>
@@ -1562,20 +1626,20 @@
 <p><em>图源：Yamada et al., <a href="https://arxiv.org/abs/2504.08066v1"><code>arXiv:2504.08066v1</code></a>，Appendix C.1 收录之 AI 生成稿件内部 Figure 3（PDF p. 36），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文第 36 页并去除左侧作者批注框与残余红色批注引线，未改动图内数据与文字。</em></p>
 <ul>
 <li><strong>横纵轴读法</strong>：三幅子图依次比较 4 档算术运算符复杂度（<code>addition_only</code>、<code>addition_subtraction</code>、<code>addition_subtraction_multiplication</code>、<code>all_operators</code>）：</li>
-<li><strong>左图（<code>Training Loss by Operator Complexity</code>）</strong>：横轴为训练轮数 <code>Epoch</code>（0–30），纵轴为 <code>Training Loss</code>（0–300）；</li>
-<li><strong>中图（<code>Validation Loss by Operator Complexity</code>）</strong>：横轴为 <code>Epoch</code>（0–30），纵轴为 <code>Validation Loss</code>（0–300）；</li>
-<li><strong>右图（<code>Final Validation Loss Comparison</code>）</strong>：横轴为 4 档 <code>Operator Complexity</code> 柱状分类，纵轴为 <code>Final Validation Loss</code>（0–35）。</li>
-<li><strong>读图动作</strong>：先分别记下右图标题、纵轴含义、柱顶数值，以及图注对应的英文句子，再回到讲义完成初判。</li>
+<li><strong>左图（<code>Training Loss by Operator Complexity</code>）</strong>：横轴为训练轮数 <code>Epoch</code>（刻度 <code>0–30</code>，曲线自 Epoch 1 起绘），纵轴为 <code>Training Loss</code>（<code>0–300</code>）；</li>
+<li><strong>中图（<code>Validation Loss by Operator Complexity</code>）</strong>：横轴为 <code>Epoch</code>（刻度 <code>0–30</code>，自 Epoch 1 起绘），纵轴为 <code>Validation Loss</code>（<code>0–300+</code>，红线 Epoch 1 起点略超 <code>300</code>）；</li>
+<li><strong>右图（<code>Final Validation Loss Comparison</code>）</strong>：横轴为 4 档 <code>Operator Complexity</code> 柱状分类（<strong>注意 4 个长英文标签存在排版重叠，其从左到右顺序与左/中图图例一致</strong>），纵轴为 <code>Final Validation Loss</code>（<code>0–35</code>）；前两档柱高几乎贴近 <code>0</code>（并非缺数），后两档分别约 <code>18</code> 与 <code>34</code>。</li>
+<li><strong>读图动作</strong>：先分别记下右图标题、纵轴含义、四根柱子从左到右的高低变化趋势（本图无柱顶数值标注），以及图注 <code>Right:</code> 对应的英文句子，再回到讲义完成初判。</li>
 </ul>
 <h4 id="3ai-figure-5attention-mechanism-integration">（3）AI 生成稿件内部 Figure 5：基线与注意力模型对比（<code>Attention Mechanism Integration</code>）<a class="headerlink" href="#3ai-figure-5attention-mechanism-integration" title="Permanent link">&para;</a></h4>
 <p><img alt="AI 生成稿件内部 Figure 5｜Attention Mechanism Integration 及英文原图注" src="../assets/ai-scientist-v2-gen-fig5-clean.png" /></p>
 <p><em>图源：Yamada et al., <a href="https://arxiv.org/abs/2504.08066v1"><code>arXiv:2504.08066v1</code></a>，Appendix C.1 收录之 AI 生成稿件内部 Figure 5（PDF p. 38），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文第 38 页并去除两侧作者批注框，未改动图内数据与文字。</em></p>
 <ul>
 <li><strong>横纵轴读法</strong>：三幅子图对比 <code>Baseline</code>（基础 LSTM）与 <code>Attention</code>（带注意力机制的 LSTM）：</li>
-<li><strong>左图（<code>Loss Comparison</code>）</strong>：横轴为 <code>Epoch</code>（0–30），纵轴为 <code>Loss</code>（0–500+），含 4 条曲线（Baseline / Attention 各自的 Train 与 Validation）；</li>
-<li><strong>中图（<code>Compositional Loss Comparison</code>）</strong>：横轴为 <code>Epoch</code>（0–30），纵轴为 <code>Compositional Loss</code>（2.04–2.18+）；</li>
-<li><strong>右图（<code>Final Model Accuracies</code>）</strong>：横轴为 <code>Baseline</code> 与 <code>Attention</code> 两根柱子，纵轴为 <code>Final Test Accuracy (%)</code>（0–100），柱顶直接标出了数值。</li>
-<li><strong>读图动作</strong>：先分别记下右图标题、纵轴含义、柱顶数值，以及图注对应的英文句子，再回到讲义完成初判。</li>
+<li><strong>左图（<code>Loss Comparison</code>）</strong>：横轴为 <code>Epoch</code>（<code>0–30</code>），纵轴为 <code>Loss</code>（<code>0–500+</code>），含 4 条曲线（<code>Attention</code> 约在 Epoch 5 即降至近 <code>0</code>，而 <code>Baseline</code> 在 Epoch 30 仍停在约 <code>30</code>）；</li>
+<li><strong>中图（<code>Compositional Loss Comparison</code>）</strong>：横轴为 <code>Epoch</code>（<code>0–30</code>），纵轴为 <code>Compositional Loss</code>，<strong>注意纵轴截断放大在极窄区间 <code>2.04–2.19</code></strong>（<code>Baseline</code> 约 <code>2.04–2.12</code>，<code>Attention</code> 约 <code>2.16–2.19</code>，图例未标明训练还是验证集）；</li>
+<li><strong>右图（<code>Final Model Accuracies</code>）</strong>：横轴为 <code>Baseline</code> 与 <code>Attention</code> 两根柱子，纵轴为 <code>Final Test Accuracy (%)</code>（<code>0–100</code>），柱顶直接标出了数值（<code>84.0%</code> 与 <code>100.0%</code>）。</li>
+<li><strong>读图动作</strong>：先依次记下左图两条模型曲线的收敛落点、中图窄纵轴区间、右图标题／纵轴与柱顶数值，再逐字对照图注 <code>Left:</code>、<code>Middle:</code>、<code>Right:</code> 的英文句子，回到讲义完成初判。</li>
 </ul>
 <blockquote>
 <p>读完 Part A 后，请带着你刚才从三张原图和投稿流程中看到的事实，回到 <a href="../handout/#paper-case">讲义案例一</a> 独立完成三道 <code>先判断</code>（先不要展开折叠区）。</p>
@@ -1595,7 +1659,7 @@
 <li><strong><code>random</code>（随机对照）</strong>：在同一位置填入维度打乱后的对照激活；<code>patch − random</code> 用于对照定向替换与随机扰动的差异；</li>
 <li><strong><code>noop</code>（空操作恒等对照）</strong>：将 <code>corrupt</code> 激活原样回填给自己并记录与 <code>corrupt</code> 的 LD 最大绝对差 <code>max_noop_error</code>（即 12 条样本上的 <code>max |LD_noop − LD_corrupt|</code>）。</li>
 <li><strong><code>residual 整向量</code></strong>：该层该位置传向下一层的完整隐状态向量，维度 768。</li>
-<li><strong><code>c_proj</code></strong>：多头注意力拼回残差流前的线性投影层，对其按头切片 <code>[576:640]</code> 即单独定位第 9 号注意力头 <code>H9</code>。</li>
+<li><strong><code>c_proj</code></strong>：多头注意力拼回残差流前的线性投影层（GPT-2 small 共 12 头 × 64 维 = 768 维，故按头切片 <code>[9×64:10×64] = [576:640]</code> 即单独定位第 9 号注意力头 <code>H9</code>）。</li>
 </ul>
 <h3 id="2_1">2. 两条公开运行配置的事实对照表<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h3>
 <p>所有层位、注意力头与 token 位置均从 <strong>0</strong> 开始编号（例如 <code>L5</code> 为索引 5 的第 6 层，<code>L9</code> 为索引 9 的第 10 层，<code>H9</code> 为索引 9 的第 10 个注意力头）。下表数值直接取自两份 <code>policy.json</code> 与 <code>results.jsonl</code>（精确至小数点后 6 位）：</p>
@@ -1656,7 +1720,7 @@
 <li>将全部 12 条（<code>store-01</code> 至 <code>store-06</code>、<code>park-01</code> 至 <code>park-06</code>）的 <code>patch − corrupt</code> 求算术平均，即得汇总表中的 <strong><code>+6.503883</code></strong>。</li>
 <li><strong><code>single-results.jsonl</code> 第 1 行（<code>store-01</code>，<code>L9 / pos=13 / H9</code>）</strong>：</li>
 <li>原始双精度字段：<code>clean = 2.9044036865234375</code>，<code>corrupt = -3.4979019165039062</code>，<code>noop = -3.4979019165039062</code>，<code>random = -3.1336441040039062</code>，<code>patch = -2.2654190063476562</code>。</li>
-<li><code>patch − corrupt = −2.2654190063476562 − (−3.4979019165039062) = 1.23248291015625 ≈ +1.232483</code></li>
+<li><code>patch − corrupt = −2.2654190063476562 − (−3.4979019165039062) = 1.23248291015625 ≈ +1.232483</code>（<code>patch</code> 本身仍为负值，但较 <code>corrupt</code> 向上抬升了 <code>+1.232483</code>，故增量差为正）</li>
 <li><code>patch − random = −2.2654190063476562 − (−3.1336441040039062) = 0.86822509765625 ≈ +0.868225</code></li>
 <li><code>|noop − corrupt| = 0.000000</code></li>
 <li>全部 12 条求算术平均，即得汇总表中的 <strong><code>+1.200301</code></strong>。</li>

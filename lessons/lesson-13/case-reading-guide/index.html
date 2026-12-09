@@ -1286,7 +1286,7 @@
   <a href="#4-hotpotqa-vs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. HotPotQA 多跳检索与“固定开发成本 vs 单次可变成本”
+        4. HotPotQA 多跳检索与“固定开发成本 vs 可变推理成本”
       
     </span>
   </a>
@@ -1322,10 +1322,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-humaneval-164-pareto-table-a1" class="md-nav__link">
+  <a href="#1-21-alphacode-humaneval-164-pareto-table-a1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. HumanEval 164 题二维 Pareto 前沿（依据 Table A1 重绘）
+        1. §2.1 AlphaCode 重试口径与 HumanEval 164 题二维 Pareto 前沿（依据 Table A1 重绘）
       
     </span>
   </a>
@@ -1477,7 +1477,7 @@
 <p>读这篇论文前，先分清 <strong>§4 提出的一对区分——模型评测（Model evaluation）vs 下游评测（Downstream evaluation）</strong>：</p>
 <ul>
 <li><strong>模型评测</strong>：服务于模型开发者，目的是在控制训练算力等条件下，分辨架构改进或数据配比是否带来真实能力提升。这类评测通常希望分数跨时间稳定，不愿受 API 定价波动影响。</li>
-<li><strong>下游评测</strong>：服务于科研或工程落地时的<strong>选型与采用决策</strong>（“在我的任务上到底该用哪个模型或 Agent 工作流？”）。这里<strong>真实货币成本（USD）本身就是核心观测量</strong>——拿“活跃参数量”或“计算量代理”代替真实费用往往产生误导（例如论文 §4.1 用 NovelQA 长文档问答指出：把整本小说的所有问题一次性打包发给模型只适合模型评测；若拿该榜单指导逐题问答的下游选型，会大幅低估检索增强方案 RAG 相对长上下文模型的省钱优势）。</li>
+<li><strong>下游评测</strong>：服务于科研或工程落地时的<strong>选型与采用决策</strong>（“在我的任务上到底该用哪个模型或 Agent 工作流？”）。这里<strong>真实货币成本（USD）本身就是核心观测量</strong>，需同时警惕两类评测偏差：① <strong>成本代理误导</strong>——拿“活跃参数量”或“计算量代理”代替真实费用往往失真（例如论文 §4 指出，2024 年 6 月 Anyscale 平台上 <code>Mixtral 8x7B</code> 的价格约为 <code>Llama 2 13B</code> 的 2 倍，但按活跃参数量两者显得相近）；② <strong>评测形态失真</strong>——例如论文 §4.1 以 <strong>NovelQA</strong> 长文档问答指出，基准把每本小说的 5–100 个问题一次性打包发给模型适合模型评测，但若拿该榜单指导真实逐题问答的下游选型，会把检索增强方案 RAG 相对长上下文模型约 <strong>21.86 倍</strong>的逐题省钱优势压扁成约 <strong>2 倍</strong>（约 10 倍偏差）。</li>
 <li><strong>课程使用口径</strong>：论文记录的是 <strong>2024 年 4–5 月</strong> 的 API 价格与当时主流模型，本课用于学习二维成本–质量比较框架与留出审计方法，不作当下模型排名。</li>
 </ul>
 <h3 id="2-humaneval-164">2. HumanEval 164 题设置：两层测试、三类复杂框架与三种极简基线<a class="headerlink" href="#2-humaneval-164" title="Permanent link">&para;</a></h3>
@@ -1487,7 +1487,7 @@
 <li><strong>示例测试（example tests）</strong>：随题目文档一起提供给 Agent，Agent 运行代码后可用它做自测反馈、决定是否重试或调试。原版 HumanEval 有 3 题未附带示例测试，作者采用 LDB 论文补齐并转成机器可读格式的完整 <strong>164 题</strong>版本。</li>
 <li><strong>隐藏评估测试（evaluation tests）</strong>：执行期对 Agent 不可见，仅在 Agent 交出最终解答后用于判定该题是否真正通过。</li>
 <li><strong>统一评测协议</strong>：每个配置在全部 164 题上完整跑 <strong>5 次</strong>，报告平均准确率与 164 题平均总推理费用（USD）。</li>
-<li><strong>同屏对照的两组系统</strong>：</li>
+<li><strong>同屏对照的三组系统</strong>：</li>
 </ul>
 <table>
 <thead>
@@ -1499,37 +1499,48 @@
 </thead>
 <tbody>
 <tr>
+<td><strong>单次基础基线</strong></td>
+<td><strong><code>GPT-3.5</code> / <code>GPT-4</code> base</strong></td>
+<td>零样本单次生成（无重试与外部调试循环），作为二维成本–准确率平面的参照起点</td>
+</tr>
+<tr>
 <td><strong>复杂多步框架</strong></td>
 <td><strong><code>Reflexion</code></strong></td>
-<td>代码未通过示例测试时，生成自我反思文本并基于反思与内部自测重写实现</td>
+<td>代码未通过示例测试时，生成自我反思文本并基于反思与内部自测重写实现（本文测 <code>GPT-4</code>）</td>
 </tr>
 <tr>
 <td><strong>复杂多步框架</strong></td>
 <td><strong><code>LDB</code></strong></td>
-<td>先由生成模型写出初始代码，再调用调试模型按运行时执行轨迹逐行定位并修错（最多 10 轮）</td>
+<td>采用双模型记法 <strong><code>LDB (生成模型/框架, 调试模型)</code></strong>（单写一个模型名表示两者相同）：先生成初始代码，再调用调试模型按运行时执行轨迹逐行定位并修错（最多 10 轮）</td>
 </tr>
 <tr>
 <td><strong>复杂多步框架</strong></td>
 <td><strong><code>LATS</code></strong></td>
-<td>将代码生成、自我反思与内部单元测试组织成树搜索（多分支展开与回溯，调用次数远高于单轮生成）</td>
+<td>将代码生成、自我反思与内部单元测试组织成树搜索（多分支展开与回溯，调用次数远高于单轮生成；本文测 <code>GPT-3.5</code> 与 <code>GPT-4</code>）</td>
 </tr>
 <tr>
 <td><strong>极简对照基线</strong></td>
 <td><strong><code>Retry</code></strong></td>
-<td>无复杂 Agent 架构：若未通过题面示例测试，保持相同参数（温度 <code>0</code>）原样重跑，最多 <strong>5 次</strong>，一旦通过示例测试即停并交卷（注：温度 <code>0</code> 重跑仍可能产出不同代码，源于 GPU 浮点并行归约顺序与服务端推理的非完全确定性）</td>
+<td>无复杂 Agent 架构：若未通过题面示例测试，保持相同参数（温度 <code>0</code>）原样重跑，最多 <strong>5 次</strong>，一旦通过示例测试即停并交卷（本文测 <code>GPT-4</code>；注：温度 <code>0</code> 重跑仍可能产出不同代码，源于服务端推理的非完全确定性，如浮点并行归约或批处理调度差异，属课程补充说明）</td>
 </tr>
 <tr>
 <td><strong>极简对照基线</strong></td>
 <td><strong><code>Warming</code></strong></td>
-<td>与 <code>Retry</code> 相同最多 <strong>5 次</strong>，但在重试中逐步调高采样温度（<code>0 → 0.3 → 0.5</code>），借随机性增加候选多样性</td>
+<td>与 <code>Retry</code> 相同最多 <strong>5 次</strong>（本文测 <code>GPT-4</code>），但在重试中按固定序列逐步调高采样温度（<strong><code>0 → 0.3 → 0.3 → 0.5 → 0.5</code></strong>），借随机性增加候选多样性</td>
 </tr>
 <tr>
 <td><strong>极简对照基线</strong></td>
 <td><strong><code>Escalation</code></strong></td>
-<td>从便宜小模型起步，仅当未通过题面示例测试时，才按成本递增顺序升级下一级模型（<code>Llama-3-8B → GPT-3.5 → Llama-3-70B → GPT-4</code>）</td>
+<td>全程温度 <code>0</code>、最多升级 4 步：从便宜小模型起步，仅当未通过题面示例测试时，才按成本递增顺序升级下一级模型（<code>Llama-3-8B → GPT-3.5 → Llama-3-70B → GPT-4</code>）；任一步通过示例测试即早停交卷</td>
 </tr>
 </tbody>
 </table>
+<ul>
+<li><strong>模型快照、托管 API 计价与“开源模型为何有美元成本”（Appendix A.1、B.1、F）</strong>：</li>
+<li>论文<strong>未使用本地 GPU 推理</strong>，全部闭源与开源模型均通过公开托管 API 按 token 计费——因此开源 <code>Llama-3</code> 同样有明确的美元推理费用（经 <strong>Together.ai</strong> 托管 API，<code>Llama-3-70B</code> 按 <code>$0.9 / $0.9</code> 每百万输入/输出 token 计价）。</li>
+<li><strong>HumanEval（2024-04 价格）</strong>：主力快照为 <code>gpt-3.5-turbo-0125</code>（<code>$0.5 / $1.5</code> 每百万 token）、<code>gpt-4-turbo-2024-04-09</code>（<code>$10 / $30</code>）以及 <code>Escalation</code> 中的 <code>llama-3-8b-chat-hf</code> / <code>llama-3-70b-chat-hf</code>；Appendix A.2 稳健性复测另用 2023-06 版 <code>gpt-3.5-turbo-0613</code> 与 <code>gpt-4-0613</code>（<code>$30 / $60</code>）。</li>
+<li><strong>HotPotQA（2024-05 价格）</strong>：<code>gpt-3.5-turbo-0125</code>（Azure OpenAI，<code>$0.5 / $1.5</code>）与 <code>meta-llama/Llama-3-70b-chat-hf</code>（Together.ai，<code>$0.9 / $0.9</code>）。</li>
+</ul>
 <h3 id="3-pareto-convex-hull">3. 读懂二维 Pareto 前沿与凸包（Convex Hull）直觉<a class="headerlink" href="#3-pareto-convex-hull" title="Permanent link">&para;</a></h3>
 <p>只排“准确率排行榜”时，任何方案都可以靠堆更多重试与搜索次数换分数。论文把评价拉回<strong>二维平面</strong>：</p>
 <ul>
@@ -1538,19 +1549,19 @@
 <li><strong>Pareto 支配与前沿</strong>：如果存在另一配置 B，在准确率不低于 A 且成本低于 A（或同成本下准确率更高），就称 B 在二维意义上占优（支配）A；<strong>不被任何其他配置占优的集合</strong>构成 Pareto 前沿。</li>
 <li><strong>为什么前沿画成凸包折线（convex hull）？</strong> 假设前沿上有相邻的两个配置 A 和 B，那么对任意比例 <code>p</code>（<code>0 ≤ p ≤ 1</code>），总可以构造一个混合策略：以概率 <code>p</code> 调用 A、以概率 <code>1 - p</code> 调用 B，从而得到连线 AB 上任意一点的期望准确率与期望成本（在原始美元成本轴上为直线段，映射至对数横轴后呈光滑曲线）。因此，落在前沿下方（右下方）的配置，在成本–准确率权衡上不如前沿端点的随机混合。</li>
 </ul>
-<h3 id="4-hotpotqa-vs">4. HotPotQA 多跳检索与“固定开发成本 vs 单次可变成本”<a class="headerlink" href="#4-hotpotqa-vs" title="Permanent link">&para;</a></h3>
-<p>在 §3.1 中，作者以多跳检索问答 <strong>HotPotQA</strong>（依赖 ColBERTv2 从 2017 年 Wikipedia 段落库做两跳检索，<strong>按是否找齐全部所需支撑文档计分</strong>）演示“质量与成本联合优化”：</p>
+<h3 id="4-hotpotqa-vs">4. HotPotQA 多跳检索与“固定开发成本 vs 可变推理成本”<a class="headerlink" href="#4-hotpotqa-vs" title="Permanent link">&para;</a></h3>
+<p>在 §3.1 与 Appendix B.1 中，作者以多跳检索问答 <strong>HotPotQA</strong>（采用 Simplified Baleen 架构，用 ColBERTv2 从 2017 年 Wikipedia 各词条首段库做 <strong>2 跳×每跳检索 2 段</strong>，<strong>按是否找齐全部所需支撑文档计分</strong>）演示“质量与成本联合优化”：</p>
 <ul>
 <li><strong>数据划分与模型</strong>：使用 <strong>100 题训练集</strong>进行优化／开发，在 <strong>200 题测试集</strong>上每配置运行 <strong>5 次</strong>取均值；底层模型分别测试 <strong><code>GPT-3.5</code></strong> 与 <strong><code>Llama-3-70B</code></strong>。</li>
 <li><strong>五种对照设计</strong>：</li>
 <li><code>Uncompiled</code>：只给基础任务提示，不加格式说明或示例；</li>
 <li><code>Formatting instructions only</code>：仅增加检索查询的输出格式指令；</li>
-<li><code>Few-shot</code>（DSPy 默认）：用全部 100 题筛选最多 8 条成功示例并附格式指令；</li>
-<li><code>Random Search</code>（DSPy 默认）：用 50 题搜集示例、50 题验证筛选最优组合；</li>
-<li><code>Joint optimization</code>（<strong><code>DSPy + Optuna</code> 联合优化</strong>）：同样按 50/50 划分训练与验证，用 Optuna 同时搜索各模块温度、示例数量、具体示例与是否加格式指令，在开发集上联合最大化准确率并最小化提示 token 成本，再从中选出开发集准确率最高者进入测试。</li>
+<li><code>Few-shot</code>（DSPy 默认）：用全部 100 题筛选最多 8 条成功示例并附格式指令（凑齐即停，前期开销极低）；</li>
+<li><code>Random Search</code>（DSPy 默认）：用 50 题搜集示例、50 题验证，按 <strong>16 次候选预算</strong>筛选最优组合；</li>
+<li><code>Joint optimization</code>（<strong><code>DSPy + Optuna</code> 联合优化</strong>）：同样按 50/50 划分训练与验证、设 <strong>16 轮搜索预算</strong>，用 Optuna 同时搜索各模块温度（<code>{0.0, 0.2, 0.4, 0.6}</code>）、动态缩减后的示例数量（最多 8 条）、具体示例与是否加格式指令，在开发集上联合最大化准确率并最小化提示 token 成本，再从返回的多目标 Pareto 前沿（Appendix B Fig. A7）中选出开发集准确率最高者进入测试。</li>
 <li><strong>两笔必须拆开的成本账</strong>：</li>
 <li><strong>固定开发成本（fixed cost）</strong>：正式使用前，为搜索超参数、筛选 prompt 或优化工作流付出的一次性前期投入；</li>
-<li><strong>单次可变成本（variable cost）</strong>：工作流定版后，每执行一次任务随输入与输出 token 数量发生的运行费用。</li>
+<li><strong>可变推理成本（variable cost）</strong>：工作流定版后，随运行次数与输入／输出 token 数量线性发生的推理费用（原文 Table A3 按每 100 次任务 USD 汇报）。</li>
 </ul>
 <h3 id="5-5">5. §5 四级泛化主张定义<a class="headerlink" href="#5-5" title="Permanent link">&para;</a></h3>
 <p>许多 Agent 基准只有几百道题，测试集信息容易在开发阶段被直接写进提示词或特化规则里。论文 §5 按基准宣称的适用范围，将泛化主张划分为四个层级（各层留出要求与 17 个基准的审计结果见讲义折叠分析与本页 Part B）：</p>
@@ -1579,7 +1590,7 @@
 <td>通用网页浏览、通用命令行或软件工具调用</td>
 </tr>
 <tr>
-<td><strong><code>Fully general</code>（跨域通用）</strong></td>
+<td><strong><code>Fully general</code>（跨域通用，正文称 <code>General-purpose</code>）</strong></td>
 <td>同一 Agent 跨越不同领域完成异质任务</td>
 <td>同时胜任网页交互、代码工程与机器人控制</td>
 </tr>
@@ -1592,20 +1603,26 @@
 <h2 id="paper-figures">Part B · 揭示后延伸：Table A1 / Table A3 数据重绘图与原文口径注记<a class="headerlink" href="#paper-figures" title="Permanent link">&para;</a></h2>
 <details>
 <summary>完成讲义案例一初判并展开分析后，点此展开 Table A1 / Table A3 数据图与原文细节注记</summary>
-<h3 id="1-humaneval-164-pareto-table-a1">1. HumanEval 164 题二维 Pareto 前沿（依据 Table A1 重绘）<a class="headerlink" href="#1-humaneval-164-pareto-table-a1" title="Permanent link">&para;</a></h3>
+<h3 id="1-21-alphacode-humaneval-164-pareto-table-a1">1. §2.1 AlphaCode 重试口径与 HumanEval 164 题二维 Pareto 前沿（依据 Table A1 重绘）<a class="headerlink" href="#1-21-alphacode-humaneval-164-pareto-table-a1" title="Permanent link">&para;</a></h3>
+<p><strong>先读懂 §2.1 AlphaCode 竞赛编程例的 <code>top-10</code> 命中口径</strong>：原论文开篇引用 Li et al. 证明“不控成本就能靠重试不断抬高准确率”——在竞赛编程基准上，按最终提交的 <strong><code>top-10</code> 候选中至少 1 个正确</strong>（<code>10@k</code>，即生成 <code>k</code> 次后经测试过滤与聚类挑出 10 份提交）计，AlphaCode 零样本接近 <strong><code>0%</code></strong>，重试 <code>1,000</code> 次升至 <strong><code>&gt;15%</code></strong>，重试 <code>100 万</code> 次升至 <strong><code>&gt;30%</code></strong>。</p>
 <p><img alt="HumanEval 164 题准确率与对数总成本二维 Pareto 前沿（依据 Kapoor et al. Table A1 原创重绘）" src="../assets/kapoor-humaneval-pareto.svg" /></p>
 <p><em>图源与许可：课程依据 <code>arXiv:2407.01502v1</code> p. 20 Table A1 全部 13 个配置公开均值原创重绘（非原 PDF 裁剪；2024 年 4 月 API 价格，完整许可与来源见资产清单（未公开；请查对应公开来源））。</em></p>
-<p>读图核对四项要点：</p>
+<p>读图核对五项要点（含高频读图陷阱）：</p>
 <ol>
-<li><strong>凸包前沿由极简基线主导</strong>：绿色虚线前沿（按原始美元成本线性插值后映射至对数轴）连接 <code>GPT-3.5</code>（<code>73.9%</code>，<code>USD 0.05</code>）、<code>Escalation</code>（<code>85.0%</code>，<code>USD 0.27</code>）、<code>Warming (GPT-4)</code>（<code>93.2%</code>，<code>USD 2.45</code>）与 <code>LDB (GPT-4)*</code>（<code>93.3%</code>，<code>USD 6.36</code>，带 <code>*</code> 为原 LDB 论文未测、Kapoor 等人补测组合）。</li>
-<li><strong>两处成对反差</strong>：<code>Escalation</code>（<code>85.0%</code>，<code>USD 0.27</code>）准确率比 <code>LDB (GPT-3.5)</code>（<code>80.2%</code>，<code>USD 0.63</code>）高 <strong><code>4.8 个百分点</code></strong>，且成本不到其一半；<code>Warming (GPT-4)</code>（<code>93.2%</code>，<code>USD 2.45</code>）与高成本多步框架处于相近准确率区间，而 <code>Reflexion (GPT-4)</code>（<code>87.8%</code>，<code>USD 3.90</code>）与 <code>LDB (GPT-4)*</code>（<code>USD 6.36</code>）比 <code>Warming</code> 贵超 <strong>50%</strong>，<code>LATS (GPT-4)</code>（<code>88.0%</code>，<code>USD 134.50</code>）贵超 <strong>50 倍</strong>且准确率更低。</li>
+<li><strong>凸包前沿由极简基线主导（以及三个高频追问）</strong>：绿色虚线前沿（在原始美元成本轴上为斜率递减的直线段，映射至对数横轴后呈<strong>视觉内凹的指数曲线</strong>，并非画反）连接 <code>GPT-3.5</code>（<code>73.9%</code>，<code>USD 0.05</code>）、<code>Escalation</code>（<code>85.0%</code>，<code>USD 0.27</code>）、<code>Warming (GPT-4)</code>（<code>93.2%</code>，<code>USD 2.45</code>）与 <code>LDB (GPT-4)*</code>（<code>93.3%</code>，<code>USD 6.36</code>，带 <code>*</code> 为原 LDB 论文未测、Kapoor 等人补测组合）。</li>
+<li><strong>为什么 <code>GPT-4 base</code>（<code>89.6%</code>，<code>$1.93</code>）落在前沿下方？</strong> 按论文 §2.3 Footnote 2，以 <code>23.9%</code> 概率调用 <code>Escalation</code>、<code>76.1%</code> 调用 <code>Warming (GPT-4)</code>，在同样 <code>$1.93</code> 预算下期望准确率达 <strong><code>91.24%</code></strong>，随机混合直接支配单次 <code>GPT-4</code>。</li>
+<li><strong>为什么 <code>LDB (GPT-4)*</code> 在前沿末端仍不算胜出？</strong> 它仅比 <code>Warming (GPT-4)</code> 高 <strong><code>0.1</code> 个百分点</strong>（164 题约 0.16 题，5 次极差 <code>92.1–94.5%</code> vs <code>92.1–93.9%</code> 高度重叠），原文 §2.3 明确指出两者<strong>无显著准确率差异</strong>，但前者贵 <strong><code>2.6</code> 倍</strong>。</li>
+<li><strong>两处成对反差与 <code>Escalation</code> 悖论</strong>：</li>
+<li><code>Escalation</code>（<code>85.0%</code>，<code>USD 0.27</code>）准确率比 <code>LDB (GPT-3.5)</code>（<code>80.2%</code>，<code>USD 0.63</code>）高 <strong><code>4.8 个百分点</code></strong>，且成本不到其一半。同时注意：<strong>为何含 <code>GPT-4</code> 兜底的 <code>Escalation</code>（<code>85.0%</code>）反低于单次 <code>GPT-4 base</code>（<code>89.6%</code>）？</strong> Appendix A.1 指出，因为较便宜模型写出的代码若侥幸通过题面较弱的示例测试就会立刻早停交卷、不再升级到 <code>GPT-4</code>，最终却在隐藏评估测试上失败（两层测试的早停假阳性）。</li>
+<li><code>Warming (GPT-4)</code>（<code>93.2%</code>，<code>USD 2.45</code>）与高成本多步框架处于相近准确率区间，而以 <code>GPT-4</code> 为主体的 <code>Reflexion (GPT-4)</code>（<code>87.8%</code>，<code>USD 3.90</code>）与 <code>LDB (GPT-4)*</code>（<code>USD 6.36</code>）均比 <code>Warming</code> 贵超 <strong>50%</strong>，<code>LATS (GPT-4)</code>（<code>88.0%</code>，<code>USD 134.50</code>）贵超 <strong>50 倍</strong>且准确率更低。</li>
+<li><strong>读懂 <code>LDB (Refl., 3.5)</code> 与 <code>LDB (Refl., 4)*</code></strong>：括号第一位 <code>Refl.</code> 表示先用 Reflexion 生成初始代码、再交第二位模型做 LDB 逐行调试；Appendix E.1 与 Table A6（pp. 29–30）另查出原 LDB 论文声称 <code>LDB (Reflexion, GPT-3.5)</code> 用 <code>GPT-3.5</code> 做 Reflexion 生成，但实际复用的官方代码产出来自 <strong><code>GPT-4</code></strong>。</li>
 <li><strong>坐标轴与不确定性边界</strong>：本图横轴为对数刻度、纵轴为截断刻度（<code>72%–96.5%</code>）以清晰辨识局部密集点；完整 <code>0–100%</code> 纵轴与 5 次运行的 Student's t 95% 置信区间见原论文 Appendix A 的 Fig. A1 与 Fig. A2。</li>
 <li><strong><code>HumanEval/83</code> 5 小时超时口径（Appendix A.2，p. 22）</strong>：在作者使用 2023 年 6 月版本模型的稳健性复测中，<code>LATS (GPT-3.5)</code> 在 <strong><code>HumanEval/83</code></strong> 上运行超过 <strong>5 小时</strong>仍未停止；作者将该题记为错误，并将该题的耗时与成本从对应均值统计中剔除（同时指出 <code>HumanEval/83</code> 本来就是原 LATS 论文自选评测子集删掉的题目之一）。这再次说明单题极端长尾与删题口径足以扭曲汇总账目。</li>
 </ol>
 <h3 id="2-hotpotqa-fig-2table-a3-appendix-b-fig-a6">2. HotPotQA 成本拆分：严格区分 Fig. 2、Table A3 复算值与 Appendix B Fig. A6<a class="headerlink" href="#2-hotpotqa-fig-2table-a3-appendix-b-fig-a6" title="Permanent link">&para;</a></h3>
-<p><img alt="HotPotQA 单次可变成本（对应 Fig. 2）与计入固定成本后的累计总成本回本曲线（对应 Appendix B Fig. A6）" src="../assets/kapoor-hotpotqa-breakeven.svg" /></p>
+<p><img alt="HotPotQA 可变推理成本（对应 Fig. 2）与计入固定成本后的累计总成本回本曲线（对应 Appendix B Fig. A6）" src="../assets/kapoor-hotpotqa-breakeven.svg" /></p>
 <p><em>图源与许可：课程依据 <code>arXiv:2407.01502v1</code> p. 23 Table A3 与 p. 25 Appendix B Fig. A6 公开数值原创重绘（非原 PDF 裁剪；200 题测试集、5 次均值、2024 年 5 月 API 价格，完整许可见资产清单（未公开；请查对应公开来源））。</em></p>
-<p>引用本案时，务必把论文两处图表与 Table A3 复算口径分清：</p>
+<p>引用本案时，务必把论文两处图表、基线切换与 Table A3 复算口径分清：</p>
 <table>
 <thead>
 <tr>
@@ -1617,16 +1634,19 @@
 <tbody>
 <tr>
 <td><strong>正文 Fig. 2</strong>（对应上图左栏 A）</td>
-<td><strong>单次可变成本</strong>（每 100 次任务 USD）vs 检索准确率（%）</td>
-<td>正文 §3.2 / Fig. 2 报告 <code>DSPy + Optuna</code> 联合优化将单次可变成本降低 <strong><code>53%</code>（<code>GPT-3.5</code>）与 <code>41%</code>（<code>Llama-3-70B</code>）</strong>。按 <strong>Table A3</strong>（p. 23，每 100 次推理美元均值）直接复算：相对 <code>DSPy random search</code>（<code>USD 0.376 → 0.174</code> / <code>USD 0.643 → 0.374</code>）降幅为 <strong><code>53.7%</code> / <code>41.8%</code></strong>；相对 <code>DSPy few-shot</code>（<code>USD 0.384 → 0.174</code> / <code>USD 0.661 → 0.374</code>）降幅为 <strong><code>54.7%</code> / <code>43.4%</code></strong></td>
+<td><strong>可变推理成本</strong>（按每 100 次任务 USD 计）vs 检索准确率（%，注意纵轴截断在 <code>34%–66%</code>）</td>
+<td>正文 §3.2 / Fig. 2 报告 <code>DSPy + Optuna</code> 联合优化将可变推理成本降低 <strong><code>53%</code>（<code>GPT-3.5</code>）与 <code>41%</code>（<code>Llama-3-70B</code>）</strong>。按 <strong>Table A3</strong>（p. 23，每 100 次推理美元均值）直接复算：相对 <code>DSPy random search</code>（<code>USD 0.376 → 0.174</code> / <code>USD 0.643 → 0.374</code>）降幅为 <strong><code>53.7%</code> / <code>41.8%</code></strong>；相对 <code>DSPy few-shot</code>（<code>USD 0.384 → 0.174</code> / <code>USD 0.661 → 0.374</code>）降幅为 <strong><code>54.7%</code> / <code>43.4%</code></strong>。同时留意准确率微差：<code>GPT-3.5</code> 联合优化（<code>50.9%</code>）略高于 <code>Few-shot</code>（<code>47.0%</code>）与 <code>Random search</code>（<code>49.5%</code>），而 <code>Llama-3-70B</code> 联合优化（<code>60.1%</code>）略低于 <code>Few-shot</code>（<code>62.2%</code>）；Appendix B Fig. A5 另注明 5 次运行误差条<strong>仅含测试集内方差，不含优化搜索与重抽样方差</strong></td>
 </tr>
 <tr>
 <td><strong>Appendix B Fig. A6</strong>（对应上图右栏 B）</td>
 <td><strong>累计总成本</strong>（前期固定优化费 ＋ <code>n</code> 次可变推理费）vs 累计任务推理次数 <code>n</code></td>
-<td>以 <code>DSPy few-shot</code>（固定费 <code>USD 0.029 / 0.028</code>）为基线、计入联合优化固定费（<code>USD 2.714 / 3.844</code>）后，<strong>Appendix B Fig. A6</strong>（p. 25）报告累计总成本回本交点为 <strong><code>1,275</code> 次（<code>GPT-3.5</code>）与 <code>1,332</code> 次（<code>Llama-3-70B</code>）</strong>（正文 §3.2 概括为约 <strong><code>1,350</code> 次</strong>；按 Table A3 舍入后的均值参数直算约为 <code>1,279 / 1,330</code> 次）</td>
+<td>以低固定费的 <strong><code>DSPy few-shot</code></strong>（固定费 <code>USD 0.029 / 0.028</code>）为基线、计入联合优化固定费（<code>USD 2.714 / 3.844</code>）后，按回本公式 $n^<em> = (F_{\text{joint}} - F_{\text{few-shot}}) / [(V_{\text{few-shot}} - V_{\text{joint}})/100]$，</em><em>Appendix B Fig. A6</em><em>（p. 25，用未舍入 5 次均值直算）报告累计总成本回本交点为 </em><em><code>1,275</code> 次（<code>GPT-3.5</code>）与 <code>1,332</code> 次（<code>Llama-3-70B</code>）</em><em>（正文 §3.2 概括为约 </em><em><code>1,350</code> 次</em>*；用 Table A3 保留 3 位小数的参数直算约为 <code>1,279 / 1,330</code> 次）</td>
 </tr>
 </tbody>
 </table>
+<ul>
+<li><strong>为什么右图回本基线选 <code>Few-shot</code> 而非 <code>Random search</code>？</strong> Table A3 显示 <code>DSPy random search</code> 本身前期固定优化费就高达 <strong><code>USD 2.696</code>（<code>GPT-3.5</code>）与 <code>USD 4.820</code>（<code>Llama-3-70B</code>）</strong>（因同样在 50 题验证集上评估 16 个候选）。因此若对比 <code>Random search</code>，联合优化在 <code>GPT-3.5</code> 上仅多花 <code>$0.018</code>（<strong>约 9 次推理即回本</strong>），在 <code>Llama-3-70B</code> 上更是固定费与可变费双低（<strong>第 1 次就更省</strong>）；<code>1,275 / 1,332</code> 次的回本门槛特指相对低固定费 <code>Few-shot</code> 基线的情形。</li>
+</ul>
 <h3 id="3-table-1-webarena-step-6">3. 四级留出对照、Table 1 宽松分子口径、WebArena STeP 与 §6 不可复现问题<a class="headerlink" href="#3-table-1-webarena-step-6" title="Permanent link">&para;</a></h3>
 <p>论文 §5 提出核心原则：<strong>主张 Agent 能泛化到哪一层，留出测试集就必须设在哪一层</strong>。下表汇总四级留出对象、必要性与 17 个基准的审计比例：</p>
 <table>
@@ -1667,8 +1687,8 @@
 </table>
 <ul>
 <li><strong>Table 1 的宽松分子口径（§5，p. 8）</strong>：作者说明分子采用了<strong>宽松口径</strong>——只要该基准<strong>已经拥有</strong>或<strong>作者明确表态计划增设</strong>对应层级的留出集即计入分子；即便如此，绝大多数基准仍缺乏相称留出集（其中 7 个既无留出集也未表态增设）。</li>
-<li><strong>WebArena STeP 案例——泛化脆弱性，切勿称作“作弊”（§5.1，pp. 8–9）</strong>：在 812 题 WebArena 榜单上，排名领先的 <strong>STeP</strong>（<code>35.8%</code>）针对基准中已知的固定任务硬编码了可组合策略（例如多道 Reddit 个人主页题直接取基础 URL 拼接 <code>/user/user_name</code>）。论文专门强调：<strong>STeP 开发者的工程目标（为先验已知的固定任务设计可组合策略）与基准开发者的目标正交，因此在自身目标下这一设计合乎逻辑，切勿贴上“作弊”标签</strong>；真正的问题在于 WebArena 未能模拟网站改版漂移（drift）或设置未见任务的留出集，使榜单高分掩盖了面向真实下游任务时的<strong>泛化脆弱性</strong>——一旦网页 URL 结构变化或换成新任务，硬编码策略就会大面积失效。</li>
-<li><strong>§6 不可复现的五类根因（pp. 10–11）</strong>：作者在复现 HumanEval 与 WebArena 时总结了五类常见障碍：① 基准评测脚本隐含特定 Agent 架构假设或自带 bug，迫使各团队自写互不可比的脚本；② 沿用为单轮 LLM 设计的基准（如 HumanEval 缺 3 题示例测试），导致部分论文删题、部分论文补题，却在榜单上直接并排比较；③ Agent 多次调用导致评测极其昂贵（如 SWE-bench 全量单跑动辄数千美元），鲜有多次重复与误差条，部分论文自报分数高于复现 5 次的最大值；④ 环境交互不满足“任务顺序无关”假设（如 WebArena 克隆 Reddit 存在发帖限流，连续评测同站点任务会抬高失败率）；⑤ 缺少标准化带来隐蔽实现与计分 bug（例如作者发现 LATS 与 STeP 均存在将部分未正确完成任务错标为正确的情形，并各自从基准中省略了 1 题与 8 题）。</li>
+<li><strong>WebArena STeP 案例——泛化脆弱性，切勿称作“作弊”（§5.1，p. 9）</strong>：在 812 题 WebArena 榜单上，排名领先的 <strong>STeP</strong>（<code>35.8%</code>）针对基准中已知的固定任务硬编码了可组合策略（例如多道 Reddit 个人主页题直接取基础 URL 拼接 <code>/user/user_name</code>）。论文专门强调：<strong>STeP 开发者的工程目标（为先验已知的固定任务设计可组合策略）与基准开发者的目标正交，因此在自身目标下这一设计合乎逻辑，切勿贴上“作弊”标签</strong>；真正的问题在于 WebArena 未能模拟网站改版漂移（drift）或设置未见任务的留出集，使榜单高分掩盖了面向真实下游任务时的<strong>泛化脆弱性</strong>——一旦网页 URL 结构变化或换成新任务，硬编码策略就会大面积失效。</li>
+<li><strong>§6 不可复现的五类根因（pp. 10–11）</strong>：作者在复现 HumanEval 与 WebArena 时总结了五类常见障碍：① 基准评测脚本隐含特定 Agent 架构假设或自带 bug，迫使各团队自写互不可比的脚本；② 沿用为单轮 LLM 设计的基准（如 HumanEval 缺 3 题示例测试），导致部分论文删题、部分论文补题，却在榜单上直接并排比较；③ Agent 多次调用导致评测极其昂贵（如 SWE-bench 全量单跑动辄数千美元），鲜有多次重复与误差条，部分论文自报分数高于复现 5 次的最大值；④ 环境交互不满足“任务顺序无关”假设（如 WebArena 克隆 Reddit 存在发帖限流，连续评测同站点任务会抬高失败率）；⑤ 缺少标准化带来隐蔽实现与计分 bug（例如除缺示例测试的 3 题外，LATS 又因未报告的执行报错额外删去 1 题［合计删 4 题］，且仅在部分评估测试上验证答案使 5 次平均准确率虚高约 <strong>3 个百分点</strong>；STeP 删去 8 题，并在 Reddit 限流导致失败的任务日志中仍记录 <code>success: 1.0</code>）。</li>
 </ul>
 </details>
 <hr />
@@ -1690,7 +1710,7 @@
 <p>固定候选池共包含 <strong>64 个候选</strong>，实验系统考察不同可见候选规模 <strong><code>K = 1, 4, 16, 64</code></strong>（非 MI 或非统计方向同学可把 <code>K</code> 直接理解为“你在开发期能看到并从中挑优的候选版本数量”）。其中 <strong><code>父版本</code>（<code>C00</code>）</strong> 是被当作改造起点的原始基线版本，在全部选择冻结后与各策略选出的候选并排接受独立最终评价，以便对照改进幅度。</p>
 <ul>
 <li><strong>场景 A（等质量池）</strong>：全部 64 个候选的真实成功率<strong>完全相同，都是 <code>0.65</code></strong>。因为彼此毫无真优劣，任何高出 <code>0.65</code> 的历史高分都纯粹来自有限次观测的随机波动。</li>
-<li><strong>场景 B（异质量池）</strong>：64 个候选的真实成功率<strong>等距分布在 <code>0.55–0.75</code></strong>。候选之间确有真差距，因此随着可见池 <code>K</code> 扩大，一方面可能把真值更高的候选纳入视野，另一方面在更多候选间靠带噪声的有限观测挑优也面临挑偏风险。</li>
+<li><strong>场景 B（异质量池）</strong>：64 个候选的真实成功率<strong>等距分布在 <code>0.55–0.75</code></strong>。这 64 个等距真值在全部重复开始前<strong>一次性随机打乱并冻结</strong>为固定编号 <code>C00–C63</code>；规模 <code>K</code> 取前缀 <code>C00..C(K-1)</code>（故 <code>K = 1</code> 仅含父版本 <code>C00</code>，<code>K</code> 扩大未必每一步都立刻引入新的全场最高真值）。候选之间确有真差距，因此随着可见池 <code>K</code> 扩大，一方面可能把真值更高的候选纳入视野，另一方面在更多候选间靠带噪声的有限观测挑优也面临挑偏风险。</li>
 </ul>
 <p>各阶段记录的产生时机与预算规模如下：</p>
 <table>
@@ -1715,7 +1735,7 @@
 <tr>
 <td><strong>随机新增验证</strong></td>
 <td>选优时</td>
-<td>同样额外分配 <strong><code>32 × K</code> 次</strong>预算，随机分配给可见候选（次数允许不均；未分到观察者记为未知并排除排名），凭这批新增结果挑出候选</td>
+<td>同样额外分配 <strong><code>32 × K</code> 次</strong>预算，每次试验独立等概率随机落入可见 <code>K</code> 个候选之一（次数允许不均；<code>K = 1</code> 时与均匀分配完全相同；未分到观察者记为未知并排除排名），凭这批新增结果挑出候选</td>
 </tr>
 <tr>
 <td><strong>独立最终评价</strong></td>
@@ -1729,7 +1749,7 @@
 <ul>
 <li><strong>历史乐观偏差</strong> ＝ <code>选中者的历史均值 − 选中者的模拟真值</code>：衡量“拿来挑优的历史最高分，比这个候选的真实水平虚高了多少”。</li>
 <li><strong>参考选择损失</strong> ＝ <code>当前可见 K 池内的最佳真值 − 选中者的真值</code>：衡量“相对当前视野里本来能选到的最好候选，实际选差了多少”。</li>
-<li><strong>嵌套 <code>K</code> 共享预告（全成本核算关键）</strong>：在同一次实验重复内，较小的 <code>K</code> 池嵌套在较大的 <code>K</code> 池中，不同 <code>K</code> 与不同策略会共享一部分候选的历史观察与独立最终评价记录。因此，当你展开结果审计整批实际执行次数时，<strong>不能简单把 <code>K = 1, 4, 16, 64</code> 各行的单池预算直接相加</strong>，必须回到唯一执行记录做去重核算。</li>
+<li><strong>嵌套 <code>K</code> 共享预告（全成本核算关键）</strong>：在同一次实验重复内，较小的 <code>K</code> 池嵌套在较大的 <code>K</code> 池中，跨 <code>K</code> 与跨策略会共享部分候选的<strong>历史观察、均匀新增验证与独立最终评价</strong>记录（而<strong>随机新增验证</strong>的随机配额依赖于具体 <code>K</code>，故每个 <code>K</code> 独立抽取、不跨 <code>K</code> 共享）。因此，当你展开结果审计整批实际执行次数时，<strong>不能简单把 <code>K = 1, 4, 16, 64</code> 各行的单池预算直接相加</strong>，必须回到唯一执行记录做去重核算。</li>
 </ul>
 <blockquote>
 <p>读完 Part C 后，请回到<a href="../handout/#audit-case">讲义案例二</a>，对照协议表独立预测 <code>K</code> 从 <code>1</code> 增到 <code>64</code> 时各指标的走向并完成三道 <code>先判断</code>，再展开两张结果表、诊断图与全成本审计核对。</p>

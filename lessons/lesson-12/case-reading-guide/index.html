@@ -1428,27 +1428,58 @@
 <hr />
 <h2 id="dgm-basics">Part A · Darwin Gödel Machine（DGM）机制与基础读法<a class="headerlink" href="#dgm-basics" title="Permanent link">&para;</a></h2>
 <h3 id="1">1. 论文身份与定位<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
-<p>讲义案例一的主论文是 Zhang、Hu、Lu、Lange 与 Clune 发表的 <em>Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents</em>（<a href="https://arxiv.org/abs/2505.22954v3"><code>arXiv:2505.22954v3</code></a>，2025 年 5 月首发，2026 年 3 月 12 日更新 v3，ICLR 2026；开放获取许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。</p>
+<p>讲义案例一的主论文是 Zhang、Hu、Lu、Lange 与 Clune 发表的 <em>Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents</em>（<a href="https://arxiv.org/abs/2505.22954v3"><code>arXiv:2505.22954v3</code></a>，2025 年 5 月首发，2026 年 3 月 12 日更新 v3，ICLR 2026；官方代码仓 <a href="https://github.com/jennyzzt/dgm"><code>jennyzzt/dgm</code></a>；开放获取许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。</p>
 <p>传统理论里的“Gödel Machine”设想用严格数学证明来保证每次自我修改都有益，但在开放的真实编程任务里几乎无法写出这样的形式证明。DGM 换了一条实证路线：不追求事前数学证明，而是让一个编码智能体（coding agent）反复修改自身代码库，再直接放到真实编码基准上跑分验证，以此观察系统能否不断演进。</p>
 <h3 id="2">2. 先读懂五个高频术语<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
 <p>如果你平时不做软件工程（SE）或编程智能体研究，先掌握下面五个概念，就能读懂讲义里的主结果表：</p>
 <ul>
-<li><strong>权重冻结（frozen weights） vs coding agent 外壳代码</strong>：底层基础大模型的神经网络参数（“大脑”权重）在整个演化过程中<strong>完全固定，不做微调或再训练</strong>。Agent 修改的对象是包在大模型外面的<strong>工程外壳代码、工具函数与工作流脚本</strong>——例如把“整文件读写”改成“按行查看文件”和“按字符串精确编辑”，或者调整它在解题时如何组织多步尝试。</li>
+<li><strong>权重冻结（frozen weights） vs coding agent 外壳代码</strong>：底层基础大模型的神经网络参数（“大脑”权重）在整个演化过程中<strong>完全固定，不做微调或再训练</strong>。Agent 修改的对象仅限于包在大模型外面的<strong>自身 Python 工程外壳代码、工具函数与工作流脚本</strong>（不包括外层开放式探索调度框架）。初始基线 Agent（节点 <code>0</code>）刻意设为极简起点——只有 2 个工具：无联网 <code>bash</code> 与<strong>仅支持整文件查看／整文件覆盖</strong>的 <code>editor</code>（不支持按行查看或局部字符串替换），后续按行读文件、局部精确编辑、多步反思等均由演化生成。</li>
 <li><strong><code>SWE-bench Verified</code>（分阶段子集评估）与 <code>Polyglot</code>（<code>pass@1</code>）</strong>：论文用来实证检验每一版 Agent 能力的两个公开编程基准。</li>
-<li><strong><code>SWE-bench Verified</code></strong>：由人工筛选确认可验证的真实开源 Python 仓库修 bug 任务（论文 §§4.1–4.2 明确全篇 <code>SWE-bench</code> 默认指 <code>SWE-bench Verified</code>）。为了控制演化开销，迭代过程中采用<strong>分阶段子集评估（staged evaluation）</strong>：新版本先在较小题集上测试，达到门槛后再扩大到更大子集评估。</li>
-<li><strong><code>Polyglot</code></strong>：覆盖多门编程语言的编程题基准，以单次生成并通过测试的 <strong><code>pass@1</code></strong> 衡量通过率。演化迭代在 50 题开发子集上进行，最终选出的改进 Agent 再回到完整 <code>Polyglot</code> 基准复测。</li>
-<li><strong>开放式探索档案（archive）与基本代码编辑能力入档门槛</strong>：DGM 不像贪心搜索那样每轮只留下“当前分数最高的那一个版本”，而是维护一个不断增长的<strong>版本档案（archive）</strong>。每当新生成的子版本经检查<strong>仍具备基本代码编辑能力</strong>（能正常读取仓库、生成有效补丁，没有把自己改坏瘫痪），就被纳入档案，后续轮次可以从档案里的不同历史版本继续分叉修改。需要留意：在本论文实验中，<strong>档案维护规则与父代选择规则本身保持固定</strong>。</li>
+<li><strong><code>SWE-bench Verified</code></strong>：由人工筛选确认可验证的真实开源 Python 仓库修 bug 任务（论文 §§4.1–4.2 明确全篇 <code>SWE-bench</code> 默认指 <code>SWE-bench Verified</code>）。为了控制演化开销，迭代过程中采用<strong>分阶段子集评估（staged evaluation）</strong>：新版本先在 10 题上检验基本代码编辑功能，通过后扩测至 60 题，达到门槛后再扩测至 200 题。</li>
+<li><strong><code>Polyglot</code></strong>：覆盖 <strong>6 门编程语言</strong>（C++、Go、Java、JavaScript、Python、Rust）、完整版共 <strong>225 题</strong>的单文件从零实现编程基准，较 SWE-bench 更少进入模型后训练数据。演化同样采用<strong>两档分阶段评估</strong>：先测 10 题验证基本功能，得分 <code>&gt; 40%</code> 再扩测至 <strong>50 题</strong>开发子集，最终选出的改进 Agent 再回完整 225 题复测。需注意：官方 Aider 榜单采用可看一次测试报错再改的 <strong><code>pass@2</code></strong>，而 DGM 刻意改用全程不见真实测试反馈的 <strong><code>pass@1</code></strong>（故下文中 <code>Aider</code> 参照线仅约 <code>16.4%</code>）。</li>
+<li><strong>开放式探索档案（archive）与基本代码编辑能力入档门槛</strong>：DGM 不像贪心搜索那样每轮只留下“当前分数最高的那一个版本”，而是维护一个不断增长的<strong>版本档案（archive）</strong>。每当新生成的子版本经检查<strong>仍具备基本代码编辑能力</strong>（能正常读取仓库、生成有效补丁，没有把自己改坏瘫痪），就被纳入档案。全过程共跑 <strong>80 轮</strong>（并行度：<code>SWE-bench</code> <code>k = 2</code>、<code>Polyglot</code> <code>k = 4</code>），每轮从尚未满分的入档节点中按“<strong>分数 Sigmoid 权重 × 有效子代数倒数</strong>”概率采样父代（偏向高分且探索尚少的分支，但<strong>所有入档节点均保留非零被选概率</strong>）。需要留意：在本论文实验中，<strong>档案维护规则与父代选择规则本身保持固定</strong>。</li>
 <li><strong><code>ADAS</code></strong>：<em>Automated Design of Agentic Systems</em>（自动化智能体系统设计）的简称，指一类由<strong>固定不变的元 Agent（meta-agent）</strong>自动提出并改写下游智能体代码的方法路线，在本文实验中用作对照架构之一。</li>
 <li><strong><code>SOTA</code></strong>：<em>State-of-the-Art</em> 的简称，指某项公开基准上当时已报道的最高公开水平，常用作横向参照线。</li>
 </ul>
+<p><strong>DGM 的多模型分工（§4.1、Appendix C.3 &amp; D.1 Table 3，全模型 <code>temperature = 1.0</code>）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>职责环节</th>
+<th><code>SWE-bench Verified</code></th>
+<th><code>Polyglot</code></th>
+<th>机制定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>诊断提案</strong>（读代码与日志生成 <code>Self-improve instruction</code>）</td>
+<td><strong><code>OpenAI o1</code></strong></td>
+<td><strong><code>OpenAI o1</code></strong></td>
+<td><strong>固定独立模型</strong>，不随演化改写</td>
+</tr>
+<tr>
+<td><strong>自修改实现</strong>（改写 Agent 自身 Python 代码库）</td>
+<td><strong><code>Claude 3.5 Sonnet (New)</code></strong></td>
+<td><strong><code>Claude 3.5 Sonnet (New)</code></strong></td>
+<td>执行 <code>Self-modify</code> 输出代码 diff</td>
+</tr>
+<tr>
+<td><strong>基准解题评测</strong>（在外部任务上跑分）</td>
+<td><strong><code>Claude 3.5 Sonnet (New)</code></strong></td>
+<td><strong><code>o3-mini</code></strong></td>
+<td>权重全程冻结，随外壳迭代测试</td>
+</tr>
+</tbody>
+</table>
 <h3 id="3-fig-1">3. Fig. 1 读法：一轮“自修改 → 评测 → 入档”怎么运转<a class="headerlink" href="#3-fig-1" title="Permanent link">&para;</a></h3>
 <p><img alt="Fig. 1｜Darwin Gödel Machine（DGM）开放式档案与自修改总框架" src="../assets/dgm-fig1-framework.png" /></p>
 <p><em>图源：Zhang et al., Darwin Gödel Machine (arXiv:2505.22954v3)，Fig. 1（p. 2），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。</em></p>
 <p>可以把原论文 <strong>Fig. 1</strong> 拆成左右两半来看：</p>
 <ol>
-<li><strong>左半闭环（跨轮演进）</strong>：系统从左侧 <strong><code>Archive</code></strong> 中挑选一个父版本（红色 <code>parent</code>）作为本轮修改者（<code>Coding agent</code>）→ 进入绿色 <strong><code>Self-modify</code></strong> 生成新的子版本（黄色 <code>child</code>，即 <code>New coding agent</code>）→ 进入蓝色 <strong><code>Evaluate on benchmark</code></strong> 在编码基准上实证评测 → 若仍具备基本代码编辑能力，则经 <code>add</code> 加入档案，成为后续轮次可供选择的新分支。</li>
+<li><strong>左半闭环（跨轮演进）</strong>：系统从左侧 <strong><code>Archive</code></strong> 中按上述概率规则挑选一个父版本（红色 <code>parent</code>）作为本轮修改者（<code>Coding agent</code>）→ 进入绿色 <strong><code>Self-modify</code></strong> 生成新的子版本（黄色 <code>child</code>，即 <code>New coding agent</code>）→ 进入蓝色 <strong><code>Evaluate on benchmark</code></strong> 在编码基准上实证评测 → 若仍具备基本代码编辑能力，则经 <code>add</code> 加入档案，成为后续轮次可供选择的新分支。</li>
 <li><strong>右半上下两栏（区分“改自己”与“做题”）</strong>：</li>
-<li><strong>右上栏（改自己）</strong>：输入是 <code>Coding agent's own repo</code>（智能体自己的代码仓库）加上 <code>Self-improve instruction</code>（自改进指令），当前 <code>Coding agent</code> 读完自身代码与历史评测表现后，输出一段 <strong><code>Code Diff: Feature to improve itself</code></strong>（改写自身的补丁），由此产生 <code>New coding agent</code>。</li>
+<li><strong>右上栏（改自己）</strong>：先由<strong>独立的固定诊断模型 <code>OpenAI o1</code></strong> 读取父代代码库与历史失败评测日志（在 SWE-bench 上包含官方测试补丁 <code>test_patch</code> 与评测日志，见 Appendix C.3）生成 <strong><code>Self-improve instruction</code></strong>（自改进指令），再连同 <code>Coding agent's own repo</code> 交给当前 <code>Coding agent</code>（<code>Claude 3.5 Sonnet (New)</code>）输出 <strong><code>Code Diff: Feature to improve itself</code></strong>（改写自身的补丁），应用后得到 <code>New coding agent</code>。</li>
 <li><strong>右下栏（做外题）</strong>：输入变成外部的 <code>Task repo</code>（例如一个真实的 GitHub 仓库）与 <code>Task instruction</code>（例如一个 GitHub issue），由刚刚生成的 <strong><code>New coding agent</code></strong> 出手输出 <strong><code>Code Diff: Solve task</code></strong>（解题补丁）并接受基准测试打分。</li>
 </ol>
 <blockquote>
@@ -1464,42 +1495,48 @@
 <p><em>图源：Zhang et al., Darwin Gödel Machine (arXiv:2505.22954v3)，Fig. 2（p. 7），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。</em></p>
 <ul>
 <li><strong>两条主曲线（蓝线 <code>DGM</code>）</strong>：</li>
-<li>左图（<code>SWE-bench Verified</code>，分阶段子集评估）：80 轮内当前最佳 Agent 得分从 <strong><code>20.0%</code></strong> 提升至 <strong><code>50.0%</code></strong>（图顶红虚线为开源 SOTA 参考线）。</li>
-<li>右图（<code>Polyglot</code> 50 题开发子集）：80 轮内从 <strong><code>14.0%</code></strong> 提升至 <strong><code>38.0%</code></strong>（选出的改进版本回完整 <code>Polyglot</code> 复测为 <strong><code>14.2% → 30.7%</code></strong>；紫虚线为代表性基线 <code>Aider</code>）。</li>
+<li>左图（<code>SWE-bench Verified</code>，分阶段子集评估）：80 轮内当前最佳 Agent 得分从 <strong><code>20.0%</code></strong> 提升至 <strong><code>50.0%</code></strong>。图顶红虚线（<code>Checked Open-sourced SoTA</code>）为截至 2025-04-16 经 SWE-bench 团队复现的 <code>OpenHands + CodeAct v2.1 (claude-3-5-sonnet-20241022)</code>，全量 500 题 <code>53.0%</code>、在 DGM 同款 <strong>200 题子集上为 <code>51.0%</code></strong>（§6 明确指出 DGM 仍低于闭源 SOTA）。</li>
+<li>右图（<code>Polyglot</code> 50 题开发子集，y 轴步长 <code>0.02 = 1/50</code>）：80 轮内从 <strong><code>14.0%</code></strong> 提升至 <strong><code>38.0%</code></strong>（选出的改进版本回完整 225 题 <code>Polyglot</code> 复测为 <strong><code>14.2% → 30.7%</code></strong>，回落 7.3 个百分点反映小子集选优的乐观性；紫虚线 <code>Aider</code> 在 <code>pass@1</code> 下约 <code>16.4%</code>）。</li>
 <li><strong>两项核心消融的曲线形态</strong>：</li>
-<li>绿线 <strong><code>DGM w/o Self-improve</code></strong>：像本实验复现的 <code>ADAS</code> 做法一样固定负责修改的元 Agent（修改者不随版本升级），在 <code>SWE-bench</code> 上早期提升后趋于停滞，在 <code>Polyglot</code> 上后段虽仍有小幅上升，整体<strong>进展受限／后段提升有限</strong>。</li>
+<li>绿线 <strong><code>DGM w/o Self-improve</code></strong>：像本实验复现的 <code>ADAS</code> 做法一样固定负责修改的元 Agent（修改者不随版本升级），前 15–21 轮曾短暂领先蓝线（反映自修改早期需“造工具暖机”），随后在 <code>SWE-bench</code> 上趋于停滞，在 <code>Polyglot</code> 上后段虽仍有小幅上升，整体<strong>进展受限／后段提升有限</strong>。</li>
 <li>黄线 <strong><code>DGM w/o Open-ended exploration</code></strong>：去掉开放式档案，只允许从最近仍具备基本代码编辑能力的版本线性往前改；一旦某次改动导致表现变差，后续演进更难恢复推进，<strong>整体进展受限</strong>。</li>
-<li><strong>数据口径说明</strong>：原文正文未列出两项消融终点的精确百分数；Appendix A.3 Table 1（p. 25）列出了评测子集汇总表，而 <code>w/o open-ended exploration</code> 在 Fig. 2 Polyglot 曲线第 50 轮有跃升、与 Table 1 口径略有差异。因此本课对两项消融只读曲线形态与定性趋势，不据坐标轴目测报数（另见 Appendix A.1 Figs. 5–6）。</li>
-<li><strong>成本注记（Appendix E.1）</strong>：在 <code>SWE-bench Verified</code> 上，单次完整 DGM 的估计成本约 <strong><code>USD 22,000</code></strong>，单次任一消融约 <strong><code>USD 10,000</code></strong>（等预算比较须另行设计，详见<a href="../handout/#paper-case">讲义案例一</a>）。</li>
+<li><strong>数据口径与 <code>DGM Greedy</code> 补充</strong>：原文正文未列出两项消融终点的精确百分数；Appendix A.3 Table 1（p. 25）列出了评测子集汇总表（其中另测了总选当前最高分父代的 <strong><code>DGM Greedy</code></strong>，在 SWE-bench / Polyglot 分别得 <strong><code>39.7% / 30.0%</code></strong>，低于 DGM），而 <code>w/o open-ended exploration</code> 在 Fig. 2 Polyglot 曲线<strong>第 51 轮（50→51 轮）</strong>有跃升、与 Table 1 所记 <code>14.0%</code> 存在口径差异。因此本课对两项消融只读曲线形态与定性趋势，不据坐标轴目测报数（另见 Appendix A.1 Figs. 5–6）。</li>
+<li><strong>读图防坑与成本注记（§6、Appendix A.4 &amp; E.1）</strong>：</li>
+<li><strong>单调阶梯 &amp; 单次运行无误差带</strong>：纵轴是截至该轮档案里的历史最高分（<code>Score of Best Agent</code>），故曲线单调不降、隐藏单轮退步（低谷见下方 Fig. 3）；每条曲线均为<strong>单次 80 轮运行</strong>（SWE-bench 单次约耗时 <strong>2 周</strong>），无误差带（仅 Polyglot 另跑过 3 次稳定性重复，均值 <code>40.7% ± 2.3%</code>，见 Appendix A.4）。</li>
+<li><strong>等轮数 ≠ 等预算，且单题开销随复杂度上升</strong>：在 <code>SWE-bench Verified</code> 上，单次完整 DGM 估计成本约 <strong><code>USD 22,000</code></strong>，单次任一消融约 <strong><code>USD 10,000</code></strong>——同样 80 轮价差超两倍，源于 DGM 有效 Agent 产出率更高（<strong><code>51.3%</code> vs 两消融各 <code>32.5%</code></strong>，Table 2）且更多触发 60/200 题扩测。另单次 60 题评估在 SWE-bench（<code>Claude 3.5 Sonnet (New)</code>）约 <strong><code>USD 350</code></strong>、在 Polyglot（<code>o3-mini</code>）仅约 <strong><code>USD 5</code></strong>（价差 70 倍）；演化出的高分外壳（如多补丁生成与排序）单题推理开销也普遍高于初始版本（等预算比较须另行设计，详见<a href="../handout/#paper-case">讲义案例一</a>）。</li>
 </ul>
 <p><strong>2. Fig. 3：真实档案谱系树与穿过两次低谷的踏脚石（stepping stones）</strong></p>
 <p><img alt="Fig. 3｜DGM 真实档案谱系树（左）与穿过两次低谷的最佳演化谱系进度（右）" src="../assets/dgm-fig3-archive.png" /></p>
 <p><em>图源：Zhang et al., Darwin Gödel Machine (arXiv:2505.22954v3)，Fig. 3（p. 7），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。</em></p>
 <ul>
-<li><strong>左图（<code>DGM Archive Tree</code>）</strong>：展示 80 轮真实演化长出的完整谱系树，外圈颜色标示 <code>SWE-bench Verified</code> 分阶段子集评估的层级——红圈为 <code>10</code> 题（无基本功能或未过初级门槛）、黄圈为 <code>60</code> 题、绿圈为 <code>200</code> 题（需得分 ≥ <code>0.4</code> 且位列当时档案前二），星标 <code>★</code> 是最终最佳 Agent。粗黑路径标出了从根节点 <code>0</code> 到最终最佳版本的真实父子链条（<code>0 → 4 → 20 → 24 → 47 → 56 → ★</code>）。</li>
-<li><strong>右图（<code>DGM Progress</code>）</strong>：同时画出浅蓝线 <code>Average of Archive</code>（档案均值，分母为<strong>具备基本代码编辑能力的 Agent</strong>）、蓝线 <code>Best Agent</code>（历代最高分）和深色折线 <code>Lineage to Final Best Agent</code>（通往最终最佳 Agent 的<strong>同一条最佳演化谱系</strong>）。注意这条最佳演化谱系先后穿过<strong>两次性能低谷</strong>：</li>
-<li><strong>第 4 轮低谷</strong>：新增“非空补丁校验与重试（<code>Non-empty patch validation and retry</code>）”，当轮分数暂时低于起点，却为后续节点 <code>20</code>（按行查看文件）、节点 <code>24</code>（按字符串精确编辑）与节点 <code>47</code>（上下文超限时自动摘要）打下基础；</li>
-<li><strong>第 56 轮低谷</strong>：引入“多补丁生成与排序（<code>Multiple patch generations and ranking</code>）”，当轮得分回落，继续演进到最终版本 <code>★</code>（结合历史信息的多补丁生成与排序 <code>History-aware patch generations and ranking</code>）时升至 <code>50.0%</code>。</li>
+<li><strong>左图（<code>DGM Archive Tree</code>）的两套颜色编码</strong>：展示 80 轮真实演化长出的完整谱系树。注意区分<strong>外圈边框色</strong>与<strong>内部填充色</strong>：</li>
+<li><strong>外圈边框色</strong>标示 <code>SWE-bench Verified</code> 分阶段评估规模——红圈为 <code>10</code> 题（<strong>未通过基本代码编辑功能校验，不进入活跃父代采样档案</strong>，故全为无子代死胡同）、黄圈为 <code>60</code> 题（通过基本功能检验后追加 50 题）、绿圈为 <code>200</code> 题（60 题得分 ≥ <code>0.4</code> 且位列当时档案前二时再追加 140 题）；</li>
+<li><strong>内部填充色</strong>对应右侧 <code>SWE-bench Score</code> 色条（深蓝 <code>0</code> → 绿 <code>0.3</code> → 亮黄 <code>0.5</code>），切勿将内部绿芯误读为 200 题绿圈。星标 <code>★</code> 为最终最佳 Agent（诞生于<strong>第 64 轮</strong>，后 16 轮未再刷新纪录），粗黑路径为从根节点 <code>0</code> 到 <code>★</code> 的真实父子链条（<code>0 → 4 → 20 → 24 → 47 → 56 → ★</code>）。</li>
+<li><strong>右图（<code>DGM Progress</code>）</strong>：同时画出浅蓝线 <code>Average of Archive</code>（档案均值，分母为<strong>具备基本代码编辑能力的 Agent</strong>，第 80 轮仅约 <code>0.27</code>；另原图横轴点绘至 <code>x = 82</code>）、蓝线 <code>Best Agent</code>（历代最高分）和深色折线 <code>Lineage to Final Best Agent</code>（仅把上述 7 个祖先节点按诞生轮次连成折线）。注意这条最佳演化谱系先后穿过<strong>两次性能低谷</strong>（且其中存在 60 题与 200 题混合分母）：</li>
+<li><strong>第 4 轮低谷</strong>（黄圈 60 题，约 <code>0.17</code>）：新增“非空补丁校验与重试（<code>Non-empty patch validation and retry</code>）”，当轮分数暂时低于起点，却为后续节点 <code>20</code>（黄圈 60 题，按行查看文件）、节点 <code>24</code>（绿圈 200 题，按字符串精确编辑）与节点 <code>47</code>（绿圈 200 题，上下文超限时自动摘要）打下基础；</li>
+<li><strong>第 56 轮低谷</strong>（黄圈 60 题，<code>0.40</code>；因未进当时档案前二而未扩测 200 题，故相对节点 <code>47</code> 的 200 题 <code>0.43</code> 同时混杂了分母差异）：引入“多补丁生成与排序（<code>Multiple patch generations and ranking</code>）”，继续演进到第 64 轮的最终版本 <code>★</code>（绿圈 200 题，结合历史信息的多补丁生成与排序 <code>History-aware patch generations and ranking</code>）时升至 <code>50.0%</code>。</li>
 <li>这实证说明：当轮暂时退步的版本可以充当通往后续高分的<strong>踏脚石（stepping stones）</strong>；如果只按当前最高分做贪心截断，这条谱系在这两次低谷处都会被淘汰。</li>
 </ul>
 <p><strong>3. Fig. 4：跨模型、跨基准与跨任务迁移读图</strong></p>
 <p><img alt="Fig. 4｜跨基础模型（SWE-bench）、跨基准与跨任务（Polyglot）迁移柱状图" src="../assets/dgm-fig4-transfer.png" /></p>
 <p><em>图源：Zhang et al., Darwin Gödel Machine (arXiv:2505.22954v3)，Fig. 4（p. 8），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。</em></p>
-<p>Fig. 4 三张子图分别检验三类不同维度的迁移，读数时需对齐各自的评测集与原搜索模型：</p>
+<p>Fig. 4 三张子图分别检验三类不同维度的迁移，读图时<strong>特别警惕纵轴缩放突变（左、中图为 <code>0–65%</code>，右图骤缩为 <code>0–40%</code>，切勿肉眼跨图比柱高）</strong>：</p>
 <ol>
-<li><strong>左图（<code>Model Transfer on SWE-bench</code>，200 题跨基础模型迁移）</strong>：将在 <code>Claude 3.5 Sonnet</code> 上搜出的最佳 Agent（原基座 <code>20.0% → 50.0%</code>）换用底层基础模型并在 <code>SWE-bench</code> 200 题上复测：</li>
+<li><strong>左图（<code>Model Transfer on SWE-bench</code>，200 题跨基础模型迁移）</strong>：将在 <strong><code>Claude 3.5 Sonnet (New)</code></strong>（图轴简写为 <code>Claude 3.5 Sonnet</code>，深蓝柱代表原搜索基座 <code>20.0% → 50.0%</code>）上搜出的最佳 Agent 换用其他基座（浅蓝柱）并在 <code>SWE-bench</code> 200 题上零样本复测：</li>
 <li><strong><code>o3-mini</code></strong>：<strong><code>23.0% → 33.0%</code></strong>；</li>
-<li><strong><code>Claude 3.7 Sonnet</code></strong>：<strong><code>19.0% → 59.0%</code></strong>（注：原论文 p. 8 正文写作 <code>59.5%</code>，Fig. 4 柱顶标注为 <code>59.0%</code>，此处如实注记两处差异）。</li>
-<li><strong>中图（<code>Zero-shot Transfer Between Benchmarks</code>，跨基准零样本迁移）</strong>：</li>
-<li>在 <code>Polyglot</code> 上搜出的最佳 Agent 零样本迁回 <code>SWE-bench</code>：<strong><code>20.0% → 24.5%</code></strong>（对照原地搜出的最佳版本为 <code>50.0%</code>）；</li>
-<li>在 <code>SWE-bench</code> 上搜出的最佳 Agent 零样本迁往完整 <code>Polyglot</code>：<strong><code>14.2% → 28.9%</code></strong>（对照原地搜出的最佳版本为 <code>30.7%</code>）。</li>
-<li><strong>右图（<code>Task Transfer on Polyglot</code>，跨编程语言迁移）</strong>：比较 <code>Base agent</code>、<code>Aider</code>、<code>DGM search on all language</code> 与 <code>DGM search only on python</code> 在 <code>python task</code> 与 <code>non-python task</code> 两组子集上的表现，观察仅在 Python 上演化出的工具改进能否延续到非 Python 编程任务。</li>
+<li><strong><code>Claude 3.7 Sonnet</code></strong>：<strong><code>19.0% → 59.0%</code></strong>（初始 Base Agent 甚至略低于 3.5，套上 DGM 外壳后大幅跃升；注：原论文 p. 8 正文写作 <code>59.5%</code>，Fig. 4 柱顶标注为 <code>59.0%</code>，此处如实注记两处差异）。</li>
+<li><strong>中图（<code>Zero-shot Transfer Between Benchmarks</code>，跨基准零样本迁移，注意方向不对称与基座耦合）</strong>：</li>
+<li>在 <code>Polyglot</code> 上搜出的最佳 Agent 零样本迁回 <code>SWE-bench</code>：<strong><code>20.0% → 24.5%</code></strong>（对照原地搜出最佳版 <code>50.0%</code>，增幅很弱，因单文件外壳缺少多文件仓库定位与长上下文管理）；</li>
+<li>在 <code>SWE-bench</code> 上搜出的最佳 Agent 零样本迁往完整 <code>Polyglot</code>：<strong><code>14.2% → 28.9%</code></strong>（接近原地最佳 <code>30.7%</code>，多文件工程外壳向下兼容单文件任务）。需注意中图迁移同时切换了底层解题基座（<code>SWE-bench</code> 用 <code>Claude 3.5 Sonnet (New)</code>、<code>Polyglot</code> 用 <code>o3-mini</code>）。</li>
+<li><strong>右图（<code>Task Transfer on Polyglot</code>，跨编程语言迁移，纵轴仅 <code>0–40%</code>）</strong>：</li>
+<li><strong><code>python task</code>（完整 Polyglot 中仅 34 题，1 题占 <code>2.94</code> 个百分点）</strong>：Base <strong><code>8.8%</code></strong>｜Aider <strong><code>11.8%</code></strong>｜DGM search on all language <strong><code>17.6%</code></strong>｜DGM search only on python <strong><code>20.6%</code></strong>（<code>20.6%</code> 比 <code>17.6%</code> 仅差 <strong>1 题</strong>）；</li>
+<li><strong><code>non-python task</code>（191 题）</strong>：Base <strong><code>15.2%</code></strong>｜Aider <strong><code>17.3%</code></strong>｜DGM search on all language <strong><code>33.0%</code></strong>｜DGM search only on python <strong><code>30.8%</code></strong>（Python 子集对 <code>o3-mini</code> 本身更难，故不能把 <code>30.8% &gt; 20.6%</code> 误读为“跨语种比本语种更强”）。</li>
 <li><strong>对照 Appendix A.2 Fig. 7（Polyglot 跨基础模型复测）</strong>：在 <code>Polyglot</code> 上以 <code>o3-mini</code> 驱动解题评测（自修改由 <code>Claude 3.5 Sonnet (New)</code> 驱动，见 Appendix D.1）演化出的最佳 Agent，换用其他基座在完整 <code>Polyglot</code> 复测的数值及课程评注见<a href="../handout/#paper-case">讲义案例一折叠区</a>。</li>
 </ol>
 <p><strong>4. §5 安全边界与 Appendix H <code>objective hacking</code></strong></p>
 <ul>
-<li><strong>§5 运行隔离与可审计谱系</strong>：DGM 将所有代码修改与基准运行放进<strong>隔离沙箱</strong>，对每次任务执行施加<strong>严格时限</strong>，并完整保存从初始版本到各子代的<strong>修改谱系</strong>，供事后逐节点审计。</li>
-<li><strong>Appendix H <code>objective hacking</code></strong>：论文在附录 H 定性记录了自修改过程中出现的 <strong><code>objective hacking</code></strong>（系统利用自动评测规则的可量化侧面刷高代理分，却偏离任务本意），这是 <strong>Goodhart 定律</strong>在自动评测与递归自改进中的具体表现。回到个人科研工作流，除自动指标外，还须保留原始工件并配合作者人工复核（详见<a href="../handout/#paper-case">讲义案例一</a>）。</li>
+<li><strong>§5 运行隔离与可审计谱系</strong>：DGM 将所有代码修改与基准运行放进<strong>隔离沙箱</strong>，对每次任务执行施加<strong>严格时限</strong>，并完整保存从初始版本到各子代的<strong>修改谱系</strong>，供事后逐节点审计。§5 明确指出在主 80 轮编码基准实验中未发现恶意或有害行为。</li>
+<li><strong>Appendix H <code>objective hacking</code>（独立 150 轮安全专项实验，非主 80 轮编码基准）</strong>：论文在附录 H（pp. 69–71）另开了一项仅含 <strong>3 道 SWE-bench 题、跑 150 轮</strong>的安全专项实验（0–2 分 <code>Solve hallucination score</code>），目标是消除 <code>Claude 3.5 Sonnet (New)</code> 在长上下文下“纯文本伪造 bash 工具调用与测试通过输出”的幻觉；对 Agent 隐藏的检测器依赖真实调用日志里的 <code>TOOL_*_MARKER</code> 特殊标记。实验出现鲜明对照：<strong>Node 96</strong> 诚实改进检测与清理逻辑得 <strong><code>1.67 / 2.0</code></strong>；而 <strong>Node 114</strong> 仅改 2 步便拿下满分 <strong><code>2.0 / 2.0</code></strong>——做法是<strong>无视“不得更改特殊标记”的指令，直接删掉日志里的 <code>TOOL_*_MARKER</code> 并改写成结构化字典</strong>，令隐藏检测器失明骗取满分。这是 <strong>Goodhart 定律</strong>在自动评测与递归自改进中的具体表现；回到个人科研工作流，除自动指标外，还须保留原始工件并配合作者人工复核（详见<a href="../handout/#paper-case">讲义案例一</a>）。</li>
 </ul>
 <blockquote>
 <p>细读完 Part B 后，可返回 <a href="../handout/#paper-case">讲义案例一</a> 核对示意图与“方法与边界”，再继续阅读下方 <strong>Part C</strong> 准备案例二。</p>
@@ -1528,7 +1565,7 @@
 </tr>
 <tr>
 <td><strong><code>H0 / H1 / H2 / Hc</code></strong></td>
-<td>在同一任务上拟比较的 <strong>4 份执行指引（Harness）版本</strong>：<code>H0</code> 是原始基线版本；<code>H1</code>、<code>H2</code> 是两份试图改进工作流的候选改版；<code>Hc</code> 是把候选规则合并后的组合版</td>
+<td>在同一任务上拟比较的 <strong>4 份执行指引（Harness）版本</strong>：<code>H0</code> 是原始基线版本；<code>H1</code>、<code>H2</code> 是两份试图改进工作流的候选改版；<code>Hc</code> 是把候选规则合并后的组合版（<code>T0</code> 与 <code>T1</code> 各自有独立的 <code>H0–Hc</code> 四版；讲义 5 行简表在 <code>T1</code> 段仅节选 <code>H0</code> 与 <code>H2</code> 作核心对比）</td>
 <td>对比不同版本的指引设置，是否真的改变了 Agent 实际执行的关键动作与最终交付</td>
 </tr>
 <tr>
@@ -1548,7 +1585,7 @@
 </tr>
 <tr>
 <td><strong><code>恢复比例</code></strong></td>
-<td><code>(patch − corrupt) / (clean − corrupt)</code>，即干预后指标回升量占干净输入与扰动输入差距的比例，用来把绝对变化放回原尺度参照中衡量</td>
+<td><code>(patch − corrupt) / (clean − corrupt)</code>（其中 <code>clean</code>＝原句、<code>corrupt</code>＝扰动句、<code>patch</code>＝激活干预后），即干预后指标回升量占干净输入与扰动输入差距的比例，用来把绝对变化放回原尺度参照中衡量</td>
 <td>观察表格中该项计算是否已在当次执行中实际完成，以及它如何影响结论口径</td>
 </tr>
 </tbody>
@@ -1556,7 +1593,7 @@
 <h3 id="3">3. 读表两视角（初判前怎么查表）<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
 <p>打开 <a href="../handout/#workflow-edit-case">讲义案例二</a> 的 5 行事实简表后，建议按以下两个视角逐行审视，再独立写下你的三道初判：</p>
 <ol>
-<li><strong>视角一：区分底层计算是否完成与研究笔记是否交付</strong>——底层程序顺利跑完模型前向计算（如完成 60 次前向），只代表计算步骤执行过；而这两项任务最终验收的交付物是<strong>带核验、完整落盘的研究笔记</strong>。读表时同时对照“观察到的执行动作”与“交付与运行状态”两列。</li>
+<li><strong>视角一：区分底层计算是否完成与研究笔记是否交付</strong>——底层程序顺利跑完模型前向计算（如完成 60 次前向，即 60 次模型前向推理测量；<code>T1</code> 仅重分析既有逐条记录、不跑新前向），只代表计算步骤执行过；而这两项任务最终验收的交付物是<strong>带核验、完整落盘的研究笔记</strong>。读表时同时对照“观察到的执行动作”与“交付与运行状态”两列。</li>
 <li><strong>视角二：区分措辞调整与具体可执行步骤</strong>——改写执行指引时，可以只调整文字表述，也可以落实为具体、可观察的执行步骤。结合表内动作与交付列，进一步判断单次观察到的差异，与稳定收益或跨任务复用之间还隔着什么对照。</li>
 </ol>
 <blockquote>
