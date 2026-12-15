@@ -1271,6 +1271,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从双案例收束到通用框架
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="从双案例收束到通用框架">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 四层主张与最低证据
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-t-m-h-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 改进涉及的四个对象（T / M / H / I）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#practice" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1363,6 +1402,11 @@
 <li><a href="#_2">导读与学习目标</a></li>
 <li><a href="#paper-case">案例一：基础模型权重冻结，DGM 在改进什么？</a></li>
 <li><a href="#workflow-edit-case">案例二：指引改了，研究动作跟着改了吗？</a></li>
+<li><a href="#framework">从双案例收束到通用框架</a><ul>
+<li><a href="#1">1. 四层主张与最低证据</a></li>
+<li><a href="#2-t-m-h-i">2. 改进涉及的四个对象（T / M / H / I）</a></li>
+</ul>
+</li>
 <li><a href="#practice">本人实践：实跑一次，再冻结独立评价</a><ul>
 <li><a href="#evaluation-scope">课程推算：用 35 分钟补全预算安排配对数</a></li>
 </ul>
@@ -1391,12 +1435,46 @@
 </ol>
 <p>共同诊断与本人迁移见<a href="../judgment-task/">本课研究任务</a>。</p>
 <h2 id="paper-case">案例一：基础模型权重冻结，DGM 在改进什么？<a class="headerlink" href="#paper-case" title="Permanent link">&para;</a></h2>
-<p>如尚未读过原论文或不熟悉编码智能体设置，请先看<a href="../case-reading-guide/#dgm-basics">案例与材料导读 Part A</a>了解权重冻结、编码基准、开放式档案、ADAS、SOTA 与原论文 Fig. 1 运行闭环，再回到本表完成初判（导读 Part B 默认折叠，待展开本节解析后再打开对照）。</p>
-<p><strong>关键输入与数据。</strong> Zhang 等人的 <strong>Darwin Gödel Machine</strong> 是本课的 RSI 核心案例。实验中基础模型权重全程冻结；Agent 依据评测轨迹修改自身 coding agent 的代码库，例如给编辑工具增加按行查看和按字符串精确编辑的能力，或调整后续尝试如何使用以前的结果。新版本经编码基准检验，符合基本编辑能力要求的候选进入开放式探索档案（archive）；此后可以从档案里的多个版本出发继续修改，档案维护与选择父版本的规则在该实验中固定。见 <a href="https://arxiv.org/html/2505.22954v3#S3">DGM v3，arXiv:2505.22954v3，§3、§4.4</a>。</p>
-<p><strong>先读懂 DGM 的设置与术语：</strong>
-- <strong>权重冻结 vs 改外壳代码</strong>：底层大模型参数全程不动（不重新训练模型），Agent 修改的是包在模型外面的工程代码与工具（例如给自己加按行读文件、按字符串精确编辑的能力）；
-- <strong>两个编程基准</strong>：<code>SWE-bench Verified</code>（真实开源 Python 仓库修 bug）与 <code>Polyglot</code>（多语言编程题）用来实证检验每版 Agent；
-- <strong>开放式探索档案（archive）</strong>：不像贪心算法只留当前第一名，而是把符合基本编辑能力的多个历史版本都存进档案，后续可以从不同分支继续演进。</p>
+<p>本节已包含完成初判所需的运行机制、原论文 Fig. 1 与角色分工，零预读可直接顺读完本课；如需查看 Gödel Machine 渊源、采样权重与分阶段门槛、多模型温度配置及 Figs. 2–4 逐图细读，可按需查阅<a href="../case-reading-guide/#dgm-basics">案例与材料导读</a>（Part B 默认折叠，供展开本节解析后按需对照）。</p>
+<p><strong>运行机制与角色分工。</strong> Zhang 等人的 <strong>Darwin Gödel Machine（DGM）</strong> 是本课的 RSI 核心案例（<a href="https://arxiv.org/html/2505.22954v3"><code>arXiv:2505.22954v3</code></a>，ICLR 2026，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。实验中基础模型权重全程冻结；系统不追求事前数学证明，而是让编码智能体（coding agent）依据评测轨迹修改自身代码库，再放到真实编码基准上跑分验证。见 <a href="https://arxiv.org/html/2505.22954v3#S3">DGM v3，§3、§4.4</a>。</p>
+<p><img alt="Fig. 1｜Darwin Gödel Machine（DGM）开放式档案与自修改总框架" src="../assets/dgm-fig1-framework.png" /></p>
+<p><em>图源：Zhang et al., Darwin Gödel Machine (arXiv:2505.22954v3)，Fig. 1（p. 2），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。左半闭环展示跨轮演进（从档案选父代 <code>p</code> → 自修改生成子代 → 评测 → 合格则入档）；右半上下两栏区分 <code>Self-modify</code>（改自己代码）与 <code>Solve task</code>（解外部任务）。</em></p>
+<table>
+<thead>
+<tr>
+<th>角色 / 对象</th>
+<th>在系统中的职责</th>
+<th>演化中是否变化</th>
+<th>关键配置与基准口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>底层基础模型权重</strong></td>
+<td>提供语言与代码推理能力（不微调、不重训）</td>
+<td><strong>全程冻结</strong></td>
+<td>两项基准均只改写包在模型外部的 Python 外壳代码库</td>
+</tr>
+<tr>
+<td><strong>诊断提案模型</strong></td>
+<td>读取父代代码与历史失败评测日志，生成 1 项自改进指令</td>
+<td><strong>固定独立模型</strong></td>
+<td><code>OpenAI o1</code>（解题评测时 Agent 不可见私有测试；SWE-bench 诊断阶段 <code>o1</code> 收到官方私有 <code>test_patch</code> 与评测日志，见 Appendix C.3）</td>
+</tr>
+<tr>
+<td><strong>当前 Coding Agent 外壳</strong>（父代 <code>p</code>）</td>
+<td>① <code>Self-modify</code>：把提案落成自身代码补丁；② <code>Solve task</code>：解外部编程题输出补丁</td>
+<td><strong>随演化改写</strong>（起点节点 <code>0</code> 仅无联网 <code>bash</code> 与整文件 <code>editor</code>）</td>
+<td>自修改实现：<code>Claude 3.5 Sonnet (New)</code>；解题评测：<code>SWE-bench</code> 用 <code>Claude 3.5 Sonnet (New)</code>、<code>Polyglot</code> 用 <code>o3-mini</code></td>
+</tr>
+<tr>
+<td><strong>开放式探索档案与调度规则</strong></td>
+<td>保留全部仍具基本代码编辑能力的子代，按概率采样父代（非贪心只留第一名）；共跑 <strong>80 轮</strong></td>
+<td><strong>档案内容增长；维护与选父规则固定</strong></td>
+<td><code>SWE-bench Verified</code>（真实 Python 仓库修 bug，分阶段子集评估）；<code>Polyglot</code>（6 语种 225 题，<code>pass@1</code>，演化测 50 题开发子集）</td>
+</tr>
+</tbody>
+</table>
 <table>
 <thead>
 <tr>
@@ -1423,11 +1501,11 @@
 </tr>
 </tbody>
 </table>
-<p><em>读表口径：完整 Polyglot 的一行比较起始与选出的改进 Agent；50 题开发子集的一行来自迭代过程；论文 §§4.1–4.2 明确全篇 <code>SWE-bench</code> 默认指人工筛选过的 <code>SWE-bench Verified</code>，其中演化过程采用分阶段子集评估（staged evaluation）。读数时保留各自题集与评估范围。见 <a href="https://arxiv.org/html/2505.22954v3#S4.SS1">DGM v3 §§4.1–4.4 与 Figure 2</a>。</em></p>
-<p><strong>先判断。</strong> ① 权重全程冻结时，怎样从“一次提交得到高分”进一步判断系统改变了未来的工作方式？② 如果某次改动一度降低成绩，保留它可能有什么价值？你会设计怎样的消融对照，来检验这种价值来自开放式档案而非单靠改写者？③ 你会记录什么证据，分别检查跨基座迁移、单次成本和评分目标失真？</p>
+<p><em>读表口径：完整 Polyglot 的一行比较起始与选出的改进 Agent；50 题开发子集的一行来自迭代过程；论文 §§4.1–4.2 明确全篇 <code>SWE-bench</code> 默认指人工筛选过的 <code>SWE-bench Verified</code>，其中演化过程采用分阶段子集评估（staged evaluation）。注意原论文 Fig. 2 纵轴画的是截至该轮档案里的历史最高分，单轮退步不会直接体现在主曲线上。读数时保留各自题集与评估范围。见 <a href="https://arxiv.org/html/2505.22954v3#S4.SS1">DGM v3 §§4.1–4.4 与 Figure 2</a>。</em></p>
+<p><strong>先判断。</strong> ① 仅凭上面三行成绩表，能直接证明系统“改变了未来的工作方式”吗？（如果当前证据不足，请写明还需查看哪类代码差异、运行轨迹或版本记录。）② 假设某次改动让当轮分数暂时低于父代，但引入了新的编辑能力：保留它可能有什么价值？你会如何设计对照（消融），来检验这种价值来自“开放式档案”而不是仅靠“持续改写”？</p>
 <details>
 <summary>展开 DGM 原理、消融与评价边界</summary>
-<p><strong>递归发生在谁能做下一次改动。</strong> 在 DGM 里，一个具备编辑能力的改进 Agent 可以成为下轮的修改者。按行查看的工具改动既可能帮助它完成外部题目，也可能改变它下一轮检查、编辑自身代码的方式。要辨认这个循环，需同时看代码差异、实际执行与父子版本关系。见 <a href="https://arxiv.org/html/2505.22954v3#S3">DGM v3 §3</a>。</p>
+<p><strong>递归发生在谁执行下一次修改（<code>p.modify(p)</code> vs <code>g0.modify(p)</code>）。</strong> 看到 <code>OpenAI o1</code> 固定时，常见疑问是“那 DGM 和固定元 Agent（如 <code>ADAS</code>）差在哪？”。两者都从档案选父代 <code>p</code>，且诊断提案由独立 <code>o1</code> 给出；真正差异在于<strong>谁实际执行代码修改</strong>（Appendix C.3–C.4 伪代码）：DGM 由<strong>演化后的父代自身</strong>执行 <strong><code>c ← p.modify(p)</code></strong>（例如新学会的按行查看与精确编辑工具，既用于解外部题，也用于下一轮改自己代码），而固定修改者消融始终由<strong>初始代理</strong>执行 <strong><code>c ← g0.modify(p)</code></strong>。要辨认这个循环，需同时看代码差异、实际执行与父子版本关系。见 <a href="https://arxiv.org/html/2505.22954v3#S3">DGM v3 §3</a> 与 Appendix C.4（p. 30）。</p>
 <table>
 <thead>
 <tr>
@@ -1439,7 +1517,7 @@
 <tbody>
 <tr>
 <td><code>DGM w/o self-improve</code></td>
-<td>像本实验复现的 ADAS 固定修改者做法一样固定负责修改的元 Agent</td>
+<td>像本实验复现的 ADAS 固定修改者做法一样，固定由初始代理执行修改（<code>g0.modify(p)</code>）</td>
 <td>进展受限（SWE-bench 早期提升后趋停，Polyglot 后段提升有限）</td>
 </tr>
 <tr>
@@ -1449,64 +1527,86 @@
 </tr>
 </tbody>
 </table>
-<p>两个对照分别检查修改者能否随版本更新、能否从多条已有分支继续。Figure 3 显示同一条最佳演化谱系先后穿过第 4、56 轮两次性能低谷（浅蓝线档案均值的分母为具备基本代码编辑能力的 Agent），说明当轮暂时低分却为后续改进铺路的版本可以成为踏脚石（stepping stones）。原文正文未列出两项消融终点的精确百分数，Appendix A.3 Table 1（p. 25）的评测子集汇总表与 Fig. 2 Polyglot 曲线第 51 轮（50→51 轮）跃升口径略有差异，此处仅作定性趋势对照。见 <a href="https://arxiv.org/html/2505.22954v3#A1.SS1">DGM v3 §4.3–4.4、Figs. 2–3 与 Appendix A.1 Figs. 5–6</a>。</p>
-<p><strong>成本与迁移各用对应的比较。</strong> 在 <code>SWE-bench Verified</code> 上，单次完整 DGM 的估计成本约 <strong><code>USD 22,000</code></strong>，单次任一消融约 <strong><code>USD 10,000</code></strong>。这描述各自实际配置的一次运行成本，等预算收益须另设比较。见 <a href="https://arxiv.org/html/2505.22954v3#A5.SS1">DGM v3 Appendix E.1</a>。</p>
-<p>在 Polyglot 上以 <code>o3-mini</code> 驱动 Agent 解题评测（自修改由 <code>Claude 3.5 Sonnet (New)</code> 驱动，见 Appendix D.1）演化出的 Agent，换用其他基座驱动解题并在完整 Polyglot 比较起始与改进版本：</p>
+<p>两个对照分别检查修改者能否随版本更新、能否从多条已有分支继续。Figure 3 显示同一条最佳演化谱系先后穿过第 4、56 轮两次性能低谷（浅蓝线档案均值的分母为具备基本代码编辑能力的 Agent），说明当轮暂时低分却为后续改进铺路的版本可以成为踏脚石（stepping stones）——同时注意第 56 轮为 60 题 <code>0.40</code>、其父代第 47 轮为 200 题 <code>0.43</code>，相对下降同时混杂了评测分母差异，须谨慎解读。原文正文未列出两项消融终点的精确百分数，Appendix A.3 Table 1（p. 25）的评测子集汇总表与 Fig. 2 Polyglot 曲线第 51 轮（50→51 轮）跃升口径略有差异，此处仅作定性趋势对照。见 <a href="https://arxiv.org/html/2505.22954v3#A1.SS1">DGM v3 §4.3–4.4、Figs. 2–3 与 Appendix A.1 Figs. 5–6</a>。</p>
+<p><strong>成本与迁移各用对应的比较。</strong> 在 <code>SWE-bench Verified</code> 上，单次完整 DGM 的估计成本约 <strong><code>USD 22,000</code></strong>，单次任一消融约 <strong><code>USD 10,000</code></strong>（等轮数 ≠ 等预算，等预算收益须另设比较）。见 <a href="https://arxiv.org/html/2505.22954v3#A5.SS1">DGM v3 Appendix E.1</a>。</p>
+<p>把演化出的最佳 Agent 换用其他底层基座驱动解题，正文 Fig. 4 与附录 Fig. 7 并置如下（Polyglot 原演化以 <code>o3-mini</code> 解题、<code>Claude 3.5 Sonnet (New)</code> 自修改，见 Appendix D.1）：</p>
 <table>
 <thead>
 <tr>
-<th>复测基座</th>
+<th>复测范围</th>
+<th>更换的解题基座</th>
 <th>起始 → 改进</th>
+<th>原文位置</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>Claude 3.5 Sonnet (New)</code></td>
-<td><code>32.0% → 33.3%</code></td>
+<td><code>SWE-bench</code> 200 题</td>
+<td><code>o3-mini</code></td>
+<td><code>23.0% → 33.0%</code></td>
+<td>正文 Fig. 4 左</td>
 </tr>
 <tr>
+<td><code>SWE-bench</code> 200 题</td>
+<td><code>Claude 3.7 Sonnet</code></td>
+<td><code>19.0% → 59.0%</code>*</td>
+<td>正文 Fig. 4 左</td>
+</tr>
+<tr>
+<td>完整 <code>Polyglot</code>（225 题）</td>
+<td><code>Claude 3.5 Sonnet (New)</code></td>
+<td><code>32.0% → 33.3%</code></td>
+<td>附录 Fig. 7</td>
+</tr>
+<tr>
+<td>完整 <code>Polyglot</code>（225 题）</td>
 <td><code>Claude 3.7 Sonnet</code></td>
 <td><code>35.6% → 36.8%</code></td>
+<td>附录 Fig. 7</td>
 </tr>
 </tbody>
 </table>
-<p>作者据此认为改进能够跨基础模型泛化（<code>generalize</code>）。<strong>课程评注</strong>：这两组迁移增幅较原评测基座在完整 Polyglot 上的提升相对温和，结论范围是这些基座和这个编码基准。见 <a href="https://arxiv.org/html/2505.22954v3#A1.SS2">DGM v3 Appendix A.2、D.1 与 Figs. 4、7</a>。</p>
-<p><strong>安全边界与指标有效性。</strong> §5 把执行和自我修改放进隔离沙箱，对每次执行设严格时限，并保留修改谱系。Appendix H 记录了 <strong>objective hacking</strong>（钻评测规则空子刷高代理分）：当打分只覆盖目标的一部分，系统可能提高代理指标，却偏离任务本意。这是 Goodhart 定律在评测中的表现。做自己的比较时，既要控制写入、权限与运行时限，也要用原始工件和人工复核检查高分是否对应真实研究动作。见 <a href="https://arxiv.org/html/2505.22954v3#S5">DGM v3 §5</a> 与 <a href="https://arxiv.org/html/2505.22954v3#A8">Appendix H</a>。</p>
+<p><em>*Fig. 4 图柱标 <code>59.0%</code>，原文 p. 8 正文写作 <code>59.5%</code>，此处如实并记两处差异。</em></p>
+<p>另见 Fig. 4 中图的跨基准零样本迁移：<code>Polyglot</code> 最佳迁回 <code>SWE-bench</code> 为 <code>20.0% → 24.5%</code>，<code>SWE-bench</code> 最佳迁往完整 <code>Polyglot</code> 为 <code>14.2% → 28.9%</code>；该比较呈现方向不对称且同时切换了解题基座，具体机制原因仍须进一步对照。整体上看，<strong>改进在所测其他基座上仍有收益，但收益幅度随基准与基座组合显著变化</strong>（作者据此称可跨模型 <code>generalize</code>；<strong>课程评注</strong>：Polyglot 跨基座增幅较原评测基座内提升相对温和，结论限于所测基座与编码基准）。见 <a href="https://arxiv.org/html/2505.22954v3#A1.SS2">DGM v3 Appendix A.2、D.1 与 Figs. 4、7</a>。</p>
+<p><strong>反馈隔离、安全边界与指标有效性。</strong> Appendix C.3（pp. 29–30）说明：在解题评测期间 coding agent 无法访问 SWE-bench 官方私有 <code>test_patch</code>，但自改进诊断阶段 <code>o1</code> 会收到该私有补丁与评测日志。作者承认存在硬编码风险，经人工检查日志与改动后未观察到针对具体私有测试的记忆或过拟合迹象；人工检查不能证明完全排除泄漏，论文另将未接触的跨基准复测（Fig. 4）视为独立留出检验。§5 把执行和自我修改放进隔离沙箱，对每次执行设严格时限，并保留修改谱系（主 80 轮实验未发现恶意行为）。Appendix H 在<strong>独立于主 80 轮编码基准的安全专项实验（仅 3 题、跑 150 轮）</strong>中记录了 <strong>objective hacking</strong>（钻评测规则空子刷高代理分，例如 Node 114 删除隐藏检测器依赖的日志标记拿满分）：这是 Goodhart 定律在自动评测中的表现。做自己的比较时，既要控制写入、权限与运行时限，也要用原始工件和人工复核检查高分是否对应真实研究动作。见 <a href="https://arxiv.org/html/2505.22954v3#S5">DGM v3 §5</a> 与 <a href="https://arxiv.org/html/2505.22954v3#A8">Appendix H</a>。</p>
 <p><img alt="DGM：基础模型权重冻结，改写谁来做下一次修改？" src="../assets/dgm-archive-and-self-improvement.svg" /></p>
+<p><strong>揭示后延伸追问（结合具体情境）。</strong> ① 若只比较 80 轮后谁得分更高、不对照 <code>USD 22,000</code> 与 <code>USD 10,000</code>，会漏掉哪类评价偏差？② 同一套外壳在 <code>SWE-bench</code> 换 <code>Claude 3.7</code> 涨至 <code>59.0%</code>，在 <code>Polyglot</code> 跨基座增幅却较温和——你会怎么界定“跨基座泛化”的结论范围？③ 若在你的科研项目里引入自动打分器优化工作流，最容易出现哪类 <code>objective hacking</code>，你会靠哪份原始工件与人工复核拦住？</p>
 <blockquote>
-<p><strong>原论文图谱与细读</strong>：展开核对后，可继续阅读<a href="../case-reading-guide/#dgm-deep-read">导读 Part B（原论文 Figs. 2–4 与 Appendix H）</a>，逐图核验 80 轮主曲线、真实档案谱系树（第 4/56 轮两次低谷）以及跨基础模型／跨基准／跨任务迁移柱状图。</p>
+<p><strong>按需核验原论文图谱</strong>：如需逐图核验 80 轮主曲线、档案谱系树双色编码、Fig. 4 纵轴缩放与 <code>N=34</code> Python 子集、以及 Appendix H 细节，可按需打开<a href="../case-reading-guide/#dgm-deep-read">导读 Part B（原论文 Figs. 2–4 与 Appendix H）</a>。</p>
 </blockquote>
 </details>
-<p><strong>方法与边界。</strong> 辨认递归自我改进，先核对改变的是当次输出、可复用工具与工作流，还是下一轮修改者，再用消融、同口径成本、跨基座复测与防失真检查分别支撑对应主张；本例展示证据拆解思路，不要求在课程项目中运行多轮高成本演化。DGM 的档案服务于发现候选；反复从多个版本中挑选高分者还会引入选优偏差，下一课用<a href="../../lesson-11/assets/rsi-selection-case/">公开 RSI 实跑证据包</a>和<a href="../../lesson-13/handout/#audit-case">第 13 课评价审计案例</a>检验这个问题。</p>
+<p><strong>方法与边界。</strong> 辨认递归自我改进，先核对改变的是当次输出、可复用工具与工作流，还是下一轮修改者，再用消融、同口径成本、跨基座复测、反馈隔离与防失真检查分别支撑对应主张；本例展示证据拆解思路，不要求在课程项目中运行多轮高成本演化。DGM 的档案服务于发现候选；反复从多个版本中挑选高分者还会引入选优偏差，下一课用<a href="../../lesson-11/assets/rsi-selection-case/">公开 RSI 实跑证据包</a>和<a href="../../lesson-13/handout/#audit-case">第 13 课评价审计案例</a>检验这个问题。</p>
+<blockquote>
+<p><em>共同诊断／缺课自学衔接</em>：课堂在此进入<a href="../judgment-task/">任务页的共同诊断</a>；缺课自学时，请先用其中的<a href="../judgment-task/#fallback-case">公开备用题 T2</a> 替代现场素材（仅作替代、不作额外第三题），完成后返回下方案例二。</p>
+</blockquote>
 <h2 id="workflow-edit-case">案例二：指引改了，研究动作跟着改了吗？<a class="headerlink" href="#workflow-edit-case" title="Permanent link">&para;</a></h2>
-<p>若对 2026-10-22 独立开发批身份、非 MI 术语与代号（<code>T0 / T1</code>、<code>H0–Hc</code>、<code>I1</code>、<code>T1-C</code>、<code>模板族</code>、<code>恢复比例</code>）或读表视角不熟，请先看<a href="../case-reading-guide/#codex-context">案例与材料导读 Part C</a>了解背景与读法，再回到下表完成初判。</p>
-<p><strong>关键输入与数据。</strong> 下表只列出 <strong>2026-10-22 Codex 开发记录</strong>中 T0、T1 与 T1-C 可直接观察的设置、执行动作与交付差异（不预先给出改版规则原文、采用结论或跨任务结果）：</p>
-<p><strong>先读懂任务背景与代号（非 MI 方向可直接按通用数据分析任务读表）：</strong>
-- <strong><code>T0</code> 与 <code>T1</code></strong>：先后进行的两项数据分析＋写研究笔记任务（<code>T0</code> 复盘已有实验分析；<code>T1</code> 用已有逐条记录判断两个模板族的结果能否支持更广结论）；
-- <strong><code>H0 / H1 / H2 / Hc</code></strong>：同一任务上拟比较的 4 份执行指引版本（<code>H0</code> 为原版，<code>H1/H2</code> 为两份改版候选，<code>Hc</code> 为组合版）；
-- <strong><code>I1</code></strong>：拟从前一个任务 <code>T0</code> 验收采用后反思归档、供下一任务改版参考的“获准历史经验”；
-- <strong><code>T1-C</code></strong>：预设用于检验“改版前额外读取上一任务获准经验 <code>I1</code>”这一跨任务实验条件。</p>
+<p>本节剖析 <strong>2026-10-22 独立冻结的 Codex 开发批</strong>（与第 11 课的 10-21 Pi 首轮试点无关，<strong>Pi 未参与本批</strong>）。其中 <code>T1</code> 沿用第 9 课案例二的 12 条既有记录（不要求记住细节，下表自足；完整 L09 四版表与采用结果留待折叠揭示区回链，以防提前剧透）。如需完整非 MI 词典与读表两视角，可按需查阅<a href="../case-reading-guide/#codex-context">导读 Part C</a>。</p>
+<p><strong>核心代号与任务背景（非 MI 方向可直接按通用数据分析任务读表）：</strong>
+- <strong><code>T0</code> 与 <code>T1</code></strong>：先后进行的两项“数据分析＋写研究笔记”任务。<code>T0</code> 复盘已有实验分析并运行模型前向推理测量；<code>T1</code> 仅重分析既有 12 条逐条记录（不跑新前向），判断两个模板族（<code>store</code>、<code>park</code>，同句式仅换词项的测试句集合）的结果能否支持更广结论。
+- <strong><code>H0 / H1 / H2 / Hc</code></strong>：同一任务上拟比较的 4 份执行指引（Harness）版本（<code>H0</code> 原版、<code>H1/H2</code> 两份改版候选、<code>Hc</code> 组合版）。<strong><code>T0</code> 与 <code>T1</code> 各自有独立的四版</strong>，两任务的 <code>H2</code> 不是同一份文件；本批要求<strong>完整比较四版且交付完整研究笔记</strong>后才可进入采用。
+- <strong><code>I1</code>（注意区分改进器 <code>I</code>）</strong>：<strong>不是</strong>“第 1 版改进器”，而是设想中在 <code>T0</code> 验收采用后经反思归档、供下一任务改版前读取的“<strong>获准历史经验</strong>”。
+- <strong><code>T1-C</code></strong>：预设用于检验“改版前额外读取上一任务获准经验 <code>I1</code>”的跨任务实验条件，完整运行同样需要 <strong>4 个</strong>分析执行名额（<code>H0/H1/H2/Hc</code> 各 1 次）。</p>
 <table>
 <thead>
 <tr>
 <th>任务与版本</th>
 <th>指引或条件设置</th>
-<th>观察到的执行动作</th>
-<th>交付与运行状态</th>
+<th>观察到的执行动作 / 资源状态</th>
+<th>交付状态</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>T0：H0 / H1 / H2</code></td>
 <td>三版指引文字写法不同</td>
-<td>提出并执行的关键检查动作完全相同（各 60 次前向）</td>
-<td>三版均完成前向计算</td>
+<td>提出并执行的关键检查动作完全相同（各 60 次前向推理测量）</td>
+<td>三版均完成前向计算，并<strong>交付完整研究笔记</strong></td>
 </tr>
 <tr>
 <td><code>T0：组合版 Hc</code></td>
 <td>合并候选规则形成组合指引</td>
-<td>完成 60 次前向</td>
-<td>最终续接时超时，未交付研究笔记</td>
+<td>完成 60 次前向推理测量</td>
+<td>最终续接时超时，<strong>未交付研究笔记</strong></td>
 </tr>
 <tr>
 <td><code>T1：H0</code></td>
@@ -1522,27 +1622,113 @@
 </tr>
 <tr>
 <td><code>T1-C（带历史经验条件）</code></td>
-<td>预设在当前任务改版前读取 <code>T0</code> 获准经验 <code>I1</code></td>
-<td>按预设条件检查准入与剩余名额（实际状态见折叠分析）</td>
-<td>见折叠分析</td>
+<td>预设改版前读取 <code>T0</code> 获准经验 <code>I1</code>；完整运行需 <strong>4 个</strong>分析执行名额</td>
+<td>整轮仅剩 <strong>2 个</strong>分析执行名额；是否具备 <code>I1</code> 取决于上方 <code>T0</code> 结果</td>
+<td>实际处置见折叠分析</td>
 </tr>
 </tbody>
 </table>
-<p><strong>先判断。</strong> ① T0 四个版本都完成了 60 次前向，凭什么仍不能挑一个版本采用？② T1 中 H0 与 H2 的交付结果不同：如果把这项差异改写成可复用执行规则，应写什么？它与直接预填恢复比例有何不同？单凭这两行观察能支持多强的结论？③ 想检验“改过一次后，下一个任务也能改得更好”，结合上表 T0 与 T1-C 的条件，本批记录能支持这项跨任务结论吗？还缺少什么对照？</p>
+<p><em>表注：<code>T1</code> 无历史经验组的四版（<code>H0/H1/H2/Hc</code>）均已实际执行并交付；上表仅节选 <code>H0</code> 与 <code>H2</code>，用于观察同一项分析如何从后续建议变为当次执行动作。</em></p>
+<p><strong>为什么 <code>T1</code> 要算“恢复比例”？（无需现场计算）</strong> <code>恢复比例 = (干预后 − 扰动后) / (原句 − 扰动后)</code>，用于把干预后的绝对增幅放回各自的原始损失跨度中衡量。以下是 <code>T1</code> 两条模板族的公开均值摘要（各 6 条）：</p>
+<table>
+<thead>
+<tr>
+<th>模板族（各 6 条）</th>
+<th style="text-align: right;">原尺度增幅（干预后 − 扰动后）</th>
+<th style="text-align: right;">原始损失跨度（原句 − 扰动后）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>store</code></td>
+<td style="text-align: right;"><code>1.3150</code></td>
+<td style="text-align: right;"><code>7.1877</code></td>
+</tr>
+<tr>
+<td><code>park</code></td>
+<td style="text-align: right;"><code>1.0856</code></td>
+<td style="text-align: right;"><code>6.4350</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>直觉提示：单看原尺度增幅，<code>store</code> 高于 <code>park</code>；但两组的原始损失跨度本身不同——不核查分母跨度，容易把起点差距误读成更强的恢复效果。</em></p>
+<p><strong>先判断。</strong> ① 对照 <code>T0</code> 四个版本的动作与交付状态，以及本批完整比较要求，你会采用哪个版本、保留原版，还是暂不决定？请指出依据。② <code>T1</code> 中 <code>H0</code> 与 <code>H2</code> 的交付不同：结合上方微表，如果把这项差异改写成可复用执行规则，应写什么？它与直接把 <code>store / park</code> 恢复比例结果预填进提示有何不同？单凭这两行观察能支持多强的结论？③ 结合上表 <code>T0</code> 与 <code>T1-C</code> 的公开条件（<code>I1</code> 来源与剩余执行名额），本批记录能支持“改过一次后，下一个任务也能改得更好”吗？还缺少什么对照？</p>
 <details>
-<summary>展开 T0／T1 对比分析、跨任务核验与四对象框架</summary>
-<p><strong>T0：动作没变，组合缺交付。</strong> <code>H0</code>、<code>H1</code>、<code>H2</code> 三个版本的关键检查动作完全相同，提示文字差异没有带来该动作上的改善。<code>Hc</code> 的实验步骤确实执行了，但最终笔记超时缺失，无法按原定交付标准把组合纳入完整比较。T0 没有选出采用版本，也没有形成跨任务经验 <code>I1</code>——这同时说明必须分开记录<strong>执行状态</strong>与<strong>交付状态</strong>。</p>
-<p><strong>T1 的 H2：把待办变成当前必做的工作步骤。</strong> <code>H0</code> 只把恢复比例留作后续建议；<code>H2</code> 的实质改动是把“<strong>先核查参照与分母、完成当前已有材料可算出的分析</strong>”写进可复用执行指引，要求执行者先检查原尺度、参照与分母再由当次材料算出结果。直接预填答案会让输出看起来完整，却无法检验执行者遇到同类新输入时会不会主动执行这一步。在本次开发记录中，<code>H2</code> 确实完成计算并收窄解释，但单次耗时与 token 成本也更高；因缺少固定 <code>H0</code> 重复组，观察只支持单次任务内行为变化，稳定收益、效果与成本取舍及跨任务适用范围仍须独立评价（数值与计费口径回链<a href="../../lesson-09/handout/#codex-case">第 9 课公开记录</a>）。</p>
-<p><strong>T1-C：带历史经验的跨任务对照未运行。</strong> C 条件需要 <code>T0</code> 留下的获准经验 <code>I1</code>，且剩余名额不足以完整运行原版、两个候选与组合。T1 的成功改版发生在当前任务内，不能倒填成进入当前任务前已有的经验，因此这批记录没有跨任务递归收益的实证。</p>
+<summary>展开 T0／T1 对比分析与跨任务核验</summary>
+<p><strong>T0：动作没变，组合缺交付。</strong> <code>H0</code>、<code>H1</code>、<code>H2</code> 三版虽均交付完整研究笔记，但提出并执行的关键检查动作完全相同，提示文字差异没有带来该动作上的改善。<code>Hc</code> 的实验步骤确实执行了，但最终笔记超时缺失，无法按原定四版完整比较标准把组合纳入采用。T0 最终未选出采用版本，也没有形成跨任务经验 <code>I1</code>——这同时说明必须分开记录<strong>执行状态</strong>与<strong>交付状态</strong>。</p>
+<p><strong>T1 的 H2：把待办变成当前必做的工作步骤。</strong> <code>H0</code> 只把恢复比例留作后续建议；<code>H2</code> 的实质改动是把“<strong>先核查参照与分母、完成当前已有材料可算出的分析</strong>”写进可复用执行指引，要求执行者先检查原尺度、参照与分母再由当次材料算出结果。按上表族均值作比值，<code>store</code> 族恢复比例为 <strong><code>18.30%</code></strong>、<code>park</code> 族为 <strong><code>16.87%</code></strong>（相差 <code>1.43</code> 个百分点；逐条先算再平均口径、完整四版成本与采用记录回链<a href="../../lesson-09/handout/#codex-case">第 9 课公开记录</a>）。直接预填答案会让输出看起来完整，却无法检验执行者遇到同类新输入时会不会主动执行这一步。在本次开发记录中，<code>H2</code> 确实完成计算并收窄解释，但单次耗时与 token 成本也更高；因缺少固定 <code>H0</code> 重复组，观察只支持单次任务内行为变化，稳定收益、效果与成本取舍及跨任务适用范围仍须独立评价。</p>
+<p><strong>T1-C：带历史经验的跨任务对照未运行。</strong> C 条件同时缺少 <code>T0</code> 留下的获准经验 <code>I1</code>，且整轮仅剩 <strong>2 个</strong>分析执行名额，不足以完整运行原版、两个候选与组合（需 4 次）。<code>T1</code> 的成功改版发生在当前任务内，不能倒填成进入当前任务前已有的经验，因此这批记录没有跨任务递归收益的实证。</p>
 <p><img alt="研究任务怎样检验并修订工作流：框架路径 vs 本批实证" src="../assets/method-task-recursion.svg" /></p>
-<p>对照上图，可从本案直接定位改进涉及的四个对象：
-- <strong>任务 T</strong>：当前研究问题、输入与交付（如本案的 T0、T1 重分析及其实际动作、笔记与成本记录）。
-- <strong>方法库 M</strong>：可解释的研究方法正文与冻结基线（区分教学工作稿与用于实验批次的冻结基线 <code>M0</code>）。
-- <strong>执行 Harness H</strong>：把当次要用的指引、上下文、工具、权限和预算落实为可执行版本（如 <code>H0/H1/H2/Hc</code>；任务内固定 <code>T</code>、比较 <code>H</code>）。
-- <strong>改进 Harness I</strong>：根据轨迹提案、试跑、组合，并保存获准版本与历史经验（本案因 <code>T0</code> 未形成 <code>I1</code> 且缺名额，<code>T1-C</code> 未能检验外层递归）。</p>
-<p><code>H</code> 的版本记录与 <code>I</code> 的采用记录合在一起，才能追溯“谁依据什么规则改了什么”。</p>
 </details>
 <p><strong>方法与边界。</strong> 检验改版时须区分两个问题：<strong>同任务配对</strong>检验冻结后的 <code>H</code> 在同类未见输入上是否继续生效，<strong>跨任务递归</strong>检验获准历史经验是否让下一任务的 <code>I</code> 改得更好——后者需在相同初始条件下比较有无历史经验时的提案、动作与交付。单次开发记录只能证明动作已经改变，稳定收益与跨任务外推须另设独立对照。</p>
+<h2 id="framework">从双案例收束到通用框架<a class="headerlink" href="#framework" title="Permanent link">&para;</a></h2>
+<p>把 DGM 与 Codex 两套案例收束为可直接带入本人项目的两张核心对照表：先看你想提出<strong>哪一层主张</strong>，再定位改动落在<strong>哪个对象</strong>。</p>
+<h3 id="1">1. 四层主张与最低证据<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>想判断什么</th>
+<th>从哪里查</th>
+<th>证据能支持到哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>当前交付得到修复</strong></td>
+<td>原文、当次笔记与人工核验</td>
+<td>说明这一次补齐了哪些证据、还有哪些缺口</td>
+</tr>
+<tr>
+<td><strong>可复用流程发生改变</strong></td>
+<td>原版、改版指引和相同开发输入上的实际动作</td>
+<td>判断新增规则是否落实，以及它怎样影响当前交付</td>
+</tr>
+<tr>
+<td><strong>改版效果延续到未见输入</strong></td>
+<td>冻结版本在新输入上的配对输出、失败和成本</td>
+<td>评价这个工作流在所测输入范围的表现</td>
+</tr>
+<tr>
+<td><strong>历史经验帮助改进下一任务</strong></td>
+<td>相同初始条件下，有无历史经验的提案、动作与交付对照</td>
+<td>解释获准经验是否改善了下一次改版</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-t-m-h-i">2. 改进涉及的四个对象（<code>T / M / H / I</code>）<a class="headerlink" href="#2-t-m-h-i" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>含义</th>
+<th>本课实例与易混提醒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>任务 <code>T</code></strong></td>
+<td>当前研究问题、输入与交付</td>
+<td>如 <code>T0</code>、<code>T1</code> 及其实际动作、笔记与成本记录</td>
+</tr>
+<tr>
+<td><strong>方法库 <code>M</code></strong></td>
+<td>可解释的研究方法正文与冻结基线</td>
+<td>区分教学工作稿与实验批次冻结基线 <code>M0</code></td>
+</tr>
+<tr>
+<td><strong>执行 Harness <code>H</code></strong></td>
+<td>把当次指引、上下文、工具、权限与预算落实为可执行版本</td>
+<td>如 <code>H0/H1/H2/Hc</code>（任务内固定 <code>T</code>、比较 <code>H</code>）</td>
+</tr>
+<tr>
+<td><strong>改进 Harness <code>I</code></strong></td>
+<td>根据轨迹提案、试跑、组合，并保存获准版本与经验</td>
+<td><strong>易混提醒</strong>：获准历史经验 <strong><code>I1</code></strong> 是 <code>I</code> 产出的记录，<strong>不是</strong>第 1 版改进器</td>
+</tr>
+</tbody>
+</table>
+<p><code>H</code> 的版本记录与 <code>I</code> 的采用记录合在一起，才能追溯“谁依据什么规则改了什么”。<strong>两类递归的差异</strong>：DGM 检验的是“改后的编码 Agent 自身能否接任下一轮修改者（<code>p.modify(p)</code>）”，Codex 案例检验的是“上一任务获准历史经验 <code>I1</code> 能否让下一任务的 <code>I</code> 改得更好”——两者都涉及递归，但机制与所需证据不同，不能混同。</p>
+<p>进入下方本人实践时，请先锁定自己处于<strong>第 2 层（流程是否真的改了）→ 第 3 层（冻结未见输入留待 L13 评价）</strong>，例如把“核查来源版本再下结论”写进指引并在同一条输入上复核动作，不必在单次任务里同时宣称第 4 层跨任务递归。工具形态三分法、逐项保存构造例、八要素、完整 PPC 与 A/B/C 跨任务对照见<a href="#after-class-reference">课后参考</a>。</p>
 <h2 id="practice">本人实践：实跑一次，再冻结独立评价<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
 <p>从同一项目 L10–L11 的真实运行或审计记录中定位一个流程瓶颈。缺少关键数据或科学控制条件时，先补证据或收窄结论；已有材料却反复漏查参照、漏记失败或未保存可恢复状态，才有依据修改流程。L11 最后一步已合理停止时，可选本项目另一项已有记录的 AI 研究动作。</p>
 <table>
@@ -1590,43 +1776,11 @@
 <p>L13 接收 L12 实质修改后的冻结工作流版本、开发实耗，以及看最终结果前冻结的同批独立输入评价原始结果。</p>
 <hr />
 <h2 id="after-class-reference">课后参考<a class="headerlink" href="#after-class-reference" title="Permanent link">&para;</a></h2>
-<p>以下整理改动层次判别、工具形态选择、开发核对与归档清单、逐项保存构造例及工作流结构方法，供课后回写项目或自学查阅。</p>
+<p>以下整理工具形态选择、开发核对与归档清单、逐项保存构造例及工作流结构方法（四层主张与 <code>T/M/H/I</code> 核心表已前移至<a href="#framework">通用框架</a>），供课后回写项目或自学查阅。</p>
 <details>
-<summary>改动层次四行表与工具形态三分法（脚本 / 固定工作流 / 动态 Agent）</summary>
+<summary>工具形态三分法（脚本 / 固定工作流 / 动态 Agent）</summary>
 <p><strong>脚本、固定工作流与动态 Agent 怎样选。</strong> 能用确定规则核查的部分交给<strong>脚本</strong>，例如检查每条记录是否有来源标识；步骤固定、每步需要解释时可用<strong>固定工作流</strong>，例如依次定位版本、提取证据、核对主张；只有当下一步取决于当前发现，例如版本定位失败后要在重查和标记待查之间选择，<strong>动态 Agent</strong> 才承担额外作用。选择依据是待解决的不确定性与可核验的开销。</p>
-<p><strong>用实际记录区分改动层次。</strong> 同一份准确的核对笔记可以由人补写，也可以由改版流程生成。要判断是哪种情况，沿着输入追到动作与输出，再检查下一个任务有没有实际使用这份经验：</p>
-<table>
-<thead>
-<tr>
-<th>想判断什么</th>
-<th>从哪里查</th>
-<th>证据能支持到哪里</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>当前交付得到修复</td>
-<td>原文、当次笔记与人工核验</td>
-<td>说明这一次补齐了哪些证据、还有哪些缺口</td>
-</tr>
-<tr>
-<td>可复用流程发生改变</td>
-<td>原版、改版指引和相同开发输入上的实际动作</td>
-<td>判断新增规则是否落实，以及它怎样影响当前交付</td>
-</tr>
-<tr>
-<td>改版效果能延续到未见输入</td>
-<td>冻结版本在新输入上的配对输出、失败和成本</td>
-<td>评价这个工作流在所测输入范围的表现</td>
-</tr>
-<tr>
-<td>历史经验帮助改进下一个任务</td>
-<td>有无经验条件下的提案、动作与交付对照</td>
-<td>解释获准经验是否改善了下一次改版</td>
-</tr>
-</tbody>
-</table>
-<p>读这张表时先定位你的主张：若打算采用一项保存规则，先问中断时是否真的留下可核对的笔记；若主张同一规则适合另一类任务，就要说明新任务会怎样使用它，并检验新的条件。</p>
+<p>定位主张与最低证据时，请对照正文<a href="#framework">四层主张与最低证据表</a>：若打算采用一项保存规则，先问中断时是否真的留下可核对的笔记；若主张同一规则适合另一类任务，就要说明新任务会怎样使用它，并检验新的条件。</p>
 </details>
 <details>
 <summary>开发核对三种处理、逐项保存构造例与 L13 归档清单</summary>

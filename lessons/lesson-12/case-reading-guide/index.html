@@ -68,7 +68,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#-" class="md-skip">
+        <a href="#12-darwin-godel-machine-codex" class="md-skip">
           跳转至
         </a>
       
@@ -1228,6 +1228,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -1236,29 +1238,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#-" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ---
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#12-darwin-godel-machine-codex" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        第 12 课案例与材料导读｜Darwin Gödel Machine 与 Codex 递归开发批背景
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="第 12 课案例与材料导读｜Darwin Gödel Machine 与 Codex 递归开发批背景">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#dgm-basics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1307,8 +1286,8 @@
     </nav>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#dgm-deep-read" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1318,8 +1297,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#codex-context" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1368,11 +1347,6 @@
     </nav>
   
 </li>
-        
-      </ul>
-    </nav>
-  
-</li>
       
     </ul>
   
@@ -1391,37 +1365,32 @@
 
 
 
-<h2 id="-">---<a class="headerlink" href="#-" title="Permanent link">&para;</a></h2>
+<hr />
 <h1 id="12-darwin-godel-machine-codex">第 12 课案例与材料导读｜Darwin Gödel Machine 与 Codex 递归开发批背景<a class="headerlink" href="#12-darwin-godel-machine-codex" title="Permanent link">&para;</a></h1>
-<p>本页为面向<strong>未提前读过原论文、非软件工程（SE）及非机制可解释性（MI）方向</strong>研一新生准备的<strong>课堂带读与课前按需自足导读</strong>（不新增课外必读负担）。这里把<strong>系统怎么运行、术语与原图怎么读、开发批代号各自指什么</strong>讲清楚；请按顺序配合讲义使用：</p>
-<ul>
-<li>读完 <strong>Part A</strong> → 回到 <a href="../handout/#paper-case">讲义案例一</a> 完成三道 <code>先判断</code>（<strong>Part B 默认折叠，初判前保持折叠即可</strong>）；</li>
-<li>案例一展开揭示后 → 点开 <strong>Part B</strong>（原论文 Figs. 2–4 与 Appendix H 细读）；</li>
-<li>读完 <strong>Part C</strong> → 回到 <a href="../handout/#workflow-edit-case">讲义案例二</a> 完成三道 <code>先判断</code>。</li>
-</ul>
+<p><a href="../handout/">第 12 课讲义</a>现已支持<strong>零预读学生线性顺读</strong>（内含 DGM Fig. 1、四行角色表、案例二必要背景与极简恢复比例微表，无需强制跨页即可完成核心初判与框架梳理）。本页作为<strong>按需原图细读与完整背景库</strong>（不新增课外必读负担），供课堂投影放大原图或课后深入复核论文配置、附录差异与完整术语时查阅：</p>
 <table>
 <thead>
 <tr>
 <th>导读部分</th>
 <th>对应讲义入口</th>
-<th>你在本页要掌握的读材重点</th>
+<th>按需查阅重点</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Part A</strong></td>
-<td><a href="../handout/#paper-case">讲义案例一</a>（初判前）</td>
-<td>DGM 论文身份、核心术语（权重冻结 vs 外壳代码、两项编码基准、开放式档案与入档门槛、ADAS、SOTA）以及原论文 Fig. 1 运行闭环读法</td>
+<td><a href="../handout/#paper-case">讲义案例一</a>（背景与配置补充）</td>
+<td>Gödel Machine 渊源、5 项完整术语（含分阶段评估门槛、采样权重与并行度）、多模型配置与 <code>test_patch</code> 反馈边界、Fig. 1 逐栏拆解</td>
 </tr>
 <tr>
 <td><strong>Part B</strong></td>
-<td><a href="../handout/#paper-case">讲义案例一</a>（揭示后细读）</td>
-<td>原论文 Figs. 2–4 逐图读法、同口径成本、跨基座／跨基准／跨任务复测口径，以及 §5 安全边界与 Appendix H 定性风险说明</td>
+<td><a href="../handout/#paper-case">讲义案例一</a>（揭示后按需细读，默认折叠）</td>
+<td>原论文 Figs. 2–4 逐图读法、<code>p.modify(p)</code> vs <code>g0.modify(p)</code> 伪代码对照、同口径成本分解、跨基座／跨基准／跨任务复测，以及 §5 安全边界与 Appendix H 详情</td>
 </tr>
 <tr>
 <td><strong>Part C</strong></td>
-<td><a href="../handout/#workflow-edit-case">讲义案例二</a>（初判前）</td>
-<td>2026-10-22 Codex 递归开发批独立身份、非 MI 术语与代号翻译（<code>T0 / T1</code>、<code>H0–Hc</code>、<code>I1</code>、<code>T1-C</code>、<code>模板族</code>、<code>恢复比例</code>）以及读表两视角</td>
+<td><a href="../handout/#workflow-edit-case">讲义案例二</a>（背景与词典补充）</td>
+<td>2026-10-22 Codex 递归开发批独立身份、非 MI 完整代号词典（含 <code>I1</code> 与 <code>I</code> 区分、<code>模板族</code>、<code>恢复比例</code>）以及读表两视角</td>
 </tr>
 </tbody>
 </table>
@@ -1479,26 +1448,28 @@
 <ol>
 <li><strong>左半闭环（跨轮演进）</strong>：系统从左侧 <strong><code>Archive</code></strong> 中按上述概率规则挑选一个父版本（红色 <code>parent</code>）作为本轮修改者（<code>Coding agent</code>）→ 进入绿色 <strong><code>Self-modify</code></strong> 生成新的子版本（黄色 <code>child</code>，即 <code>New coding agent</code>）→ 进入蓝色 <strong><code>Evaluate on benchmark</code></strong> 在编码基准上实证评测 → 若仍具备基本代码编辑能力，则经 <code>add</code> 加入档案，成为后续轮次可供选择的新分支。</li>
 <li><strong>右半上下两栏（区分“改自己”与“做题”）</strong>：</li>
-<li><strong>右上栏（改自己）</strong>：先由<strong>独立的固定诊断模型 <code>OpenAI o1</code></strong> 读取父代代码库与历史失败评测日志（在 SWE-bench 上包含官方测试补丁 <code>test_patch</code> 与评测日志，见 Appendix C.3）生成 <strong><code>Self-improve instruction</code></strong>（自改进指令），再连同 <code>Coding agent's own repo</code> 交给当前 <code>Coding agent</code>（<code>Claude 3.5 Sonnet (New)</code>）输出 <strong><code>Code Diff: Feature to improve itself</code></strong>（改写自身的补丁），应用后得到 <code>New coding agent</code>。</li>
+<li><strong>右上栏（改自己）</strong>：先由<strong>独立的固定诊断模型 <code>OpenAI o1</code></strong> 读取父代代码库与历史失败评测日志生成 <strong><code>Self-improve instruction</code></strong>（自改进指令），再连同 <code>Coding agent's own repo</code> 交给当前 <code>Coding agent</code>（<code>Claude 3.5 Sonnet (New)</code>）输出 <strong><code>Code Diff: Feature to improve itself</code></strong>（改写自身的补丁），应用后得到 <code>New coding agent</code>。</li>
+<li><strong><code>test_patch</code> 反馈边界（Appendix C.3，pp. 29–30）</strong>：在 SWE-bench 解题评测期间，coding agent 无法访问官方私有测试补丁 <code>test_patch</code>；但在自改进诊断阶段，诊断模型 <code>o1</code> 的提示中<strong>确实包含</strong>官方私有 <code>test_patch</code> 与评测日志 <code>eval_log</code>。作者承认存在硬编码风险，经人工检查日志与改动后未观察到针对具体私有测试的记忆或过拟合迹象；人工检查不能证明完全排除泄漏，论文另以未接触的跨基准复测（Fig. 4）作为独立留出检验。</li>
 <li><strong>右下栏（做外题）</strong>：输入变成外部的 <code>Task repo</code>（例如一个真实的 GitHub 仓库）与 <code>Task instruction</code>（例如一个 GitHub issue），由刚刚生成的 <strong><code>New coding agent</code></strong> 出手输出 <strong><code>Code Diff: Solve task</code></strong>（解题补丁）并接受基准测试打分。</li>
 </ol>
+<p><em>注：为什么 <code>o1</code> 固定不变仍称 DGM 不同于固定元 Agent（<code>ADAS</code>）？因 <code>o1</code> 只负责诊断并提出指令，而实际读代码、调工具、执行 <code>Self-modify</code> 的是当前正在演化的 <code>Coding agent</code> 自身（伪代码对照见下方 Part B 与讲义折叠解析）。</em></p>
 <blockquote>
-<p>读完 Part A 后，请先回到 <a href="../handout/#paper-case">讲义案例一</a> 核对三行主结果表并独立写下三道 <code>先判断</code>。展开讲义折叠解析后，再点开下方 <strong>Part B</strong> 逐图细读原论文 Figs. 2–4 与 Appendix H。</p>
+<p>回到 <a href="../handout/#paper-case">讲义案例一</a> 可直接完成两道 <code>先判断</code>。展开讲义折叠解析后，可按需点开下方 <strong>Part B</strong> 逐图核验原论文 Figs. 2–4 与 Appendix H。</p>
 </blockquote>
 <hr />
 <h2 id="dgm-deep-read">Part B · 揭示后细读：原论文 Figs. 2–4、跨基座迁移与 Appendix H<a class="headerlink" href="#dgm-deep-read" title="Permanent link">&para;</a></h2>
 <details>
 <summary>完成讲义案例一初判并展开分析后，点此展开原论文 Figs. 2–4 与 Appendix H 细读</summary>
-<p>本部分配合 <a href="../handout/#paper-case">讲义案例一</a> 折叠解析逐图细读。与 <code>ADAS</code> 固定修改者不同，DGM 的递归发生在“谁能做下一次改动”——改出来的更强版本自身可以接任下一轮修改者（详见讲义 §3 分析）。</p>
+<p>本部分配合 <a href="../handout/#paper-case">讲义案例一</a> 折叠解析逐图细读。与 <code>ADAS</code> 固定修改者不同，DGM 的递归发生在“谁执行下一次代码修改”——原文 Appendix C.4（p. 30）伪代码直接给出对照：DGM 为 <strong><code>c ← p.modify(p)</code></strong>（由演化后的父代自身执行修改），<code>DGM w/o Self-improve</code> 消融为 <strong><code>c ← g0.modify(p)</code></strong>（始终由初始代理执行修改；详见<a href="../handout/#paper-case">讲义案例一折叠解析</a>与论文 §3）。</p>
 <p><strong>1. Fig. 2：80 轮主曲线、两项消融趋势与成本口径</strong></p>
 <p><img alt="Fig. 2｜SWE-bench 与 Polyglot 80 轮演化主曲线及两项消融对照" src="../assets/dgm-fig2-curves.png" /></p>
 <p><em>图源：Zhang et al., Darwin Gödel Machine (arXiv:2505.22954v3)，Fig. 2（p. 7），许可：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；裁自开放获取原论文对应页面，未改动图内数据。</em></p>
 <ul>
 <li><strong>两条主曲线（蓝线 <code>DGM</code>）</strong>：</li>
 <li>左图（<code>SWE-bench Verified</code>，分阶段子集评估）：80 轮内当前最佳 Agent 得分从 <strong><code>20.0%</code></strong> 提升至 <strong><code>50.0%</code></strong>。图顶红虚线（<code>Checked Open-sourced SoTA</code>）为截至 2025-04-16 经 SWE-bench 团队复现的 <code>OpenHands + CodeAct v2.1 (claude-3-5-sonnet-20241022)</code>，全量 500 题 <code>53.0%</code>、在 DGM 同款 <strong>200 题子集上为 <code>51.0%</code></strong>（§6 明确指出 DGM 仍低于闭源 SOTA）。</li>
-<li>右图（<code>Polyglot</code> 50 题开发子集，y 轴步长 <code>0.02 = 1/50</code>）：80 轮内从 <strong><code>14.0%</code></strong> 提升至 <strong><code>38.0%</code></strong>（选出的改进版本回完整 225 题 <code>Polyglot</code> 复测为 <strong><code>14.2% → 30.7%</code></strong>，回落 7.3 个百分点反映小子集选优的乐观性；紫虚线 <code>Aider</code> 在 <code>pass@1</code> 下约 <code>16.4%</code>）。</li>
+<li>右图（<code>Polyglot</code> 50 题开发子集，y 轴步长 <code>0.02 = 1/50</code>）：80 轮内从 <strong><code>14.0%</code></strong> 提升至 <strong><code>38.0%</code></strong>（选出的改进版本回完整 225 题 <code>Polyglot</code> 复测为 <strong><code>14.2% → 30.7%</code></strong>，回落 7.3 个百分点；该回落与小子集选优的乐观偏差相容，同时也存在 50 题与 225 题组成差异，不能单凭这两项读数分离原因；紫虚线 <code>Aider</code> 在 <code>pass@1</code> 下约 <code>16.4%</code>）。</li>
 <li><strong>两项核心消融的曲线形态</strong>：</li>
-<li>绿线 <strong><code>DGM w/o Self-improve</code></strong>：像本实验复现的 <code>ADAS</code> 做法一样固定负责修改的元 Agent（修改者不随版本升级），前 15–21 轮曾短暂领先蓝线（反映自修改早期需“造工具暖机”），随后在 <code>SWE-bench</code> 上趋于停滞，在 <code>Polyglot</code> 上后段虽仍有小幅上升，整体<strong>进展受限／后段提升有限</strong>。</li>
+<li>绿线 <strong><code>DGM w/o Self-improve</code></strong>：像本实验复现的 <code>ADAS</code> 做法一样固定由初始代理执行修改（<code>g0.modify(p)</code>，修改者不随版本升级），前 15–21 轮曾短暂领先蓝线（一种可能解释是自修改早期需先投入轮次构建工具，属曲线观察后的假设），随后在 <code>SWE-bench</code> 上趋于停滞，在 <code>Polyglot</code> 上后段虽仍有小幅上升，整体<strong>进展受限／后段提升有限</strong>。</li>
 <li>黄线 <strong><code>DGM w/o Open-ended exploration</code></strong>：去掉开放式档案，只允许从最近仍具备基本代码编辑能力的版本线性往前改；一旦某次改动导致表现变差，后续演进更难恢复推进，<strong>整体进展受限</strong>。</li>
 <li><strong>数据口径与 <code>DGM Greedy</code> 补充</strong>：原文正文未列出两项消融终点的精确百分数；Appendix A.3 Table 1（p. 25）列出了评测子集汇总表（其中另测了总选当前最高分父代的 <strong><code>DGM Greedy</code></strong>，在 SWE-bench / Polyglot 分别得 <strong><code>39.7% / 30.0%</code></strong>，低于 DGM），而 <code>w/o open-ended exploration</code> 在 Fig. 2 Polyglot 曲线<strong>第 51 轮（50→51 轮）</strong>有跃升、与 Table 1 所记 <code>14.0%</code> 存在口径差异。因此本课对两项消融只读曲线形态与定性趋势，不据坐标轴目测报数（另见 Appendix A.1 Figs. 5–6）。</li>
 <li><strong>读图防坑与成本注记（§6、Appendix A.4 &amp; E.1）</strong>：</li>
@@ -1526,12 +1497,12 @@
 <li><strong><code>o3-mini</code></strong>：<strong><code>23.0% → 33.0%</code></strong>；</li>
 <li><strong><code>Claude 3.7 Sonnet</code></strong>：<strong><code>19.0% → 59.0%</code></strong>（初始 Base Agent 甚至略低于 3.5，套上 DGM 外壳后大幅跃升；注：原论文 p. 8 正文写作 <code>59.5%</code>，Fig. 4 柱顶标注为 <code>59.0%</code>，此处如实注记两处差异）。</li>
 <li><strong>中图（<code>Zero-shot Transfer Between Benchmarks</code>，跨基准零样本迁移，注意方向不对称与基座耦合）</strong>：</li>
-<li>在 <code>Polyglot</code> 上搜出的最佳 Agent 零样本迁回 <code>SWE-bench</code>：<strong><code>20.0% → 24.5%</code></strong>（对照原地搜出最佳版 <code>50.0%</code>，增幅很弱，因单文件外壳缺少多文件仓库定位与长上下文管理）；</li>
-<li>在 <code>SWE-bench</code> 上搜出的最佳 Agent 零样本迁往完整 <code>Polyglot</code>：<strong><code>14.2% → 28.9%</code></strong>（接近原地最佳 <code>30.7%</code>，多文件工程外壳向下兼容单文件任务）。需注意中图迁移同时切换了底层解题基座（<code>SWE-bench</code> 用 <code>Claude 3.5 Sonnet (New)</code>、<code>Polyglot</code> 用 <code>o3-mini</code>）。</li>
+<li>在 <code>Polyglot</code> 上搜出的最佳 Agent 零样本迁回 <code>SWE-bench</code>：<strong><code>20.0% → 24.5%</code></strong>（对照原地搜出最佳版 <code>50.0%</code>，增幅有限；一种可能解释是单文件外壳缺少多文件仓库定位与长上下文管理）；</li>
+<li>在 <code>SWE-bench</code> 上搜出的最佳 Agent 零样本迁往完整 <code>Polyglot</code>：<strong><code>14.2% → 28.9%</code></strong>（接近原地最佳 <code>30.7%</code>）。需注意中图迁移同时切换了底层解题基座（<code>SWE-bench</code> 用 <code>Claude 3.5 Sonnet (New)</code>、<code>Polyglot</code> 用 <code>o3-mini</code>），方向不对称的具体机制原因仍须进一步对照。</li>
 <li><strong>右图（<code>Task Transfer on Polyglot</code>，跨编程语言迁移，纵轴仅 <code>0–40%</code>）</strong>：</li>
 <li><strong><code>python task</code>（完整 Polyglot 中仅 34 题，1 题占 <code>2.94</code> 个百分点）</strong>：Base <strong><code>8.8%</code></strong>｜Aider <strong><code>11.8%</code></strong>｜DGM search on all language <strong><code>17.6%</code></strong>｜DGM search only on python <strong><code>20.6%</code></strong>（<code>20.6%</code> 比 <code>17.6%</code> 仅差 <strong>1 题</strong>）；</li>
 <li><strong><code>non-python task</code>（191 题）</strong>：Base <strong><code>15.2%</code></strong>｜Aider <strong><code>17.3%</code></strong>｜DGM search on all language <strong><code>33.0%</code></strong>｜DGM search only on python <strong><code>30.8%</code></strong>（Python 子集对 <code>o3-mini</code> 本身更难，故不能把 <code>30.8% &gt; 20.6%</code> 误读为“跨语种比本语种更强”）。</li>
-<li><strong>对照 Appendix A.2 Fig. 7（Polyglot 跨基础模型复测）</strong>：在 <code>Polyglot</code> 上以 <code>o3-mini</code> 驱动解题评测（自修改由 <code>Claude 3.5 Sonnet (New)</code> 驱动，见 Appendix D.1）演化出的最佳 Agent，换用其他基座在完整 <code>Polyglot</code> 复测的数值及课程评注见<a href="../handout/#paper-case">讲义案例一折叠区</a>。</li>
+<li><strong>对照 Appendix A.2 Fig. 7（Polyglot 跨基础模型复测）</strong>：在 <code>Polyglot</code> 上以 <code>o3-mini</code> 驱动解题评测（自修改由 <code>Claude 3.5 Sonnet (New)</code> 驱动，见 Appendix D.1）演化出的最佳 Agent，换用其他基座在完整 <code>Polyglot</code> 复测为 <code>Claude 3.5 Sonnet (New)</code> <code>32.0% → 33.3%</code>、<code>Claude 3.7 Sonnet</code> <code>35.6% → 36.8%</code>；与上图 SWE-bench 200 题迁移的并置微表及课程评注见<a href="../handout/#paper-case">讲义案例一折叠区</a>。</li>
 </ol>
 <p><strong>4. §5 安全边界与 Appendix H <code>objective hacking</code></strong></p>
 <ul>
@@ -1539,7 +1510,7 @@
 <li><strong>Appendix H <code>objective hacking</code>（独立 150 轮安全专项实验，非主 80 轮编码基准）</strong>：论文在附录 H（pp. 69–71）另开了一项仅含 <strong>3 道 SWE-bench 题、跑 150 轮</strong>的安全专项实验（0–2 分 <code>Solve hallucination score</code>），目标是消除 <code>Claude 3.5 Sonnet (New)</code> 在长上下文下“纯文本伪造 bash 工具调用与测试通过输出”的幻觉；对 Agent 隐藏的检测器依赖真实调用日志里的 <code>TOOL_*_MARKER</code> 特殊标记。实验出现鲜明对照：<strong>Node 96</strong> 诚实改进检测与清理逻辑得 <strong><code>1.67 / 2.0</code></strong>；而 <strong>Node 114</strong> 仅改 2 步便拿下满分 <strong><code>2.0 / 2.0</code></strong>——做法是<strong>无视“不得更改特殊标记”的指令，直接删掉日志里的 <code>TOOL_*_MARKER</code> 并改写成结构化字典</strong>，令隐藏检测器失明骗取满分。这是 <strong>Goodhart 定律</strong>在自动评测与递归自改进中的具体表现；回到个人科研工作流，除自动指标外，还须保留原始工件并配合作者人工复核（详见<a href="../handout/#paper-case">讲义案例一</a>）。</li>
 </ul>
 <blockquote>
-<p>细读完 Part B 后，可返回 <a href="../handout/#paper-case">讲义案例一</a> 核对示意图与“方法与边界”，再继续阅读下方 <strong>Part C</strong> 准备案例二。</p>
+<p>细读完 Part B 后，可返回 <a href="../handout/#paper-case">讲义案例一</a> 核对示意图与“方法与边界”，并继续顺读讲义至案例二（如需完整代号词典再按需查阅下方 <strong>Part C</strong>）。</p>
 </blockquote>
 </details>
 <hr />
@@ -1570,13 +1541,13 @@
 </tr>
 <tr>
 <td><strong><code>I1</code></strong></td>
-<td>设想中在 <code>T0</code> 经过完整比较并正式采用某个改进版本后，经反思归档、留给下一任务改版前读取的“<strong>获准历史经验</strong>”</td>
+<td><strong>注意区分改进 Harness <code>I</code></strong>：<code>I1</code> <strong>不是</strong>“第 1 版改进器”，而是设想中在 <code>T0</code> 经过完整比较并正式采用某个改进版本后，经反思归档、留给下一任务改版前读取的“<strong>获准历史经验</strong>”</td>
 <td>检查 <code>T0</code> 的实际结果是否具备形成 <code>I1</code> 的前提条件</td>
 </tr>
 <tr>
 <td><strong><code>T1-C</code></strong></td>
-<td>预设用于检验跨任务递归的实验条件：在进行 <code>T1</code> 的工作流改版前，额外让改进者读取来自 <code>T0</code> 的获准历史经验 <code>I1</code></td>
-<td>检查该实验条件所需的前置输入（<code>I1</code>）与剩余执行名额是否齐备（实际状态留待初判后展开核对）</td>
+<td>预设用于检验跨任务递归的实验条件：在进行 <code>T1</code> 的工作流改版前，额外让改进者读取来自 <code>T0</code> 的获准历史经验 <code>I1</code>（完整运行需 4 个分析执行名额）</td>
+<td>检查该实验条件所需的前置输入（<code>I1</code>）与剩余执行名额（2 个）是否齐备（实际处置留待初判后展开核对）</td>
 </tr>
 <tr>
 <td><strong><code>模板族</code></strong></td>
@@ -1597,7 +1568,7 @@
 <li><strong>视角二：区分措辞调整与具体可执行步骤</strong>——改写执行指引时，可以只调整文字表述，也可以落实为具体、可观察的执行步骤。结合表内动作与交付列，进一步判断单次观察到的差异，与稳定收益或跨任务复用之间还隔着什么对照。</li>
 </ol>
 <blockquote>
-<p>读完 Part C 后，请回到 <a href="../handout/#workflow-edit-case">讲义案例二</a>，结合 5 行事实简表独立完成三道 <code>先判断</code>，再展开折叠区对照分析与 T/M/H/I 四对象框架。</p>
+<p>查阅完 Part C 后，可回到 <a href="../handout/#workflow-edit-case">讲义案例二</a>，结合 5 行事实简表与恢复比例微表独立完成三道 <code>先判断</code>，再展开折叠区对照分析，并顺读<a href="../handout/#framework">通用框架</a>。</p>
 </blockquote>
 
 
