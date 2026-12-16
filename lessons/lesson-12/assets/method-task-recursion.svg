@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="840" viewBox="0 0 1600 840" role="img" aria-labelledby="title desc">
   <title id="title">研究任务怎样检验并修订工作流：框架路径 vs 本批实证</title>
-  <desc id="desc">上半区展示通用的四对象框架：冻结方法库 M0 映射到执行 Harness H，在固定研究任务 T 上执行并落盘动作、交付与成本，由改进 Harness I 依据轨迹提案、试跑、组合，在采用后完成反思并获准归档为经验 I1，批次后再分别决定是否写入单列的后续方法稿 M（不改写冻结 M0）。下半区对齐 2026-10-22 Codex 开发审计的三条实际落点：T0 动作不变且 Hc 超时缺交付而未形成 I1；T1 中 H2 将核查参照分母写入指引并在当次补算，证据止于单次任务内行为变化；T1-C 以红色断开虚线标注缺少 I1 与足够名额而未运行，无跨任务递归实证。</desc>
+  <desc id="desc">上半区展示通用的四对象框架：冻结方法库 M0 映射到执行 Harness H，在固定研究任务 T 上执行并落盘动作、交付与成本，由改进 Harness I 依据轨迹提案、试跑、组合，在获准采用版本后经反思形成有证据支持的经验并获准归档为 I1，批次后再分别决定是否写入单列的后续方法稿 M（不改写冻结 M0）。下半区对齐 2026-10-22 Codex 开发审计的三条实际落点：T0 关键实验选择不变且 Hc 触及条件累计时限超时缺交付而未形成 I1；T1 中 H2 整体改写指引，将 H0 已提出的恢复比例分析落实为满足参照成立且正分母条件后当次完成，证据止于单次任务内行为变化；T1-C 以红色断开虚线标注因先缺 I1、后缺足够名额而未运行，无跨任务递归实证。</desc>
   <defs>
     <marker id="arrow-navy" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
       <path d="M1,1 L9,5 L1,9" fill="none" stroke="#182C40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -24,7 +24,7 @@
     <rect x="60" y="114" width="1480" height="326" rx="16" fill="#F9FAFB" stroke="#D7DCE1" stroke-width="2"/>
     <rect x="86" y="132" width="320" height="32" rx="16" fill="#182C40"/>
     <text x="246" y="154" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">上半区 · 通用四对象框架（任意科研任务）</text>
-    <text x="1514" y="154" text-anchor="end" font-size="16.5" font-weight="700" fill="#56616B">任务内：固定 T 比较 H ｜ 跨任务：获准经验 I1 能否改进下一轮 I</text>
+    <text x="1514" y="154" text-anchor="end" font-size="16.5" font-weight="700" fill="#56616B">任务内：固定 T 比较 H ｜ 跨任务：经验 I1 能否帮助 I 改好下一任务的 H</text>
 
     <!-- Node 1: M0 -->
     <rect x="86" y="184" width="286" height="162" rx="14" fill="#FFF7F7" stroke="#7A0C16" stroke-width="2"/>
@@ -67,8 +67,8 @@
     <rect x="1206" y="202" width="184" height="30" rx="15" fill="#80510C"/>
     <text x="1298" y="223" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">I · 改进 Harness</text>
     <text x="1206" y="262" font-size="17.5" font-weight="700" fill="#182C40">据轨迹提案、试跑与组合</text>
-    <text x="1206" y="292" font-size="15.5" fill="#56616B">采用后完成反思并获准归档 I1</text>
-    <text x="1206" y="318" font-size="15.5" fill="#56616B">决定采用版并服务下一任务</text>
+    <text x="1206" y="292" font-size="15.5" fill="#56616B">反思有依据且获准后归档 I1</text>
+    <text x="1206" y="318" font-size="15.5" fill="#56616B">决定采用版（可留原版）供复用</text>
 
     <!-- Feedback Loop 1: I -> H (Task-internal loop) -->
     <path d="M1296 346 V376 H590 V352" fill="none" stroke="#182C40" stroke-width="2.2" marker-end="url(#arrow-navy)"/>
@@ -92,7 +92,7 @@
     <text x="814" y="463" font-size="14.5" font-weight="700" fill="#245440">对应任务内修改 H 并实跑</text>
 
     <line x1="1300" y1="440" x2="1300" y2="472" stroke="#7A0C16" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrow-red)"/>
-    <text x="1314" y="463" font-size="14.5" font-weight="700" fill="#7A0C16">对应跨任务 I1 → 下一轮 I</text>
+    <text x="1314" y="463" font-size="14.5" font-weight="700" fill="#7A0C16">对应 I1 辅助下一任务改 H</text>
 
     <!-- LOWER HALF: Three Empirical Cards -->
     <!-- Card 1: T0 -->
@@ -101,12 +101,12 @@
     <text x="230" y="520" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">实证 1 · T0（动作与交付反例）</text>
 
     <rect x="84" y="546" width="432" height="76" rx="10" fill="#FFFFFF" stroke="#CFD8E2" stroke-width="1.5"/>
-    <text x="104" y="575" font-size="17" font-weight="700" fill="#182C40">H0 / H1 / H2：文字改了，动作没变</text>
-    <text x="104" y="604" font-size="15.5" fill="#56616B">关键检查动作完全相同（各 60 次前向）</text>
+    <text x="104" y="575" font-size="16.5" font-weight="700" fill="#182C40">H0 / H1 / H2：指引改变，关键实验相同</text>
+    <text x="104" y="604" font-size="15.5" fill="#56616B">同参数 60 次前向；笔记核验须另评</text>
 
     <rect x="84" y="634" width="432" height="76" rx="10" fill="#FFFFFF" stroke="#CFD8E2" stroke-width="1.5"/>
     <text x="104" y="663" font-size="17" font-weight="700" fill="#80510C">组合版 Hc：完成前向却超时缺笔记</text>
-    <text x="104" y="692" font-size="15.5" fill="#56616B">续接写笔记时超时，执行状态 ≠ 交付状态</text>
+    <text x="104" y="692" font-size="15" fill="#56616B">续接触条件时限超时，执行 ≠ 交付</text>
 
     <rect x="84" y="724" width="432" height="46" rx="10" fill="#EAEFF4"/>
     <text x="104" y="753" font-size="16.5" font-weight="700" fill="#7A0C16">结论：未选出采用版，未形成获准经验 I1</text>
@@ -121,8 +121,8 @@
     <text x="604" y="604" font-size="15.5" fill="#56616B">交付研究笔记未含该补算</text>
 
     <rect x="584" y="634" width="432" height="76" rx="10" fill="#FFFFFF" stroke="#245440" stroke-width="1.8"/>
-    <text x="604" y="663" font-size="17" font-weight="700" fill="#245440">改版 H2：规则写入可复用执行指引</text>
-    <text x="604" y="692" font-size="15.5" fill="#26323C">先核参照分母再完成可算分析，当次补算</text>
+    <text x="604" y="663" font-size="16.5" font-weight="700" fill="#245440">改版 H2：整体改写，落实为必做步骤</text>
+    <text x="604" y="692" font-size="15" fill="#26323C">满足参照成立且正分母后，当次完成比例分析</text>
 
     <rect x="584" y="724" width="432" height="46" rx="10" fill="#E3EFE9"/>
     <text x="604" y="753" font-size="16" font-weight="700" fill="#245440">边界：止于单次任务内行为变化（待独立配对）</text>
@@ -136,7 +136,7 @@
     <rect x="1084" y="556" width="166" height="96" rx="10" fill="#FFFFFF" stroke="#D9A3A8" stroke-width="1.6"/>
     <text x="1167" y="588" text-anchor="middle" font-size="16" font-weight="700" fill="#182C40">获准经验 I1</text>
     <text x="1167" y="614" text-anchor="middle" font-size="15" fill="#56616B">＋足够运行名额</text>
-    <text x="1167" y="638" text-anchor="middle" font-size="14" fill="#7A0C16">（本批两项均缺）</text>
+    <text x="1167" y="638" text-anchor="middle" font-size="13.5" fill="#7A0C16">（先缺 I1，后缺名额）</text>
 
     <!-- Red Broken Dashed Connector -->
     <line x1="1252" y1="604" x2="1286" y2="604" stroke="#7A0C16" stroke-width="3" stroke-dasharray="6 4"/>
@@ -145,7 +145,7 @@
     <line x1="1322" y1="604" x2="1352" y2="604" stroke="#7A0C16" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#arrow-red)"/>
 
     <rect x="1358" y="556" width="158" height="96" rx="10" fill="#FFFFFF" stroke="#D9A3A8" stroke-width="1.6" stroke-dasharray="6 4"/>
-    <text x="1437" y="596" text-anchor="middle" font-size="16.5" font-weight="700" fill="#182C40">下一任务 I</text>
+    <text x="1437" y="596" text-anchor="middle" font-size="16.5" font-weight="700" fill="#182C40">辅助下一任务 I</text>
     <text x="1437" y="624" text-anchor="middle" font-size="14.5" fill="#56616B">T1-C 跨任务对照</text>
 
     <text x="1084" y="694" font-size="15.5" fill="#56616B">T1 改版在当前任务内完成，不能倒填为入场前经验</text>
