@@ -1565,10 +1565,12 @@
 <h2 id="paper-case">案例一：分数与单次成本都好，工作流就值得采用吗？<a class="headerlink" href="#paper-case" title="Permanent link">&para;</a></h2>
 <p>如尚未通读原论文，可按需先读<a href="../case-reading-guide/#agents-that-matter">案例与材料导读 Part A</a>，再回到本节完成初判。</p>
 <p><strong>关键输入与数据。</strong> Kapoor 等人的 <em>AI Agents That Matter</em> 从推理成本、开发成本与留出范围三个角度审计 Agent 评价：代码生成采用补齐示例测试的 HumanEval（164 题，每配置跑 5 次取准确率与美元总成本均值），多跳检索采用 HotPotQA，并系统核查了 17 个主流 Agent 基准。见 <a href="https://arxiv.org/html/2407.01502v1#S2">arXiv:2407.01502v1，§§2–3、§5</a>。</p>
-<p><strong>先读懂对照角色与术语：</strong>
-- <strong>任务背景</strong>：<code>HumanEval</code> 是函数级代码生成题，<code>HotPotQA</code> 是多跳检索问答（该实验按是否找齐所需文档计分）。
-- <strong>复杂框架 vs 朴素三基线</strong>：<code>Reflexion / LDB / LATS</code> 是带自我反思、逐行调试或树搜索的复杂多步 Agent 框架；<code>retry / warming / escalation</code> 则是三种极简基线（失败直接重跑／调高采样温度再试／失败后升级更贵模型）。
-- <strong>前期联合优化与 Pareto 比较</strong>：<code>DSPy + Optuna</code> 是在开发集搜索示例、采样温度和格式设置，联合评价检索成功率与成本；<strong>Pareto 比较</strong>同时看质量与成本二维平面，问有没有方案在质量不更差的前提下花更少钱（或同花费更准）。</p>
+<p><strong>先读懂对照角色与术语：</strong></p>
+<ul>
+<li><strong>任务背景</strong>：<code>HumanEval</code> 是函数级代码生成题，<code>HotPotQA</code> 是多跳检索问答（该实验按是否找齐所需文档计分）。</li>
+<li><strong>复杂框架 vs 朴素三基线</strong>：<code>Reflexion / LDB / LATS</code> 是带自我反思、逐行调试或树搜索的复杂多步 Agent 框架；<code>retry / warming / escalation</code> 则是三种极简基线（失败直接重跑／调高采样温度再试／失败后升级更贵模型）。</li>
+<li><strong>前期联合优化与 Pareto 比较</strong>：<code>DSPy + Optuna</code> 是在开发集搜索示例、采样温度和格式设置，联合评价检索成功率与成本；<strong>Pareto 比较</strong>同时看质量与成本二维平面，问有没有方案在质量不更差的前提下花更少钱（或同花费更准）。</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -1642,11 +1644,13 @@
 <p>如尚未熟悉 L09 Codex 整批总账背景或可控 Bernoulli 模拟实验设定，可按需先读<a href="../case-reading-guide/#rsi-context">案例与材料导读 Part C</a>，再回到本节完成初判。</p>
 <p><a href="../../lesson-09/handout/#codex-case">第 9 课案例二</a>已公开 Codex 重分析的研究调用小计：全部任务、候选和失败共 <strong>≥ 294,128 已知 token</strong>，另有 <strong>3 次调用用量未知</strong>（原审计另列接入检查 <code>39,027</code> 已知 token，组织会话用量也未知）；选中版本的一次运行只是其中一小部分。</p>
 <p>本课转向另一项核心审计：候选都能正常运行时，<strong>选优本身</strong>会怎样改变可报告的证据？<a href="../../lesson-11/assets/rsi-selection-case/">递归自我改进（RSI）公开实跑包</a>在固定 Bernoulli 模拟环境中拆解选择偏差（真实 RSI 系统的迁移效果另作验证）。</p>
-<p><strong>协议设定。</strong> 固定池共有 <strong>64 个候选</strong>，比较可见候选数 $K=1,4,16,64$。等质量 A 的候选真实成功率全为 <code>0.65</code>；异质量 B 的候选真值等距分布在 <code>0.55–0.75</code>。</p>
-<p><strong>先读懂模拟实验在测什么：</strong>
-- <strong>为什么用 Bernoulli 模拟？</strong> 真实科研中无法直接观测每个候选工作流的真实成功率，很难拆清高分里有多少是挑优带来的乐观偏差；这里把每个候选设为已知真实成功概率的二元试验（每次只记成功／失败），专门用于拆解<strong>选择偏差</strong>。
-- <strong>场景 A vs 场景 B 各自检验什么？</strong> 场景 A 里 64 个候选真实水平完全相同（全是 <code>0.65</code>），而有限次历史观测仍会随机波动，用于检验从波动中挑最高分会发生什么；场景 B 里 64 个候选确有真优劣（<code>0.55–0.75</code>），用于同时观察池子扩大能否纳入更强候选以及参考选择损失的变化。
-- <strong>三个运行阶段与父版本（<code>C00</code>）</strong>：实验按时间顺序产生选优前历史观察、选优时新增验证与全部选择冻结后的独立最终评价；最终评价将各策略选出的候选与作为改造起点的<strong>父版本（<code>C00</code>）</strong>并排测试。</p>
+<p><strong>协议设定。</strong> 固定池共有 <strong>64 个候选</strong>，比较可见候选数 <code>K=1,4,16,64</code>。等质量 A 的候选真实成功率全为 <code>0.65</code>；异质量 B 的候选真值等距分布在 <code>0.55–0.75</code>。</p>
+<p><strong>先读懂模拟实验在测什么：</strong></p>
+<ul>
+<li><strong>为什么用 Bernoulli 模拟？</strong> 真实科研中无法直接观测每个候选工作流的真实成功率，很难拆清高分里有多少是挑优带来的乐观偏差；这里把每个候选设为已知真实成功概率的二元试验（每次只记成功／失败），专门用于拆解<strong>选择偏差</strong>。</li>
+<li><strong>场景 A vs 场景 B 各自检验什么？</strong> 场景 A 里 64 个候选真实水平完全相同（全是 <code>0.65</code>），而有限次历史观测仍会随机波动，用于检验从波动中挑最高分会发生什么；场景 B 里 64 个候选确有真优劣（<code>0.55–0.75</code>），用于同时观察池子扩大能否纳入更强候选以及参考选择损失的变化。</li>
+<li><strong>三个运行阶段与父版本（<code>C00</code>）</strong>：实验按时间顺序产生选优前历史观察、选优时新增验证与全部选择冻结后的独立最终评价；最终评价将各策略选出的候选与作为改造起点的<strong>父版本（<code>C00</code>）</strong>并排测试。</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -1659,7 +1663,7 @@
 <tr>
 <td>历史</td>
 <td>选优前</td>
-<td>每可见候选 <strong>32 次</strong>，无新增预算，挑可见 $K$ 个候选的历史均值最高者</td>
+<td>每可见候选 <strong>32 次</strong>，无新增预算，挑可见 <code>K</code> 个候选的历史均值最高者</td>
 </tr>
 <tr>
 <td>新增验证</td>
@@ -1681,19 +1685,48 @@
 <p>审计结果中，<strong>参考选择损失</strong>定义为“可见池内最佳真值 − 选中者的真值”。</p>
 <p><strong>先判断。</strong></p>
 <ol>
-<li>等质量 A 中每个候选的真实成功率都是 <code>0.65</code>。当可见候选数 $K$ 从 1 增到 64 时，预测“选出的最佳历史分数”与“独立最终成功率”各自会怎样变化？哪一项量才能判断是否选差了？</li>
+<li>等质量 A 中每个候选的真实成功率都是 <code>0.65</code>。当可见候选数 <code>K</code> 从 1 增到 64 时，预测“选出的最佳历史分数”与“独立最终成功率”各自会怎样变化？哪一项量才能判断是否选差了？</li>
 <li>均匀和随机分配拿到相同的新增预算（<code>32×K</code> 次），并各自凭这批新增结果挑出候选。用来选优的新增验证结果，此时能当作最终评价吗？</li>
-<li>如果均匀分配只在某一个预设 $K$ 上显示较低损失，可以据此对所有候选规模采用它吗？</li>
+<li>如果均匀分配只在某一个预设 <code>K</code> 上显示较低损失，可以据此对所有候选规模采用它吗？</li>
 </ol>
 <details>
 <summary>展开两张结果表、诊断图与全成本审计</summary>
-<p><strong>统计与复算元数据。</strong> 每场景 <strong>500 次重复</strong>，根种子 <code>20261001</code>，合计 <strong>219,705 条计数记录、12,000 条策略结果</strong>。每次重复内的策略和不同 $K$ 共享部分证据，策略差异按重复配对。区间来自 <strong>2,000 次 bootstrap</strong>，是固定候选池下的点态 95% 区间，未作多重比较校正。见<a href="../../lesson-11/assets/rsi-selection-case/#judgment-gate">实验规格</a>和<a href="../../lesson-11/assets/rsi-selection-case/#content-index">原始记录与复算入口</a>。</p>
-<p><strong>表 1｜历史选优</strong>。历史乐观偏差是选中者的历史均值减其模拟真值；参考选择损失定义见上文协议；独立最终成功率来自冻结选择后运行的 <code>final</code>。各列为均值 [95% bootstrap 区间]。</p>
+<p><strong>先看一次抽样（第 1 问）。</strong> 场景 A 的 64 个候选，真实成功率都是 <code>0.65</code>。在 500 次重复的第 1 次里（记录编号 <code>R0000</code>），每个候选各试跑 32 次，成绩却从 15/32 到 27/32 不等。历史选优挑中成绩最高的 <code>C49</code>，随后重新测它 512 次。</p>
+<table>
+<thead>
+<tr>
+<th><code>C49</code> 的记录</th>
+<th style="text-align: right;">成功次数</th>
+<th style="text-align: right;">比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>挑选时看到的历史试跑</td>
+<td style="text-align: right;">27/32</td>
+<td style="text-align: right;">84.4%</td>
+</tr>
+<tr>
+<td>选定后的独立最终评价</td>
+<td style="text-align: right;">330/512</td>
+<td style="text-align: right;">64.5%</td>
+</tr>
+</tbody>
+</table>
+<p><code>C49</code> 的水平一直是 65%。它因为那 32 次里碰巧成功得多而被选中，换一批新试跑，成绩就回到 65% 附近。候选越多，越容易出现一个碰巧得高分的，所以选出的最高历史分会随 <code>K</code> 上升。</p>
+<p>这次抽样里有两个差值，要分开看：</p>
+<ul>
+<li><strong>历史乐观偏差</strong> ＝ 选中者的历史分 − 它的真实成功率。这里是 84.4% − 65%，约 <strong>19.4 个百分点</strong>。</li>
+<li><strong>参考选择损失</strong> ＝ 可见池内最佳真实成功率 − 选中者的真实成功率。这里所有候选一样好，所以是 <strong>0</strong>。</li>
+</ul>
+<p><strong>分数虚高和选差了是两回事。</strong> 判断有没有选差，要看参考选择损失。</p>
+<p><strong>再看 500 次平均。</strong> 表 1 汇总历史选优的结果，各列为均值 [95% bootstrap 区间]，独立最终成功率来自选定后的 512 次新试跑。</p>
+<p><strong>表 1｜历史选优</strong></p>
 <table>
 <thead>
 <tr>
 <th>场景</th>
-<th style="text-align: right;">$K$</th>
+<th style="text-align: right;"><code>K</code></th>
 <th>历史乐观偏差</th>
 <th>参考选择损失</th>
 <th>独立最终成功率</th>
@@ -1759,12 +1792,46 @@
 </tbody>
 </table>
 <p><img alt="固定候选池的历史乐观偏差与独立最终评价" src="../../lesson-11/assets/rsi-selection-case/figures/selection-diagnosis.png" /></p>
-<p>A 中选优会挑中向上波动较大的历史观察。到 <code>K=64</code>，平均历史乐观偏差达 <code>0.1882</code>，独立最终成功率为 <code>0.6508</code>，参考选择损失始终为零。B 中池扩张也可能让更好的候选进入比较。到 <code>K=64</code>，最终成功率达到 <code>0.7103</code>，参考选择损失仍有 <code>0.0398</code>，因为该损失相对于扩张后池中的最佳真值计算。见<a href="../../lesson-11/assets/rsi-selection-case/#validation-gate">冻结运行结果</a>。</p>
-<p><strong>表 2｜异质量 B，等新增预算下的配对比较</strong>。每次重复先从均匀分配的选择损失中减去随机分配的选择损失，再汇总。负值表示均匀分配的损失更低。</p>
+<ul>
+<li><strong>场景 A：</strong> <code>K</code> 从 1 增到 64，平均历史乐观偏差从接近 0 升到 <code>0.1882</code>，独立最终成功率一直在 <code>0.65</code> 附近，参考选择损失始终为零。</li>
+<li><strong>场景 B：</strong> 池子变大，不一定带来更好的候选。可见池内的最佳真实成功率在 <code>K=4</code> 和 <code>K=16</code> 时都是 <code>0.7214</code>，新加入的 12 个候选没有一个超过它，独立最终成功率也没有随之提高。到 <code>K=64</code>，池内最佳升到 <code>0.75</code>，独立最终成功率升到 <code>0.7103</code>。选中者的平均真实成功率仍比池内最佳低 <code>0.0398</code>，这就是参考选择损失。</li>
+</ul>
+<p>见<a href="../../lesson-11/assets/rsi-selection-case/#validation-gate">冻结运行结果</a>。</p>
+<p><strong>新增验证能当最终评价吗（第 2 问）？</strong> 不能，因为它已经用来挑选版本。仍看场景 A 的同一次重复，<code>K=64</code> 时均匀分配按新增验证挑中了 <code>C03</code>：</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: right;">$K$</th>
+<th><code>C03</code> 的记录</th>
+<th style="text-align: right;">成功次数</th>
+<th style="text-align: right;">比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>历史试跑</td>
+<td style="text-align: right;">17/32</td>
+<td style="text-align: right;">53.1%</td>
+</tr>
+<tr>
+<td>新增验证，凭这批成绩入选</td>
+<td style="text-align: right;">26/32</td>
+<td style="text-align: right;">81.3%</td>
+</tr>
+<tr>
+<td>选定后的独立最终评价</td>
+<td style="text-align: right;">324/512</td>
+<td style="text-align: right;">63.3%</td>
+</tr>
+</tbody>
+</table>
+<p><code>C03</code> 的真实成功率同样是 65%。新增验证是一批新数据，但挑选时又取了其中的最高分，虚高也就再次出现。500 次平均下来，场景 A 在 <code>K=64</code> 时，均匀分配选中者的新增验证成绩为 <code>0.8336</code>，独立最终成功率为 <code>0.6490</code>。</p>
+<p><strong>一批数据能否作最终评价，要看它有没有参与挑选。</strong> 新增验证参与了挑选，属于开发期证据，最终成绩要用全部选择冻结后的新试跑来报告。单次成绩可在<a href="../../lesson-11/assets/rsi-selection-case/recorded/raw-counts.csv">原始计数</a>中核对（场景 <code>equal</code>、重复编号 0、候选编号 49 和 3），平均值由同一批记录汇总得到。</p>
+<p><strong>只在一个 <code>K</code> 上占优，能推广吗（第 3 问）？</strong> 表 2 比较场景 B 中预算相同的两种分配。每次重复先用均匀分配的选择损失减去随机分配的选择损失，再取平均。<strong>负值表示均匀分配的损失更低。</strong></p>
+<p><strong>表 2｜异质量 B，等新增预算下的配对比较</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><code>K</code></th>
 <th>均匀减随机的平均选择损失 [95% 区间]</th>
 <th>区间相对零的位置</th>
 </tr>
@@ -1792,8 +1859,8 @@
 </tr>
 </tbody>
 </table>
-<p><code>K=16</code> 支持这组固定设置下均匀分配损失较低，<code>K=4/64</code> 的区间仍容许两个方向的差异。<strong>关于第 2 问</strong>：新增验证虽获得了 <code>32×K</code> 次额外预算，但均匀与随机两种策略都直接依据这批结果挑出候选，因此它已参与选优、证据角色仍属开发期而非独立最终评价——同样会受挑优带来的向上乐观偏差影响，不能替代全部选择冻结后运行的独立最终评价（<code>final</code>）。本例检验均匀和随机两种分配，没有运行新的定向补测机制。见<a href="../../lesson-11/assets/rsi-selection-case/#validation-gate">冻结运行结果</a>。</p>
-<p><strong>查全批执行次数。</strong> 每个 $K$ 的历史用量为 <strong>32×K 次</strong>，均匀和随机各新增 <strong>32×K 次</strong>。报整批时按唯一执行记录核算，跨 $K$ 有共享，不能把各 $K$ 的行相加。</p>
+<p><code>K=16</code> 支持这组固定设置下均匀分配损失较低，<code>K=4/64</code> 的区间仍容许两个方向的差异，因此不能据此对所有候选规模采用均匀分配。本例检验均匀和随机两种分配，没有运行新的定向补测机制。</p>
+<p><strong>查全批执行次数。</strong> 每个 <code>K</code> 的历史用量为 <strong>32×K 次</strong>，均匀和随机各新增 <strong>32×K 次</strong>。报整批时按唯一执行记录核算，跨 <code>K</code> 有共享，不能把各 <code>K</code> 的行相加。</p>
 <table>
 <thead>
 <tr>
@@ -1821,6 +1888,7 @@
 </tbody>
 </table>
 <p>本次 CPU 实跑技术失败 <strong>0</strong> 次，测试注入故障属于构造检查。执行次数是模拟器的成本单位。见<a href="../../lesson-11/assets/rsi-selection-case/#validation-gate">成本、未知与测试说明</a>。</p>
+<p><strong>统计与复算元数据。</strong> 每场景 <strong>500 次重复</strong>，根种子 <code>20261001</code>，合计 <strong>219,705 条计数记录、12,000 条策略结果</strong>。每次重复内的策略和不同 <code>K</code> 共享部分证据，策略差异按重复配对。区间来自 <strong>2,000 次 bootstrap</strong>，是固定候选池下的点态 95% 区间，未作多重比较校正。见<a href="../../lesson-11/assets/rsi-selection-case/#judgment-gate">实验规格</a>和<a href="../../lesson-11/assets/rsi-selection-case/#content-index">原始记录与复算入口</a>。</p>
 <p><img alt="评价证据反查、全成本核算与采用边界" src="../assets/eval-audit-and-total-cost.svg" /></p>
 </details>
 <p><strong>带回本人项目。</strong> 告诉读者哪批输入用来产生候选、调试或选优，哪批在决定冻结后用于最终评价；另报各方实际重试和筛选机会。留出了新输入，也要核对预算是否可比；给了相同预算，也要核对最终证据是否参与选优。</p>
