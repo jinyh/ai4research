@@ -1291,10 +1291,49 @@
   <a href="#paper-figures" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part B · 初判后核对论文图表
+        Part B · 案例一的关键图表
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Part B · 案例一的关键图表">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-21-alphacode-humaneval-164-pareto-table-a1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        图 1 · 写代码：准确率和总成本
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-hotpotqa-fig-2table-a3-appendix-b-fig-a6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        图 2 · 检索资料：每次省的钱，多久抵回前期投入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-table-1-webarena-step-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        表 3 · 迁移：17 个基准留出了什么
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1366,10 +1405,10 @@
 
 
 <h1 id="13">第 13 课案例与材料导读<a class="headerlink" href="#13" title="Permanent link">&para;</a></h1>
-<p>两个案例都从实验怎么做讲起。第一次接触这些材料时，读完 Part A 或 Part C 的正文就可以回讲义作答。论文图表和详细设置可按需查阅。</p>
+<p>两个案例都从实验怎么做讲起。第一次接触这些材料时，读完 Part A 或 Part C 的正文就可以回讲义作答。论文的关键图表直接放在 Part B，完成案例一初判后再看。详细设置可按需展开。</p>
 <ul>
 <li><a href="#agents-that-matter">Part A｜比较工作流的准确率、成本和适用范围</a> → <a href="../handout/#paper-case">案例一初判</a></li>
-<li><a href="#paper-figures">Part B｜核对案例一的论文图表</a>，完成案例一初判后再展开</li>
+<li><a href="#paper-figures">Part B｜案例一的关键图表</a>，完成案例一初判后再看</li>
 <li><a href="#rsi-context">Part C｜从一批候选中挑版本，再用新记录评价</a> → <a href="../handout/#audit-case">案例二初判</a></li>
 </ul>
 <hr />
@@ -1399,39 +1438,52 @@
 </tr>
 </tbody>
 </table>
-<p>读结果时，一个配置对应一个点。横轴是做完整批题的推理费用，越靠左越省钱。纵轴是答对的比例，越靠上越准。如果另一个配置同样准却更便宜，或者同样贵却更准，就有可以替代它的方案。如果找不到一个配置能在任一项上做得更好、同时又不让另一项变差，这个点就属于 <strong>Pareto 前沿</strong>。</p>
+<p>读结果时，一个配置对应一个点。横轴是做完整批题的推理费用，越靠左越省钱。纵轴是答对的比例，越靠上越准。</p>
+<p><a href="../assets/pareto-reading.svg"><img alt="怎样读 Pareto 前沿：五个假想配置的费用与准确率" src="../assets/pareto-reading.svg" /></a></p>
+<p><em>课程自绘的教学示意图，五个配置和数字都是虚构的，不是论文结果。</em></p>
+<p>D 花 $6 答对 74%，B 只花 $4 就答对 82%，所以 D 可以淘汰。E 也同样被 A 替代。A、B、C 之间，想更准就得多花钱，谁也替代不了谁，它们组成 <strong>Pareto 前沿</strong>。比较工作流时，先看一个配置在不在前沿上，再按预算和需要的准确率挑选。</p>
 <h3 id="_2">检索资料：把开发投入和每次运行分开<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p><strong>HotPotQA</strong> 有一些问题需要串起两条资料才能回答。举个教学例子，先从人物条目查到出生城市，再从城市条目查这个城市所在的省。论文的实验按<strong>是否找齐所需资料</strong>计分。研究者先在一批题上搜索提示和示例的组合，再用另一批题测检索准确率和运行费用。</p>
 <p>前一笔是<strong>固定开发成本</strong>，例如为了选定提示和示例花了多少试跑费用。后一笔是<strong>可变推理成本</strong>，每次用定版工作流检索资料都会产生。比较两个方案时，先写清你预计会用多少次，再算「总成本＝前期投入＋运行次数×每次运行费用」。</p>
 <h3 id="_3">迁移：读懂论文说的「新」是哪一种<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
-<p><strong>留出</strong>指事先保留一批材料，开发和调试时不用它，到评价时才打开。读到「能迁移」时，先分清作者说的是哪一种变化。</p>
+<p><strong>留出</strong>指事先保留一批材料，开发和调试时不用它，到评价时才打开。读到「能迁移」时，先分清作者说的是哪一种变化。下表用一个「从论文里提取实验结果」的工作流来举例。</p>
 <table>
 <thead>
 <tr>
 <th>论文中的层级</th>
-<th>用工作流举例</th>
+<th>变的是什么</th>
+<th>用提取实验结果的工作流举例</th>
+<th>论文举的例子</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>特定分布</td>
-<td>同样格式的发票，多来几张此前没用过的发票</td>
+<td>只换样本</td>
+<td>同一会议、同样排版的论文，换几篇没用过的</td>
+<td>小学数学应用题</td>
 </tr>
 <tr>
 <td>特定任务</td>
-<td>仍然是提取发票字段，客户换了版式或数据来源</td>
+<td>任务不变，输入的样子变了</td>
+<td>仍是提取实验结果，换成别的会议或扫描版 PDF</td>
+<td>订机票、修复 GitHub issue</td>
 </tr>
 <tr>
 <td>域内通用</td>
-<td>同样在财务场景，工作从提取发票字段换成核对报销</td>
+<td>换任务，领域不变</td>
+<td>仍是处理文献，改为核对引用是否支持论点</td>
+<td>网页浏览、工具使用</td>
 </tr>
 <tr>
 <td>跨域通用</td>
-<td>从财务材料处理换到代码维护或网页操作</td>
+<td>换领域</td>
+<td>从处理文献换到修改代码或操作网页</td>
+<td>同一个 Agent 既浏览网页又完成机器人任务</td>
 </tr>
 </tbody>
 </table>
-<p>现在回到<a href="../handout/#paper-case">讲义案例一</a>，依据三行审计简表完成初判。随后可以用 <a href="#paper-figures">Part B 的数据图</a> 核对论文结果。</p>
+<p>现在回到<a href="../handout/#paper-case">讲义案例一</a>，依据三行审计简表完成初判。随后用 <a href="#paper-figures">Part B 的图表</a>核对论文结果。</p>
 <details>
 <summary>按需查阅：论文版本、评测术语与完整实验配置</summary>
 <p><strong>论文版本与代码。</strong> 讲义案例一的主论文是 Kapoor, Stroebl, Siegel, Nadgir &amp; Narayanan 发表的 <em>AI Agents That Matter</em>（预印本固定版本 <a href="https://arxiv.org/abs/2407.01502v1"><code>arXiv:2407.01502v1</code></a>，2024-07；后正式发表于 <em>TMLR</em> 2025），配套开源评测仓库 <a href="https://github.com/benediktstroebl/agent-evals"><code>benediktstroebl/agent-evals</code></a> 采用 <strong>MIT 许可</strong>。</p>
@@ -1523,14 +1575,66 @@
 </ul>
 </details>
 <hr />
-<h2 id="paper-figures">Part B · 初判后核对论文图表<a class="headerlink" href="#paper-figures" title="Permanent link">&para;</a></h2>
+<h2 id="paper-figures">Part B · 案例一的关键图表<a class="headerlink" href="#paper-figures" title="Permanent link">&para;</a></h2>
+<p><strong>先完成<a href="../handout/#paper-case">讲义案例一</a>的初判，再看这一节。</strong> 讨论案例一要用的论文结果都在下面，不需要再翻原文。点图可以放大。</p>
+<div>
+<h3 id="1-21-alphacode-humaneval-164-pareto-table-a1">图 1 · 写代码：准确率和总成本<a class="headerlink" href="#1-21-alphacode-humaneval-164-pareto-table-a1" title="Permanent link">&para;</a></h3>
+<p>先看多试几次能抬高多少分。论文引用了 AlphaCode 在编程竞赛题上的结果，每题提交 10 份候选，有 1 份正确就算通过：</p>
+<table>
+<thead>
+<tr>
+<th>每题生成次数</th>
+<th style="text-align: right;">零样本</th>
+<th style="text-align: right;">1,000 次</th>
+<th style="text-align: right;">100 万次</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通过率</td>
+<td style="text-align: right;">接近 0%</td>
+<td style="text-align: right;">超过 15%</td>
+<td style="text-align: right;">超过 30%</td>
+</tr>
+</tbody>
+</table>
+<p>所以比较两套工作流时，要看它们各用了多少次尝试、花了多少钱。下图把 HumanEval 的 13 个配置放在一起，<strong>越靠左越省钱，越靠上越准</strong>。</p>
+<p><a href="../assets/kapoor-humaneval-pareto.svg"><img alt="HumanEval 164 题准确率与对数总成本二维 Pareto 前沿（依据 Kapoor et al. Table A1 原创重绘）" src="../assets/kapoor-humaneval-pareto.svg" /></a></p>
+<p><em>图源：课程依据 <a href="https://arxiv.org/abs/2407.01502v1">arXiv:2407.01502v1</a> p. 20 Table A1 全部 13 个配置公开均值原创重绘（非原 PDF 裁剪；2024 年 4 月 API 价格）。</em></p>
+<table>
+<thead>
+<tr>
+<th>比较</th>
+<th>准确率</th>
+<th>164 题总费用</th>
+<th>看出什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Escalation</code> 对 <code>LDB (GPT-3.5)</code></td>
+<td>85.0% 对 80.2%</td>
+<td>$0.27 对 $0.63</td>
+<td>简单基线高 4.8 个百分点，费用不到一半</td>
+</tr>
+<tr>
+<td><code>Warming (GPT-4)</code> 对 <code>LATS (GPT-4)</code></td>
+<td>93.2% 对 88.0%</td>
+<td>$2.45 对 $134.50</td>
+<td>树搜索的费用约为 55 倍，准确率更低</td>
+</tr>
+<tr>
+<td><code>Warming (GPT-4)</code> 对 <code>LDB (GPT-4)*</code></td>
+<td>93.2% 对 93.3%</td>
+<td>$2.45 对 $6.36</td>
+<td>论文认为两者准确率没有显著差异，后者费用是 2.6 倍</td>
+</tr>
+</tbody>
+</table>
+<p><strong>要说明高分来自复杂设计，得先和同样能多次尝试的简单基线比。</strong> 这里用的是 2024 年 4 月的价格和模型，只用来学比较方法。</p>
 <details>
-<summary>完成讲义案例一初判并展开分析后，点此展开 Table A1 / Table A3 数据图与原文细节注记</summary>
-<p id="1-21-alphacode-humaneval-164-pareto-table-a1"><strong>1. §2.1 AlphaCode 重试口径与 HumanEval 164 题二维 Pareto 前沿（依据 Table A1 重绘）</strong></p>
+<summary>按需查阅：图 1 的读图细节与常见追问</summary>
 <p><strong>先读懂 §2.1 AlphaCode 竞赛编程例的 <code>top-10</code> 命中口径</strong>：原论文开篇引用 Li et al. 证明“不控成本就能靠重试不断抬高准确率”——在竞赛编程基准上，按最终提交的 <strong><code>top-10</code> 候选中至少 1 个正确</strong>（<code>10@k</code>，即生成 <code>k</code> 次后经测试过滤与聚类挑出 10 份提交）计，AlphaCode 零样本接近 <strong><code>0%</code></strong>，重试 <code>1,000</code> 次升至 <strong><code>&gt;15%</code></strong>，重试 <code>100 万</code> 次升至 <strong><code>&gt;30%</code></strong>。</p>
-<p><img alt="HumanEval 164 题准确率与对数总成本二维 Pareto 前沿（依据 Kapoor et al. Table A1 原创重绘）" src="../assets/kapoor-humaneval-pareto.svg" /></p>
-<p><em>图源与许可：课程依据 <code>arXiv:2407.01502v1</code> p. 20 Table A1 全部 13 个配置公开均值原创重绘（非原 PDF 裁剪；2024 年 4 月 API 价格，完整许可与来源见资产清单（未公开；请查对应公开来源））。</em></p>
-<p>读图核对五项要点（含高频读图陷阱）：</p>
 <ol>
 <li><strong>凸包前沿由极简基线主导（以及三个高频追问）</strong>：绿色虚线前沿（在原始美元成本轴上为斜率递减的直线段，映射至对数横轴后呈<strong>视觉内凹的指数曲线</strong>，并非画反）连接 <code>GPT-3.5</code>（<code>73.9%</code>，<code>USD 0.05</code>）、<code>Escalation</code>（<code>85.0%</code>，<code>USD 0.27</code>）、<code>Warming (GPT-4)</code>（<code>93.2%</code>，<code>USD 2.45</code>）与 <code>LDB (GPT-4)*</code>（<code>93.3%</code>，<code>USD 6.36</code>，带 <code>*</code> 为原 LDB 论文未测、Kapoor 等人补测组合）。</li>
 <li><strong>为什么 <code>GPT-4 base</code>（<code>89.6%</code>，<code>$1.93</code>）落在前沿下方？</strong> 按论文 §2.3 Footnote 2，以 <code>23.9%</code> 概率调用 <code>Escalation</code>、<code>76.1%</code> 调用 <code>Warming (GPT-4)</code>，在同样 <code>$1.93</code> 预算下期望准确率达 <strong><code>91.24%</code></strong>，随机混合直接支配单次 <code>GPT-4</code>。</li>
@@ -1542,9 +1646,75 @@
 <li><strong>坐标轴与不确定性边界</strong>：本图横轴为对数刻度、纵轴为截断刻度（<code>72%–96.5%</code>）以清晰辨识局部密集点；完整 <code>0–100%</code> 纵轴与 5 次运行的 Student's t 95% 置信区间见原论文 Appendix A 的 Fig. A1 与 Fig. A2。</li>
 <li><strong><code>HumanEval/83</code> 5 小时超时口径（Appendix A.2，p. 22）</strong>：在作者使用 2023 年 6 月版本模型的稳健性复测中，<code>LATS (GPT-3.5)</code> 在 <strong><code>HumanEval/83</code></strong> 上运行超过 <strong>5 小时</strong>仍未停止；作者将该题记为错误，并将该题的耗时与成本从对应均值统计中剔除（同时指出 <code>HumanEval/83</code> 本来就是原 LATS 论文自选评测子集删掉的题目之一）。这再次说明单题极端长尾与删题口径足以扭曲汇总账目。</li>
 </ol>
-<p id="2-hotpotqa-fig-2table-a3-appendix-b-fig-a6"><strong>2. HotPotQA 成本拆分：严格区分 Fig. 2、Table A3 复算值与 Appendix B Fig. A6</strong></p>
-<p><img alt="HotPotQA 可变推理成本（对应 Fig. 2）与计入固定成本后的累计总成本回本曲线（对应 Appendix B Fig. A6）" src="../assets/kapoor-hotpotqa-breakeven.svg" /></p>
-<p><em>图源与许可：课程依据 <code>arXiv:2407.01502v1</code> p. 23 Table A3 与 p. 25 Appendix B Fig. A6 公开数值原创重绘（非原 PDF 裁剪；200 题测试集、5 次均值、2024 年 5 月 API 价格，完整许可见资产清单（未公开；请查对应公开来源））。</em></p>
+</details>
+<h3 id="2-hotpotqa-fig-2table-a3-appendix-b-fig-a6">图 2 · 检索资料：每次省的钱，多久抵回前期投入<a class="headerlink" href="#2-hotpotqa-fig-2table-a3-appendix-b-fig-a6" title="Permanent link">&para;</a></h3>
+<p>左图比较每次运行的费用和准确率，右图把前期优化费也算进来，看总费用从第几次开始更低。</p>
+<p><a href="../assets/kapoor-hotpotqa-breakeven.svg"><img alt="HotPotQA 可变推理成本（对应 Fig. 2）与计入固定成本后的累计总成本回本曲线（对应 Appendix B Fig. A6）" src="../assets/kapoor-hotpotqa-breakeven.svg" /></a></p>
+<p><em>图源：课程依据 <a href="https://arxiv.org/abs/2407.01502v1">arXiv:2407.01502v1</a> p. 23 Table A3 与 p. 25 Appendix B Fig. A6 公开数值原创重绘（非原 PDF 裁剪；200 题测试集、5 次均值、2024 年 5 月 API 价格）。</em></p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>方案</th>
+<th style="text-align: right;">检索准确率</th>
+<th style="text-align: right;">每 100 次运行费</th>
+<th style="text-align: right;">前期固定费</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GPT-3.5</code></td>
+<td>联合优化</td>
+<td style="text-align: right;">50.9%</td>
+<td style="text-align: right;">$0.174</td>
+<td style="text-align: right;">$2.714</td>
+</tr>
+<tr>
+<td><code>GPT-3.5</code></td>
+<td><code>Few-shot</code></td>
+<td style="text-align: right;">47.0%</td>
+<td style="text-align: right;">$0.384</td>
+<td style="text-align: right;">$0.029</td>
+</tr>
+<tr>
+<td><code>GPT-3.5</code></td>
+<td><code>Random search</code></td>
+<td style="text-align: right;">49.5%</td>
+<td style="text-align: right;">$0.376</td>
+<td style="text-align: right;">$2.696</td>
+</tr>
+<tr>
+<td><code>Llama-3-70B</code></td>
+<td>联合优化</td>
+<td style="text-align: right;">60.1%</td>
+<td style="text-align: right;">$0.374</td>
+<td style="text-align: right;">$3.844</td>
+</tr>
+<tr>
+<td><code>Llama-3-70B</code></td>
+<td><code>Few-shot</code></td>
+<td style="text-align: right;">62.2%</td>
+<td style="text-align: right;">$0.661</td>
+<td style="text-align: right;">$0.028</td>
+</tr>
+<tr>
+<td><code>Llama-3-70B</code></td>
+<td><code>Random search</code></td>
+<td style="text-align: right;">61.7%</td>
+<td style="text-align: right;">$0.643</td>
+<td style="text-align: right;">$4.820</td>
+</tr>
+</tbody>
+</table>
+<p><em>数据来自论文 Table A3（p. 23），为 5 次运行均值。</em></p>
+<ul>
+<li><strong>只看每次运行：</strong> 论文正文报告，联合优化在准确率相近时把费用降低了 <strong>53%</strong>（<code>GPT-3.5</code>）和 <strong>41%</strong>（<code>Llama-3-70B</code>）。</li>
+<li><strong>加上前期投入：</strong> 与 <code>Few-shot</code> 相比，要跑到 <strong>1,275 次</strong>（<code>GPT-3.5</code>）和 <strong>1,332 次</strong>（<code>Llama-3-70B</code>），总费用才开始更低。论文正文概括为约 1,350 次。</li>
+<li><strong>换一个比较对象，答案就变了：</strong> <code>Random search</code> 自己也花了不少前期费用。与它相比，联合优化在 <code>GPT-3.5</code> 上约 9 次就回本，在 <code>Llama-3-70B</code> 上从第 1 次就更省。</li>
+</ul>
+<p><strong>只跑几十次和要跑上千次，采用决定可以相反。</strong> 你自己的项目还要把人工编写、调试和核验时间算进前期投入。</p>
+<details>
+<summary>按需查阅：图 2 的数字口径与原论文图表对应</summary>
 <p>引用本案时，务必把论文两处图表、基线切换与 Table A3 复算口径分清：</p>
 <table>
 <thead>
@@ -1556,55 +1726,95 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>正文 Fig. 2</strong>（对应上图左栏 A）</td>
+<td><strong>正文 Fig. 2</strong>（对应图 2 左栏 A）</td>
 <td><strong>可变推理成本</strong>（按每 100 次任务 USD 计）vs 检索准确率（%，注意纵轴截断在 <code>34%–66%</code>）</td>
 <td>正文 §3.2 / Fig. 2 报告 <code>DSPy + Optuna</code> 联合优化将可变推理成本降低 <strong><code>53%</code>（<code>GPT-3.5</code>）与 <code>41%</code>（<code>Llama-3-70B</code>）</strong>。按 <strong>Table A3</strong>（p. 23，每 100 次推理美元均值）直接复算：相对 <code>DSPy random search</code>（<code>USD 0.376 → 0.174</code> / <code>USD 0.643 → 0.374</code>）降幅为 <strong><code>53.7%</code> / <code>41.8%</code></strong>；相对 <code>DSPy few-shot</code>（<code>USD 0.384 → 0.174</code> / <code>USD 0.661 → 0.374</code>）降幅为 <strong><code>54.7%</code> / <code>43.4%</code></strong>。同时留意准确率微差：<code>GPT-3.5</code> 联合优化（<code>50.9%</code>）略高于 <code>Few-shot</code>（<code>47.0%</code>）与 <code>Random search</code>（<code>49.5%</code>），而 <code>Llama-3-70B</code> 联合优化（<code>60.1%</code>）略低于 <code>Few-shot</code>（<code>62.2%</code>）；Appendix B Fig. A5 另注明 5 次运行误差条<strong>仅含测试集内方差，不含优化搜索与重抽样方差</strong></td>
 </tr>
 <tr>
-<td><strong>Appendix B Fig. A6</strong>（对应上图右栏 B）</td>
+<td><strong>Appendix B Fig. A6</strong>（对应图 2 右栏 B）</td>
 <td><strong>累计总成本</strong>（前期固定优化费 ＋ <code>n</code> 次可变推理费）vs 累计任务推理次数 <code>n</code></td>
-<td>以低固定费的 <strong><code>DSPy few-shot</code></strong>（固定费 <code>USD 0.029 / 0.028</code>）为基线、计入联合优化固定费（<code>USD 2.714 / 3.844</code>）后，按回本公式 $n^<em> = (F_{\text{joint}} - F_{\text{few-shot}}) / [(V_{\text{few-shot}} - V_{\text{joint}})/100]$，</em><em>Appendix B Fig. A6</em><em>（p. 25，用未舍入 5 次均值直算）报告累计总成本回本交点为 </em><em><code>1,275</code> 次（<code>GPT-3.5</code>）与 <code>1,332</code> 次（<code>Llama-3-70B</code>）</em><em>（正文 §3.2 概括为约 </em><em><code>1,350</code> 次</em>*；用 Table A3 保留 3 位小数的参数直算约为 <code>1,279 / 1,330</code> 次）</td>
+<td>以低固定费的 <strong><code>DSPy few-shot</code></strong>（固定费 <code>USD 0.029 / 0.028</code>）为基线、计入联合优化固定费（<code>USD 2.714 / 3.844</code>）后，按回本公式「回本次数 ＝ 两者固定费之差 ÷ 两者每次可变费之差」，<strong>Appendix B Fig. A6</strong>（p. 25，用未舍入 5 次均值直算）报告累计总成本回本交点为 <strong><code>1,275</code> 次（<code>GPT-3.5</code>）与 <code>1,332</code> 次（<code>Llama-3-70B</code>）</strong>（正文 §3.2 概括为约 <strong><code>1,350</code> 次</strong>；用 Table A3 保留 3 位小数的参数直算约为 <code>1,279 / 1,330</code> 次）</td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li><strong>为什么右图回本基线选 <code>Few-shot</code> 而非 <code>Random search</code>？</strong> Table A3 显示 <code>DSPy random search</code> 本身前期固定优化费就高达 <strong><code>USD 2.696</code>（<code>GPT-3.5</code>）与 <code>USD 4.820</code>（<code>Llama-3-70B</code>）</strong>（因同样在 50 题验证集上评估 16 个候选）。因此若对比 <code>Random search</code>，联合优化在 <code>GPT-3.5</code> 上仅多花 <code>$0.018</code>（<strong>约 9 次推理即回本</strong>），在 <code>Llama-3-70B</code> 上更是固定费与可变费双低（<strong>第 1 次就更省</strong>）；<code>1,275 / 1,332</code> 次的回本门槛特指相对低固定费 <code>Few-shot</code> 基线的情形。</li>
 </ul>
-<p id="3-table-1-webarena-step-6"><strong>3. 四级留出对照、Table 1 宽松分子口径、WebArena STeP 与 §6 不可复现问题</strong></p>
-<p>论文 §5 提出核心原则：<strong>主张 Agent 能泛化到哪一层，留出测试集就必须设在哪一层</strong>。下表汇总四级留出对象、必要性与 17 个基准的审计比例：</p>
+</details>
+<h3 id="3-table-1-webarena-step-6">表 3 · 迁移：17 个基准留出了什么<a class="headerlink" href="#3-table-1-webarena-step-6" title="Permanent link">&para;</a></h3>
+<p>论文的原则是，<strong>主张能迁移到哪一层，就在哪一层留出测试材料</strong>。作者按这个标准检查了 17 个 Agent 基准：</p>
+<table>
+<thead>
+<tr>
+<th>主张的层级</th>
+<th>应该留出</th>
+<th>留出相称的基准</th>
+<th>留出不相称或没有留出的基准</th>
+<th style="text-align: right;">相称比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>特定分布</td>
+<td>同分布的新样本</td>
+<td>Jericho</td>
+<td>无</td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td>特定任务</td>
+<td>分布外的样本</td>
+<td>WebShop、PPNL、ScienceWorld</td>
+<td>SWE-Bench、TravelPlanner、MLAgentBench</td>
+<td style="text-align: right;">3/6</td>
+</tr>
+<tr>
+<td>域内通用</td>
+<td>新任务</td>
+<td>Mind2Web</td>
+<td>WebArena、AlfWorld、BabyAI、LLF-Bench、TaskBench、MINT、τ-bench</td>
+<td style="text-align: right;">1/8</td>
+</tr>
+<tr>
+<td>跨域通用</td>
+<td>新领域</td>
+<td>无</td>
+<td>GAIA、agbenchmark</td>
+<td style="text-align: right;">0/2</td>
+</tr>
+</tbody>
+</table>
+<p><em>数据来自论文 §5 Table 1（p. 8）与 Appendix C Table A4（p. 27）。各基准属于哪一层，由论文作者根据其描述判断。</em></p>
+<ul>
+<li><strong>合计只有 5/17 相称。</strong> 主张越宽的基准，留出相称的比例越低。</li>
+<li><strong>有留出集，也可能留错了层。</strong> SWE-Bench 主张特定任务，GAIA 主张跨域通用，论文认为两者现有的留出集都是同分布样本。</li>
+<li><strong>域内通用的 8 个基准里，只有 Mind2Web 留出了新任务。</strong> 其余基准上的高分，还不能说明 Agent 换一个新任务也能做好。</li>
+</ul>
+<details>
+<summary>按需查阅：每一层为什么要留出、WebArena STeP 案例与不可复现的原因</summary>
 <table>
 <thead>
 <tr>
 <th>泛化层级</th>
-<th>应留出的测试对象</th>
 <th>为什么这一层留出不可省</th>
-<th style="text-align: right;">Table 1 审计比例</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong><code>Distribution-specific</code>（特定分布）</strong></td>
-<td><strong>同分布样本</strong>（in-distribution samples）</td>
 <td>防止直接背下或硬编码具体测试题</td>
-<td style="text-align: right;"><code>1/1</code></td>
 </tr>
 <tr>
 <td><strong><code>Task-specific</code>（特定任务）</strong></td>
-<td><strong>分布外样本</strong>（out-of-distribution samples，含时间或界面漂移）</td>
 <td>检验网页改版、输入格式微变时工作流是否立即失灵</td>
-<td style="text-align: right;"><code>3/6</code></td>
 </tr>
 <tr>
 <td><strong><code>Domain-general</code>（域内通用）</strong></td>
-<td><strong>新任务</strong>（held-out tasks）</td>
 <td>防止工作流只对已知题型写死特化规则，一换新任务就失效</td>
-<td style="text-align: right;"><code>1/8</code></td>
 </tr>
 <tr>
 <td><strong><code>Fully general</code>（跨域通用）</strong></td>
-<td><strong>新领域</strong>（held-out domains）</td>
 <td>检验能力是否真正跨领域迁移，而非对单一领域模板过拟合</td>
-<td style="text-align: right;"><code>0/2</code></td>
 </tr>
 </tbody>
 </table>
@@ -1614,6 +1824,7 @@
 <li><strong>§6 不可复现的五类根因（pp. 10–11）</strong>：作者在复现 HumanEval 与 WebArena 时总结了五类常见障碍：① 基准评测脚本隐含特定 Agent 架构假设或自带 bug，迫使各团队自写互不可比的脚本；② 沿用为单轮 LLM 设计的基准（如 HumanEval 缺 3 题示例测试），导致部分论文删题、部分论文补题，却在榜单上直接并排比较；③ Agent 多次调用导致评测极其昂贵（如 SWE-bench 全量单跑动辄数千美元），鲜有多次重复与误差条，部分论文自报分数高于复现 5 次的最大值；④ 环境交互不满足“任务顺序无关”假设（如 WebArena 克隆 Reddit 存在发帖限流，连续评测同站点任务会抬高失败率）；⑤ 缺少标准化带来隐蔽实现与计分 bug（例如除缺示例测试的 3 题外，LATS 又因未报告的执行报错额外删去 1 题［合计删 4 题］，且仅在部分评估测试上验证答案使 5 次平均准确率虚高约 <strong>3 个百分点</strong>；STeP 删去 8 题，并在 Reddit 限流导致失败的任务日志中仍记录 <code>success: 1.0</code>）。</li>
 </ul>
 </details>
+</div>
 <hr />
 <h2 id="rsi-context">Part C · 案例二：一批工作流怎样选，选完怎样测？<a class="headerlink" href="#rsi-context" title="Permanent link">&para;</a></h2>
 <h3 id="_4">为什么先看一笔真实开发账<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>

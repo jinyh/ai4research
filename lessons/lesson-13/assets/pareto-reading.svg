@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="t1 d1">
+  <title id="t1">怎样读 Pareto 前沿（教学示意）</title>
+  <desc id="d1">五个假想配置的费用与准确率散点图。A、B、C 组成 Pareto 前沿；D 被更便宜也更准的 B 替代，E 被更便宜也更准的 A 替代。</desc>
+  <style>text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+  <text x="110" y="44" font-size="26" font-weight="700" fill="#182C40">怎样读 Pareto 前沿</text>
+  <text x="800" y="44" text-anchor="end" font-size="19" fill="#7A0C16">教学示意，数字为虚构</text>
+  <rect x="110" y="70" width="690" height="450" fill="#FCFDFE" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="248" y1="70" x2="248" y2="520" stroke="#E5E7EB"/><text x="248" y="550" text-anchor="middle" font-size="19" fill="#4B5563">$2</text>
+  <line x1="386" y1="70" x2="386" y2="520" stroke="#E5E7EB"/><text x="386" y="550" text-anchor="middle" font-size="19" fill="#4B5563">$4</text>
+  <line x1="524" y1="70" x2="524" y2="520" stroke="#E5E7EB"/><text x="524" y="550" text-anchor="middle" font-size="19" fill="#4B5563">$6</text>
+  <line x1="662" y1="70" x2="662" y2="520" stroke="#E5E7EB"/><text x="662" y="550" text-anchor="middle" font-size="19" fill="#4B5563">$8</text>
+  <line x1="800" y1="70" x2="800" y2="520" stroke="#E5E7EB"/><text x="800" y="550" text-anchor="middle" font-size="19" fill="#4B5563">$10</text>
+  <line x1="110" y1="430" x2="800" y2="430" stroke="#E5E7EB"/><text x="98" y="437" text-anchor="end" font-size="19" fill="#4B5563">60%</text>
+  <line x1="110" y1="340" x2="800" y2="340" stroke="#E5E7EB"/><text x="98" y="347" text-anchor="end" font-size="19" fill="#4B5563">70%</text>
+  <line x1="110" y1="250" x2="800" y2="250" stroke="#E5E7EB"/><text x="98" y="257" text-anchor="end" font-size="19" fill="#4B5563">80%</text>
+  <line x1="110" y1="160" x2="800" y2="160" stroke="#E5E7EB"/><text x="98" y="167" text-anchor="end" font-size="19" fill="#4B5563">90%</text>
+  <rect x="110" y="70" width="414" height="234" fill="#DCFCE7" fill-opacity="0.6" stroke="#86EFAC" stroke-dasharray="6 5"/>
+  <text x="126" y="102" font-size="19" fill="#166534">比 D 更便宜，也更准</text>
+  <polyline points="213.5,412 386,232 696.5,160" fill="none" stroke="#245440" stroke-width="4" stroke-dasharray="10 7"/>
+  <circle cx="213.5" cy="412" r="11" fill="#245440" stroke="#FFFFFF" stroke-width="2"/><text x="233" y="421" font-size="21" font-weight="700" fill="#245440">A（$1.5，62%）</text>
+  <circle cx="386" cy="232" r="11" fill="#245440" stroke="#FFFFFF" stroke-width="2"/><text x="370" y="224" text-anchor="end" font-size="21" font-weight="700" fill="#245440">B（$4，82%）</text>
+  <circle cx="696.5" cy="160" r="11" fill="#245440" stroke="#FFFFFF" stroke-width="2"/><text x="696.5" y="208" text-anchor="middle" font-size="21" font-weight="700" fill="#245440">C（$8.5，90%）</text>
+  <circle cx="524" cy="304" r="11" fill="#94A3B8" stroke="#FFFFFF" stroke-width="2"/><text x="542" y="312" font-size="21" font-weight="700" fill="#475569">D（$6，74%）</text>
+  <circle cx="317" cy="448" r="11" fill="#94A3B8" stroke="#FFFFFF" stroke-width="2"/><text x="335" y="456" font-size="21" font-weight="700" fill="#475569">E（$3，58%）</text>
+  <text x="455" y="592" text-anchor="middle" font-size="21" font-weight="700" fill="#182C40">做完整批题的费用（越左越省钱）</text>
+  <text x="34" y="295" transform="rotate(-90 34 295)" text-anchor="middle" font-size="21" font-weight="700" fill="#182C40">准确率（越上越准）</text>
+  <rect x="830" y="70" width="340" height="205" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="852" y="108" font-size="23" font-weight="700" fill="#475569">灰点：可以淘汰</text>
+  <text x="852" y="146" font-size="20" fill="#334155">B 比 D 便宜，也更准。</text>
+  <text x="852" y="178" font-size="20" fill="#334155">A 比 E 便宜，也更准。</text>
+  <text x="852" y="222" font-size="20" fill="#334155">左上方区域里有别的点，</text>
+  <text x="852" y="252" font-size="20" fill="#334155">就有更好的选择。</text>
+  <rect x="830" y="295" width="340" height="225" rx="10" fill="#ECFDF5" stroke="#86EFAC"/>
+  <text x="852" y="333" font-size="23" font-weight="700" fill="#245440">绿点：Pareto 前沿</text>
+  <text x="852" y="371" font-size="20" fill="#334155">A、B、C 互相替代不了，</text>
+  <text x="852" y="401" font-size="20" fill="#334155">想更准就得多花钱。</text>
+  <text x="852" y="445" font-size="20" fill="#334155">选哪一个，看预算和</text>
+  <text x="852" y="475" font-size="20" fill="#334155">任务需要的准确率。</text>
+</svg>
