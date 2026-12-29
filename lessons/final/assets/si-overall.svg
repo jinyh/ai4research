@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title desc">
+<title id="title">同一批想法，两个阶段的总体评分</title>
+<desc id="desc">人类提出的十九项想法均分从4.596降至3.968，AI提出的二十四项从5.382降至3.406。按想法等权。纵轴为三到六分。</desc>
+<rect width="920" height="500" rx="16" fill="#f7fafc"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#152d43" font-size="24">
+<text x="40" y="48" font-size="29" font-weight="bold">总体评分　按研究想法等权</text>
+<text x="880" y="48" text-anchor="end" font-size="20">量表 1–10 分 · 纵轴局部放大</text>
+<g stroke="#c5d4df" stroke-dasharray="5 6"><path d="M90 98H877 M90 198H877 M90 298H877 M90 398H877"/></g>
+<g text-anchor="middle" fill="#4d6070"><text x="54" y="106">6</text><text x="54" y="206">5</text><text x="54" y="306">4</text><text x="54" y="406">3</text>
+<text x="314" y="451">构想评审</text><text x="724" y="451">执行后盲审</text></g>
+<g fill="#006b66" font-weight="bold">
+<path d="M314 238.4L724 301.2" stroke="#006b66" stroke-width="5"/>
+<circle cx="314" cy="238.4" r="9"/><circle cx="724" cy="301.2" r="9"/>
+<text x="293" y="246" text-anchor="end">人类（19） 4.596</text><text x="746" y="309">3.968</text></g>
+<g fill="#9e4319" font-weight="bold">
+<path d="M314 159.8L724 357.4" stroke="#9e4319" stroke-width="5" stroke-dasharray="13 8"/>
+<path d="M314 148l12 12-12 12-12-12z M724 345l12 12-12 12-12-12z"/>
+<text x="293" y="168" text-anchor="end">AI（24） 5.382</text><text x="746" y="365">3.406</text></g>
+<text x="40" y="484" font-size="17" fill="#536877">Si, Hashimoto &amp; Yang (2025) · arXiv:2506.20803v1 · Table 4 · 课程重绘</text>
+</g></svg>

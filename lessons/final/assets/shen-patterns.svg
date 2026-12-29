@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 488" width="930" height="488" role="img" aria-labelledby="title desc">
+<title id="title">AI 组内的六种交互模式</title>
+<desc id="desc">模式源于录屏归类。横条显示各类平均测验得分率，最右侧为平均任务用时。</desc>
+<rect width="930" height="488" rx="16" fill="#f2f6fa"/>
+<g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#163650">
+<text x="32" y="47" font-weight="bold" font-size="29">有了 AI 助手，参与者如何完成任务？</text>
+<g font-size="20" fill="#486178"><text x="32" y="93">录屏归类</text><text x="237" y="93">人数</text><text x="313" y="93">测验平均得分率（0–100%）</text><text x="765" y="93">平均用时 / 分钟</text></g>
+<g transform="translate(0 142)"><text x="32">全程代写</text><text x="250">4</text><rect x="313" y="-17" width="365" height="16" rx="4" fill="#d5e1eb"/><rect x="313" y="-17" width="142.35" height="16" rx="4" fill="#03776e"/><text x="699">39%</text><text x="838" text-anchor="middle">19.5</text></g>
+<g transform="translate(0 196)"><text x="32">先生成再追问</text><text x="250">2</text><rect x="313" y="-17" width="365" height="16" rx="4" fill="#d5e1eb"/><rect x="313" y="-17" width="313.90" height="16" rx="4" fill="#03776e"/><text x="699">86%</text><text x="838" text-anchor="middle">24</text></g>
+<g transform="translate(0 250)"><text x="32">逐步增加委托</text><text x="250">4</text><rect x="313" y="-17" width="365" height="16" rx="4" fill="#d5e1eb"/><rect x="313" y="-17" width="127.75" height="16" rx="4" fill="#03776e"/><text x="699">35%</text><text x="838" text-anchor="middle">22</text></g>
+<g transform="translate(0 304)"><text x="32">同时要代码和解释</text><text x="250">3</text><rect x="313" y="-17" width="365" height="16" rx="4" fill="#d5e1eb"/><rect x="313" y="-17" width="248.20" height="16" rx="4" fill="#03776e"/><text x="699">68%</text><text x="838" text-anchor="middle">24</text></g>
+<g transform="translate(0 358)"><text x="32">反复请 AI 排错</text><text x="250">4</text><rect x="313" y="-17" width="365" height="16" rx="4" fill="#d5e1eb"/><rect x="313" y="-17" width="87.60" height="16" rx="4" fill="#03776e"/><text x="699">24%</text><text x="838" text-anchor="middle">31</text></g>
+<g transform="translate(0 412)"><text x="32">只问概念</text><text x="250">7</text><rect x="313" y="-17" width="365" height="16" rx="4" fill="#d5e1eb"/><rect x="313" y="-17" width="237.25" height="16" rx="4" fill="#03776e"/><text x="699">65%</text><text x="838" text-anchor="middle">22</text></g>
+<path d="M32 436H898" stroke="#c2d1dd"/><text x="32" y="469" fill="#486178" font-size="19">24 人，按实际行为事后分型   ·   Shen &amp; Tamkin (2026), §6, Fig. 11</text></g></svg>

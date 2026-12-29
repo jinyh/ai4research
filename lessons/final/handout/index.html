@@ -1,0 +1,1530 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="上海交通大学研究生课程“智能科研方法”（AI for Research: Methods and Practice）">
+      
+      
+      
+        <link rel="canonical" href="https://jinyh.github.io/ai4research/lessons/final/handout/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Final｜当 AI 学会做科研，我们应该学什么？ - 智能科研方法</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/course.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#final-ai" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="智能科研方法" class="md-header__button md-logo" aria-label="智能科研方法" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            智能科研方法
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Final｜当 AI 学会做科研，我们应该学什么？
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../learn/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  16 讲课程
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../project/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  项目与考核
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../templates/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  模板与资源
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../teacher/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  课程信息
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="智能科研方法" class="md-nav__button md-logo" aria-label="智能科研方法" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    智能科研方法
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../learn/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16 讲课程
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    16 讲课程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 · AI 辅助科研导论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 · 科研伦理与 Agent 边界
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 · 研究问题与多路发现
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 · 精读与深度分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 · 综述与证据地图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 · 问题定义与第一性原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 · 假设与区分实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 · 方案分享与公开质询
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 · 双基线与可复现性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 · 受限 Agent 执行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11 · 结果驱动迭代与恢复
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12 · 工作流改进与递归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13 · 效果、成本与迁移
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14 · 结果写成论证
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15 · 独立评审与作者回应
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../learn/16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16 · 个人展示与迁移判断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目与考核
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模板与资源
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    模板与资源
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模板与资源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/micro-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    教师 MI Demo 与学生个人研究项目
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../materials/reading-card/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阅读卡回放包
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/pi-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pi Agent 最小启动说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/metax-compute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    沐曦算力：申请与使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/reading-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    逐课参考阅读清单
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course/resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    资源索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../teacher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课程信息
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#opening" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如果只够做一次实验
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结一｜科研品味可以从一次预测开始练
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结二｜把一次排错变成下一次独立判断
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从选题到发表，哪些决定需要你解释？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="从选题到发表，哪些决定需要你解释？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#writing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        同一项结果，如何写给不同读者？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        回到自己的项目｜留下一个能被追问的决定
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#closing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        带着什么离开这门课？
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="final-ai">Final｜当 AI 学会做科研，我们应该学什么？<a class="headerlink" href="#final-ai" title="Permanent link">&para;</a></h1>
+<h2 id="opening">如果只够做一次实验<a class="headerlink" href="#opening" title="Permanent link">&para;</a></h2>
+<p>想象组会上有两个提案。甲用 Agent 在同一批样本上反复改提示，找到了得分最高的一版。乙的平均分只提高了一点，却发现模型在缺少来源信息时最容易把猜测写成事实。两人都想用最后一笔算力。<strong>你愿意资助谁？在投票前，你最想再看哪条记录？</strong></p>
+<p>这是个教学情境。先写下你的选择，允许暂缓。读完两篇论文，我们会回到这笔预算。</p>
+<p>GeminiLight 在<a href="https://x.com/geminitfwang/status/2137554023851184235">《后 AI 科研时代：挖矿式写 Paper，传媒式发 Paper》</a>里把规模化搜索比作挖矿，也提醒研究者主动传播成果。这两个比喻放在一起，会让人想到一件事：一千次尝试中，读者可能只看见最后一张漂亮的图。作为作者，你会把哪些没画出来的尝试讲给读者听？作为导师，你怎么知道学生学会了挑出这张图里的问题？</p>
+<p>回想第一课讨论的<a href="../../lesson-01/handout/">个人产出与群体探索范围</a>。一名研究者发表更多论文，整个领域仍可能集中在相似问题上。再想想<a href="../../lesson-11/handout/#paper-case">第十一课的 AI Scientist</a>：即使系统可以写完整篇稿件，谁选了送审的主题和运行结果，仍会改变我们对它的评价。今天把观察对象再换一次，从系统转到使用系统的你。</p>
+<p>带上一条第十三课评价记录和它对应的原始材料。没有正向结果也可以，选一条你最不确定的判断。两篇精讲都从实验背景讲起，无需预读。</p>
+<p><strong>先读 <a href="../paper-01-ideation-execution/">精讲一 · 一个看起来新颖的想法，执行后会怎样？</a></strong> 试着在看到结果前预测，评审一个提案和评审做完的研究，哪一项评分最可能改变？</p>
+<h2 id="taste">小结一｜科研品味可以从一次预测开始练<a class="headerlink" href="#taste" title="Permanent link">&para;</a></h2>
+<details>
+<summary>读完精讲一，核对终点差距和评分变化</summary>
+<p>Si 等人把人类和模型提出的研究想法交给研究者执行，66 人入组，43 人完成。下面只看完成项目的专家盲评。看他们的 <a href="https://arxiv.org/html/2506.20803v1#S4">Table 4 和 Table 5</a>，只跟踪一个指标就能看出两道不同的问题。</p>
+<table>
+<thead>
+<tr>
+<th>综合评分，按想法汇总</th>
+<th style="text-align: right;">提案阶段</th>
+<th style="text-align: right;">执行后</th>
+<th style="text-align: right;">后减前</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人类提出</td>
+<td style="text-align: right;">4.596</td>
+<td style="text-align: right;">3.968</td>
+<td style="text-align: right;">−0.628</td>
+</tr>
+<tr>
+<td>模型提出</td>
+<td style="text-align: right;">5.382</td>
+<td style="text-align: right;">3.406</td>
+<td style="text-align: right;">−1.976</td>
+</tr>
+</tbody>
+</table>
+<p><strong>做完以后谁更好？</strong> 在这批项目里，人类组均值较高。按想法比较，校正后 <em>p</em> = 0.175，数据还不足以断言两组最终水平有差异。也不能据此宣称两组等效。</p>
+<p><strong>哪组的预期落空更多？</strong> 两组平均变化相差 1.348 分，校正后 <em>p</em> = 0.004。这批模型想法在提案阶段得到的评价，执行后回落得更多。提案分来自先前研究，成稿另请专家评价，连“有效性”也从预期变成了实测。前后材料和评价条件不同，分数变化不能直接解释成想法本身变差。两组都由人执行，这项研究也没有比较两套自动科研系统。</p>
+</details>
+<p>把它用到选题时，可以练习一件小事。下次看到一个让你兴奋的提案，在读完摘要时停一下，写下<strong>你预测它会在哪一步遇到什么困难，出现什么现象会让你改判</strong>。再去读实验和附录。把预测和实际困难放在一起，慢慢就会知道自己常高估什么。</p>
+<p>回到甲的提案。若你怀疑它只是挑中了适合开发样本的提示，就先冻结最高分版本和原基线，在没参与选择的输入上同预算比较。如果优势保留，你该修正怀疑；如果消失，就要缩小结论的适用范围。缺少未用输入时，可以先承认“我只知道它在这批样本上表现好”。</p>
+<p><strong>接着读 <a href="../paper-02-skill-formation/">精讲二 · AI 帮你完成任务，你学会了吗？</a></strong> 想一想，如果预测、排错和解释都交给 AI，下一次你靠什么认出同一种错误？</p>
+<h2 id="learning">小结二｜把一次排错变成下一次独立判断<a class="headerlink" href="#learning" title="Permanent link">&para;</a></h2>
+<details>
+<summary>读完精讲二，核对分组方式和测量范围</summary>
+<p>Shen 和 Tamkin 让开发者学习陌生的 Python 异步库。随机分组后，可以用 AI 的一组在后续独立测验中平均低 4.15 分，满分 27 分。完成时间的组间差异没有达到统计显著。但在 35 分钟内，第二题有 26 名 AI 组成员完成，对照组只有 22 人完成，两组各 26 人。<a href="https://arxiv.org/html/2601.20245v3#S5">论文 v3，图 6 与 §5.2.2</a></p>
+<p>这里有两个容易跳过的台阶。研究者随机分配了能否使用助手，没随机分配谁追问原理、谁照抄答案。图 11 中的交互类型可以启发练习，不能保证某种提示方式一定有效。测验又离刚学过的编程任务很近，博士生几年后能否独立判断选题，仍是开放问题。</p>
+</details>
+<p>你可以给自己安排一次小检验。例如，AI 刚帮你找到了评价脚本把缺失值当作零的问题。另取一组记录，先不看 AI 输出，判断哪一行会改变结论，手算一次，再打开程序核对。若你只记住了原来出错的行号，就把缺失值换成重复计数，看看还能不能说清楚分母。一次做对只能说明这一次能独立处理；隔一段时间换材料再试，才有机会观察保留和迁移。</p>
+<h2 id="framework">从选题到发表，哪些决定需要你解释？<a class="headerlink" href="#framework" title="Permanent link">&para;</a></h2>
+<p>两篇论文之间有一段距离。第一篇跟踪想法如何经受执行，第二篇跟踪人在完成任务后学会了什么。<strong>执行中的困难，会不会正是练习判断的机会？</strong> 这是我们从两篇论文提出的教学问题。下面用开场的两份提案试一试。</p>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>在组会上可以问什么</th>
+<th>一项能改变决定的检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提出问题</td>
+<td>甲要提高总分，乙要减少无依据断言。哪一种错误对使用者代价最大？</td>
+<td>找一条真实失败样本，说清它影响了谁的哪项决定。</td>
+</tr>
+<tr>
+<td>科研品味</td>
+<td>乙发现的是普遍现象，还是碰巧选中了难题？</td>
+<td>保持问题相同，只改变来源是否可用，先预测两种解释各自期待的结果。</td>
+</tr>
+<tr>
+<td>判断证据</td>
+<td>甲报出的最高分来自多少次尝试？</td>
+<td>查选择日志、数据划分和失败记录，区分搜索成绩与独立评价。</td>
+</tr>
+<tr>
+<td>组织 AI 工作流</td>
+<td>谁能看见保留集？谁决定何时停止？</td>
+<td>让 Agent 搜索开发样本，冻结候选后由独立步骤评价，保留版本和总成本。</td>
+</tr>
+<tr>
+<td>持续成长</td>
+<td>如果换一组记录，你还能发现同类漏洞吗？</td>
+<td>在看模型意见前标出风险行，核对后解释分歧，留下下一次要检查的条件。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>下一次可以怎样分工？</strong> 让 AI 并行生成相互竞争的解释、寻找反例、把每次失败整理成可查的记录。自己先写下最相信的解释和会让它出局的观察，再挑一条最意外的反例亲手核实。这样你既扩大了搜索范围，也能发现自己的预测错在何处。</p>
+<p>现在再分配预算。若目标是部署前判断能否可靠降低无依据断言，乙的配对检查可能更值得先做。若甲已经冻结方案，只差一次新输入复测才能决定是否替换高成本基线，甲也有充分理由。决定你的选择的是<strong>哪项观察最可能改变接下来的行动</strong>。若两项结果都不会改变决定，先别急着花掉预算。</p>
+<h3 id="writing">同一项结果，如何写给不同读者？<a class="headerlink" href="#writing" title="Permanent link">&para;</a></h3>
+<p>沿着乙的提案往下做一次写作练习。以下数据为教学构造。取同样的 50 道题，每题各测两次，一次提供来源，一次隐去来源。比较旧流程与新增的 AI 核查步骤，按预先约定的规则逐条检查无依据断言。</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th style="text-align: right;">旧流程出现无依据断言的回答</th>
+<th style="text-align: right;">新流程出现无依据断言的回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提供来源</td>
+<td style="text-align: right;">8 / 50</td>
+<td style="text-align: right;">2 / 50</td>
+</tr>
+<tr>
+<td>隐去来源</td>
+<td style="text-align: right;">12 / 50</td>
+<td style="text-align: right;">18 / 50</td>
+</tr>
+</tbody>
+</table>
+<p>组员建议用“新流程减少了 75% 的问题回答”作标题。另一位说“合起来没改善，不值得报告”。如果明天要向准备部署这个系统的同学介绍结果，你打算展示哪张图，标题怎么写？</p>
+<details>
+<summary>先写一句你愿意署名的话，再看一种修改方法</summary>
+<p><strong>标题</strong>可以写成“加上核查步骤后，有来源时少了 6 个无依据回答，缺来源时多了 6 个”。画两对并列的柱子，保留分母。75% 只描述第一行的相对降幅。两种条件各占一半时，总数都为 20。实际使用中哪种条件更常见，会影响采用决定。</p>
+<p><strong>回应审稿人</strong>时，若对方质疑“是不是核查步骤让模型在缺少依据时更敢猜”，可以这样回答：“这两行计数不能说明机制。我们已在摘要中分条件报告结果，接下来会对照同一题的回答，检查哪些错误是新出现的，哪些被纠正了。”同一题反复使用，分析不确定性时也要保留配对关系。</p>
+<p><strong>给合作者的核验说明</strong>要指出两次运行的配置、逐题判定和分歧记录。若 AI 参与判定，写明它能看到哪些来源、哪些判定由人复查。对外传播时同时展示失败条件，可以帮助别人决定是否在自己的环境里试用。</p>
+</details>
+<h2 id="practice">回到自己的项目｜留下一个能被追问的决定<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<p>打开原有报告或实验笔记，选一句影响你是否继续投入的结论。先独立提出最有力的相反解释。以后有机会，可以请同学或 AI 在可分享的材料上再找一个你漏掉的解释。</p>
+<ol>
+<li><strong>找到记录。</strong> 从这句话退回一条样本、一行日志、一条推导或一段原文。你当初为何选这个比较对象？这条证据支持到哪里？</li>
+<li><strong>换一个条件。</strong> 输入换一类、预算减半、撤掉某条假设，任选一个真正会影响判断的变化。先预测结果，再查已有材料。没有做过就写“待验证”，把预测和实测分开。</li>
+<li><strong>处理质疑。</strong> 写下你会维持、修改还是暂缓原决定。指出促使你这样做的证据，以及自己下次想独立完成的那一步。</li>
+</ol>
+<p>例如，做理论研究的同学可以拿掉证明中的独立性假设，指出哪一行分解先失去依据。找不到修补办法时，保留原假设下的命题，暂缓推广。这和实验项目里暂缓宣称跨数据集有效，是同一种对结论范围的判断。</p>
+<h2 id="closing">带着什么离开这门课？<a class="headerlink" href="#closing" title="Permanent link">&para;</a></h2>
+<p>从最初问“这个问题值得做吗”，到查来源、读论文、立假设、定基线，再到让 Agent 运行、排错和改进，你接连作了许多决定。下一次介绍自己的工作，试着挑一个你<strong>改变过主意</strong>的时刻来讲。原来相信什么？看到哪条记录之后改了？若一直维持原判断，哪次反驳最有可能推翻它，你又如何核查？</p>
+<p>几年以后，你可能换过几套工具，也可能早已忘记这两篇论文里的数字。希望你还愿意在一张漂亮的图前多停一会儿，想起那个没有画出来的失败样本，打开它，看一看自己究竟学到了什么。</p>
+<p>按项目需要继续读：<a href="../../lesson-14/handout/#writeback">把结果写成论证</a> · <a href="../../lesson-15/handout/#response">回应审稿意见</a> · <a href="../../lesson-16/handout/#changed-condition">改变条件再判断</a>。最终项目要求见<a href="../../../course/assignments/">课程阶段交付 · Checkpoint 4</a>。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
