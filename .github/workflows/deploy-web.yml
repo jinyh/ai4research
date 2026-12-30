@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           # Snapshot on codex/student-site; update only after publication checks.
-          ref: ea8bbe90a3bf6152b51ad8f7698fdfc2785dce69
+          ref: e5f5e0904eba96c053ffd683fa5a883122a30cb7
           path: student-site
           persist-credentials: false
       - name: Verify publication boundary
