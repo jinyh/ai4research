@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="574" viewBox="0 0 1040 574" role="img" aria-labelledby="title desc">
+<title id="title">终点差和变化差，用的是哪两段距离？</title><desc id="desc">终点差为执行后人类组与模型组的综合分之差。变化差是两组从提案到执行的降幅之差。</desc>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect x="0" y="0" width="1040" height="574" rx="16" fill="#FAFBFC"/>
+<rect x="34" y="29" width="7" height="34" rx="2" fill="#8A2638"/>
+<text x="57" y="56" font-size="32" font-weight="700" fill="#182C40" text-anchor="start">终点差和变化差，用的是哪两段距离？</text>
+<rect x="34" y="92" width="475" height="406" rx="10" fill="#F1F5F8"/>
+<text x="54" y="138" font-size="26" font-weight="700" fill="#182C40" text-anchor="start">执行后，人类组高多少？</text>
+<text x="54" y="178" font-size="23" font-weight="500" fill="#4D6376" text-anchor="start">综合分均值</text>
+<text x="54" y="238" font-size="23" font-weight="700" fill="#006B66" text-anchor="start">人类</text>
+<rect x="122" y="212" width="257.01818181818174" height="34" rx="3" fill="#006B66"/>
+<text x="389.01818181818174" y="238" font-size="23" font-weight="700" fill="#182C40" text-anchor="start">3.968</text>
+<text x="54" y="316" font-size="23" font-weight="700" fill="#8A2638" text-anchor="start">模型</text>
+<rect x="122" y="290" width="220.61590909090907" height="34" rx="3" fill="#8A2638"/>
+<text x="352.6159090909091" y="316" font-size="23" font-weight="700" fill="#182C40" text-anchor="start">3.406</text>
+<path d="M56 363h431" fill="none" stroke="#DAE3E8" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="55" y="409" font-size="29" font-weight="700" fill="#182C40" text-anchor="start">相差 0.562 分</text>
+<text x="55" y="459" font-size="24" font-weight="500" fill="#4D6376" text-anchor="start">校正后 p = 0.175</text>
+<rect x="529" y="92" width="475" height="406" rx="10" fill="#F1F5F8"/>
+<text x="549" y="138" font-size="26" font-weight="700" fill="#182C40" text-anchor="start">模型组多下降了多少？</text>
+<text x="549" y="178" font-size="23" font-weight="500" fill="#4D6376" text-anchor="start">提案分减去执行分</text>
+<text x="549" y="238" font-size="23" font-weight="700" fill="#006B66" text-anchor="start">人类</text>
+<rect x="617" y="212" width="81.35454545454544" height="34" rx="3" fill="#006B66"/>
+<text x="708.3545454545455" y="238" font-size="23" font-weight="700" fill="#182C40" text-anchor="start">0.628</text>
+<text x="549" y="316" font-size="23" font-weight="700" fill="#8A2638" text-anchor="start">模型</text>
+<rect x="617" y="290" width="255.98181818181814" height="34" rx="3" fill="#8A2638"/>
+<text x="882.9818181818182" y="316" font-size="23" font-weight="700" fill="#182C40" text-anchor="start">1.976</text>
+<path d="M551 363h431" fill="none" stroke="#DAE3E8" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="550" y="409" font-size="29" font-weight="700" fill="#182C40" text-anchor="start">相差 1.348 分</text>
+<text x="550" y="459" font-size="24" font-weight="500" fill="#4D6376" text-anchor="start">校正后 p = 0.004</text>
+<path d="M36 514H1004" fill="none" stroke="#DAE3E8" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="552" font-size="21" font-weight="500" fill="#4D6376" text-anchor="start">Si 等，表 4、5　·　两图均从零起算，横轴尺度不同。仅在每幅图内比较条长。</text>
+</g></svg>

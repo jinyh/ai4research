@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500" role="img" aria-labelledby="title desc">
 <title id="title">同一批想法，两个阶段的总体评分</title>
 <desc id="desc">人类提出的十九项想法均分从4.596降至3.968，AI提出的二十四项从5.382降至3.406。按想法等权。纵轴为三到六分。</desc>
 <rect width="920" height="500" rx="16" fill="#f7fafc"/>

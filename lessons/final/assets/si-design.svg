@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="574" viewBox="0 0 1040 574" role="img" aria-labelledby="title desc">
+<title id="title">43 个项目如何产生 181 份评审意见？</title><desc id="desc">执行者在偏好的主题内随机获得一项匿名提案。完成项目按想法来源分为两组，每项获四到五份评审。</desc>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect x="0" y="0" width="1040" height="574" rx="16" fill="#FAFBFC"/>
+<rect x="34" y="29" width="7" height="34" rx="2" fill="#8A2638"/>
+<text x="57" y="56" font-size="32" font-weight="700" fill="#182C40" text-anchor="start">43 个项目如何产生 181 份评审意见？</text>
+<text x="150" y="121" font-size="24" font-weight="700" fill="#4D6376" text-anchor="middle">招募执行者</text>
+<text x="486" y="121" font-size="24" font-weight="700" fill="#4D6376" text-anchor="middle">完成的项目</text>
+<text x="849" y="121" font-size="24" font-weight="700" fill="#4D6376" text-anchor="middle">盲审意见</text>
+<rect x="34" y="174" width="232" height="128" rx="10" fill="#F1F5F8"/>
+<text x="150.0" y="233.0" font-size="27" font-weight="700" fill="#182C40" text-anchor="middle">66 人入组</text>
+<text x="150.0" y="270.0" font-size="22" font-weight="500" fill="#182C40" text-anchor="middle">主题内随机分配</text>
+<path d="M266 238H306V195M306 238V352" fill="none" stroke="#4D6376" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M306 195H350m-10 -8 10 8 -10 8" fill="none" stroke="#4D6376" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M306 352H350m-10 -8 10 8 -10 8" fill="none" stroke="#4D6376" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="360" y="138" width="252" height="114" rx="10" fill="#E6F5F1"/>
+<text x="486.0" y="190.0" font-size="27" font-weight="700" fill="#006B66" text-anchor="middle">人类提案</text>
+<text x="486.0" y="227.0" font-size="22" font-weight="500" fill="#182C40" text-anchor="middle">19 个项目</text>
+<path d="M625 195H699m-10 -8 10 8 -10 8" fill="none" stroke="#4D6376" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="714" y="138" width="277" height="114" rx="10" fill="#E6F5F1"/>
+<rect x="737" y="171" width="10" height="48" rx="2" fill="#006B66"/>
+<rect x="753" y="171" width="10" height="48" rx="2" fill="#006B66"/>
+<rect x="769" y="171" width="10" height="48" rx="2" fill="#006B66"/>
+<rect x="785" y="171" width="10" height="48" rx="2" fill="#006B66"/>
+<rect x="801" y="171" width="10" height="48" rx="2" fill="#FFFFFF"/>
+<text x="836" y="206" font-size="31" font-weight="700" fill="#006B66" text-anchor="start">85 份</text>
+<rect x="360" y="295" width="252" height="114" rx="10" fill="#FBEDEF"/>
+<text x="486.0" y="347.0" font-size="27" font-weight="700" fill="#8A2638" text-anchor="middle">模型提案</text>
+<text x="486.0" y="384.0" font-size="22" font-weight="500" fill="#182C40" text-anchor="middle">24 个项目</text>
+<path d="M625 352H699m-10 -8 10 8 -10 8" fill="none" stroke="#4D6376" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="714" y="295" width="277" height="114" rx="10" fill="#FBEDEF"/>
+<rect x="737" y="328" width="10" height="48" rx="2" fill="#8A2638"/>
+<rect x="753" y="328" width="10" height="48" rx="2" fill="#8A2638"/>
+<rect x="769" y="328" width="10" height="48" rx="2" fill="#8A2638"/>
+<rect x="785" y="328" width="10" height="48" rx="2" fill="#8A2638"/>
+<rect x="801" y="328" width="10" height="48" rx="2" fill="#FFFFFF"/>
+<text x="836" y="363" font-size="31" font-weight="700" fill="#8A2638" text-anchor="start">96 份</text>
+<path d="M150 302V341" fill="none" stroke="#4D6376" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="375" font-size="23" font-weight="500" fill="#4D6376" text-anchor="middle">23 人未完成</text>
+<rect x="35" y="437" width="970" height="58" rx="10" fill="#182C40"/>
+<text x="520" y="475" font-size="24" font-weight="600" fill="#FFFFFF" text-anchor="middle">两组都由人执行　·　58 名评审参与，每个项目收到 4–5 份意见</text>
+<path d="M36 514H1004" fill="none" stroke="#DAE3E8" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="552" font-size="21" font-weight="500" fill="#4D6376" text-anchor="start">Si 等，arXiv v1，§§2–3、表 2–4　·　按完成项目计数，不从评审条数反推项目数。</text>
+</g></svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="510" viewBox="0 0 1040 510" role="img" aria-labelledby="title desc">
+<title id="title">最后一笔算力，你会投给哪项研究？</title><desc id="desc">甲从多轮提示中选优，乙比较同题在有无来源时的表现。先说需要补看的证据。</desc>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect x="0" y="0" width="1040" height="510" rx="16" fill="#FAFBFC"/>
+<rect x="34" y="29" width="7" height="34" rx="2" fill="#8A2638"/>
+<text x="57" y="56" font-size="32" font-weight="700" fill="#182C40" text-anchor="start">最后一笔算力，你会投给哪项研究？</text>
+<rect x="36" y="90" width="472" height="330" rx="10" fill="#E6F5F1"/>
+<text x="62" y="137" font-size="29" font-weight="700" fill="#006B66" text-anchor="start">甲　追踪最高分</text>
+<text x="62" y="176" font-size="23" font-weight="500" fill="#182C40" text-anchor="start">同一批样本上反复修改提示</text>
+<rect x="532" y="90" width="472" height="330" rx="10" fill="#FBEDEF"/>
+<text x="558" y="137" font-size="29" font-weight="700" fill="#8A2638" text-anchor="start">乙　追踪错误</text>
+<text x="558" y="176" font-size="23" font-weight="500" fill="#182C40" text-anchor="start">同一问题，改变来源条件</text>
+<rect x="63" y="211" width="98" height="34" rx="6" fill="#FFFFFF"/>
+<text x="112" y="236" font-size="21" font-weight="500" fill="#182C40" text-anchor="middle">候选 1</text>
+<path d="M162 228H210L253 295" fill="none" stroke="#006B66" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="63" y="256" width="98" height="34" rx="6" fill="#FFFFFF"/>
+<text x="112" y="281" font-size="21" font-weight="500" fill="#182C40" text-anchor="middle">候选 2</text>
+<path d="M162 273H210L253 295" fill="none" stroke="#006B66" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="63" y="301" width="98" height="34" rx="6" fill="#FFFFFF"/>
+<text x="112" y="326" font-size="21" font-weight="500" fill="#182C40" text-anchor="middle">候选 3</text>
+<path d="M162 318H210L253 295" fill="none" stroke="#006B66" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="63" y="346" width="98" height="34" rx="6" fill="#FFFFFF"/>
+<text x="112" y="371" font-size="21" font-weight="500" fill="#182C40" text-anchor="middle">候选 4</text>
+<path d="M162 363H210L253 295" fill="none" stroke="#006B66" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M253 295H292m-10 -8 10 8 -10 8" fill="none" stroke="#006B66" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="305" y="249" width="173" height="92" rx="10" fill="#FFFFFF"/>
+<text x="391" y="287" font-size="26" font-weight="700" fill="#006B66" text-anchor="middle">同批选优</text>
+<text x="391" y="321" font-size="22" font-weight="500" fill="#182C40" text-anchor="middle">保留一版</text>
+<rect x="557" y="250" width="106" height="90" rx="10" fill="#FFFFFF"/>
+<text x="610" y="304" font-size="24" font-weight="700" fill="#182C40" text-anchor="middle">同一题</text>
+<path d="M663 295H690V248" fill="none" stroke="#8A2638" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M690 248H744m-10 -8 10 8 -10 8" fill="none" stroke="#8A2638" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="756" y="212" width="218" height="72" rx="10" fill="#FFFFFF"/>
+<text x="865" y="257" font-size="25" font-weight="700" fill="#8A2638" text-anchor="middle">提供来源</text>
+<path d="M663 295H690V350" fill="none" stroke="#8A2638" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M690 350H744m-10 -8 10 8 -10 8" fill="none" stroke="#8A2638" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="756" y="314" width="218" height="72" rx="10" fill="#FFFFFF"/>
+<text x="865" y="359" font-size="25" font-weight="700" fill="#8A2638" text-anchor="middle">隐去来源</text>
+<path d="M36 450H1004" fill="none" stroke="#DAE3E8" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="488" font-size="21" font-weight="500" fill="#4D6376" text-anchor="start">教学情境　·　先提出一个会让你改变选择的观察，再决定要不要花掉预算。</text>
+</g></svg>

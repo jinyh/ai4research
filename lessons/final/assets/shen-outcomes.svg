@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="639" viewBox="0 0 1040 639" role="img" aria-labelledby="title desc">
+<title id="title">任务做完了，独立测验表现如何？</title><desc id="desc">AI 组在限时内全部完成第二题，对照组完成二十二人。两组平均用时差异不显著，AI 组即时测验均分低四点一五分。</desc>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect x="0" y="0" width="1040" height="639" rx="16" fill="#FAFBFC"/>
+<rect x="34" y="29" width="7" height="34" rx="2" fill="#8A2638"/>
+<text x="57" y="56" font-size="32" font-weight="700" fill="#182C40" text-anchor="start">任务做完了，独立测验表现如何？</text>
+<rect x="34" y="105" width="972" height="135" rx="10" fill="#F1F5F8"/>
+<text x="53" y="157" font-size="24" font-weight="700" fill="#182C40" text-anchor="start">限时完成第二题</text>
+<text x="53" y="199" font-size="21" font-weight="500" fill="#4D6376" text-anchor="start">人数</text>
+<text x="265" y="153" font-size="22" font-weight="700" fill="#006B66" text-anchor="start">AI 组</text>
+<rect x="352" y="128" width="355" height="30" rx="4" fill="#DAE3E8"/>
+<rect x="352" y="128" width="355.0" height="30" rx="4" fill="#006B66"/>
+<text x="718" y="152" font-size="22" font-weight="700" fill="#182C40" text-anchor="start">26 / 26</text>
+<text x="265" y="204" font-size="22" font-weight="700" fill="#4D6376" text-anchor="start">对照组</text>
+<rect x="352" y="179" width="355" height="30" rx="4" fill="#DAE3E8"/>
+<rect x="352" y="179" width="300.38461538461536" height="30" rx="4" fill="#4D6376"/>
+<text x="718" y="203" font-size="22" font-weight="700" fill="#182C40" text-anchor="start">22 / 26</text>
+<text x="916" y="181" font-size="22" font-weight="600" fill="#182C40" text-anchor="middle">35 分钟上限</text>
+<rect x="34" y="256" width="972" height="135" rx="10" fill="#FFFFFF"/>
+<text x="53" y="308" font-size="24" font-weight="700" fill="#182C40" text-anchor="start">平均用时</text>
+<text x="53" y="350" font-size="21" font-weight="500" fill="#4D6376" text-anchor="start">分钟</text>
+<text x="265" y="304" font-size="22" font-weight="700" fill="#006B66" text-anchor="start">AI 组</text>
+<rect x="352" y="279" width="355" height="30" rx="4" fill="#DAE3E8"/>
+<rect x="352" y="279" width="233.28571428571428" height="30" rx="4" fill="#006B66"/>
+<text x="718" y="303" font-size="22" font-weight="700" fill="#182C40" text-anchor="start">约 23</text>
+<text x="265" y="355" font-size="22" font-weight="700" fill="#4D6376" text-anchor="start">对照组</text>
+<rect x="352" y="330" width="355" height="30" rx="4" fill="#DAE3E8"/>
+<rect x="352" y="330" width="253.57142857142858" height="30" rx="4" fill="#4D6376"/>
+<text x="718" y="354" font-size="22" font-weight="700" fill="#182C40" text-anchor="start">约 25</text>
+<text x="916" y="332" font-size="22" font-weight="600" fill="#182C40" text-anchor="middle">p = 0.391</text>
+<rect x="34" y="407" width="972" height="135" rx="10" fill="#F1F5F8"/>
+<text x="53" y="459" font-size="24" font-weight="700" fill="#182C40" text-anchor="start">即时测验</text>
+<text x="53" y="501" font-size="21" font-weight="500" fill="#4D6376" text-anchor="start">得分率</text>
+<text x="265" y="455" font-size="22" font-weight="700" fill="#006B66" text-anchor="start">AI 组</text>
+<rect x="352" y="430" width="355" height="30" rx="4" fill="#DAE3E8"/>
+<rect x="352" y="430" width="177.5" height="30" rx="4" fill="#006B66"/>
+<text x="718" y="454" font-size="22" font-weight="700" fill="#182C40" text-anchor="start">约 50%</text>
+<text x="265" y="506" font-size="22" font-weight="700" fill="#4D6376" text-anchor="start">对照组</text>
+<rect x="352" y="481" width="355" height="30" rx="4" fill="#DAE3E8"/>
+<rect x="352" y="481" width="230.75" height="30" rx="4" fill="#4D6376"/>
+<text x="718" y="505" font-size="22" font-weight="700" fill="#182C40" text-anchor="start">约 65%</text>
+<text x="916" y="483" font-size="22" font-weight="600" fill="#182C40" text-anchor="middle">p = 0.010</text>
+<path d="M36 579H1004" fill="none" stroke="#DAE3E8" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="617" font-size="21" font-weight="500" fill="#4D6376" text-anchor="start">Shen 与 Tamkin，v3，图 6、§5.2.2　·　均值按图估读，正文报告测验均分相差 4.15 / 27 分。</text>
+</g></svg>

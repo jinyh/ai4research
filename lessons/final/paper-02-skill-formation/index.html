@@ -1365,6 +1365,8 @@
 <h2 id="design">1　把交付和理解分开测<a class="headerlink" href="#design" title="Permanent link">&para;</a></h2>
 <p>作者选了 Python 异步编程库 <strong>Trio</strong>。入组者自报有一年以上 Python 经验，也用过 AI 编程助手，但自报从未用过 Trio。这样既能让他们很快动手，又能考查刚接触的概念。比如，要在后台任务运行时每秒打印计时，计时器和后台任务就得有机会交替推进。只会照着示例调用函数，未必能预测程序会在哪一步等待。</p>
 <p><a href="https://arxiv.org/html/2601.20245v3#S4">§4 与 Figure 4</a> 把实验拆成三步。研究者随机分配辅助条件，主实验最终分析 52 人，每组 26 人。</p>
+<p><a href="../assets/shen-design.svg"><img alt="学习时随机分配助手使用权，测验时两组独立答题" src="../assets/shen-design.svg" /></a></p>
+<p>根据 <a href="https://arxiv.org/html/2601.20245v3#S4">§§4–5</a> 绘制。点图可放大。顺着两条路径，找出参与者可以使用的工具在哪一步发生了变化。</p>
 <table>
 <thead>
 <tr>
@@ -1394,6 +1396,8 @@
 <p><strong>先判断。</strong> 假如 AI 组的程序一次就跑通，能否预测他们在排错题上的表现？如果你想知道一个月后的独立能力，还要安排什么测试？</p>
 <h2 id="results">2　读 Figure 6，两个指标分别说了什么？<a class="headerlink" href="#results" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/html/2601.20245v3#S5.F6">Figure 6 与 §5.2.2</a> 的左、中两幅图分别比较用时和成绩。从图上估读，AI 组和对照组的平均用时约为 23 和 25 分钟，测验得分率约为 50% 和 65%。误差线为 95% 置信区间。读图估值只帮助判断量级，精确分差采用正文报告。</p>
+<p><a href="../assets/shen-outcomes.svg"><img alt="第二题限时完成 26 人与 22 人，AI 组平均用时略短，独立测验均分较低" src="../assets/shen-outcomes.svg" /></a></p>
+<p>根据 <a href="https://arxiv.org/html/2601.20245v3#S5.F6">Figure 6 与 §5.2.2</a> 的公开数值绘制。每行单独比较，灰底全长依次表示 26 人、35 分钟和 100%。第一行只列实际人数。</p>
 <ul>
 <li><strong>任务耗时</strong>：AI 组平均用时略短，差异没有达到统计显著。35 分钟到时，对照组仍有 4/26 人没完成第二题，AI 组 26 人都完成了。限时内是否做完和实际需要多久是两个问题，未完成者还需要多久无法从这次计时读出。若要声称两种方式耗时等效，还得说明多大的时间差可以忽略，并检验数据能否排除更大的差异。</li>
 <li><strong>即时测验</strong>：AI 组平均低 4.15 分（满分 27 分，Cohen’s <em>d</em> 的大小为 0.738，<em>p</em> = 0.01）。把分数换到百分制，4.15 ÷ 27 × 100 ≈ <strong>15.4 个百分点</strong>。这个分母是满分，不能据此说个人能力下降了 15.4%。</li>
@@ -1401,7 +1405,7 @@
 <p>这里比较的是两组人学完之后的平均表现。没有人先学会 Trio，再被测出忘掉了多少。把这一结果解释为“已有技能退化”，就把新技能的获得和旧技能的保持混在了一起。</p>
 <h2 id="patterns">3　读 Figure 11，同样用了 AI，过程有何不同？<a class="headerlink" href="#patterns" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/html/2601.20245v3#S6">§6</a> 开始换了研究方法。作者回看 51 人的录屏，标注提问、运行、报错和编辑等行为，再按提问内容、频率与活跃时间等特征归类。下面只看 AI 组，先比较“全程代写”和“先生成再追问”两行。</p>
-<p><img alt="六种交互模式的平均测验得分率和完成时间，按模式列出人数" src="../assets/shen-patterns.svg" /></p>
+<p><a href="../assets/shen-patterns.svg"><img alt="六种交互模式的平均测验得分率和完成时间，按模式列出人数" src="../assets/shen-patterns.svg" /></a></p>
 <p>图源数据为 <a href="https://arxiv.org/pdf/2601.20245v3#page=13">Figure 11，PDF 第 13 页</a> 与 §6 各类人数。课程按公开数值独立制图。AI 组 26 人中，一人缺录屏，一人前后任务做法不同，未明确归类。六行共 24 人。</p>
 <p><strong>“先生成再追问”的两人均分约为 86%，高于整个对照组的约 65%。为什么不能据此建议所有人都改用这种方式？</strong></p>
 <details>

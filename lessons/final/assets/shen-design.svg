@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="548" viewBox="0 0 1040 548" role="img" aria-labelledby="title desc">
+<title id="title">随机分配的是哪一步？</title><desc id="desc">热身时都不用助手，学习期间只有一组可以使用聊天助手。最后两组独立测验，分析样本各二十六人。</desc>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect x="0" y="0" width="1040" height="548" rx="16" fill="#FAFBFC"/>
+<rect x="34" y="29" width="7" height="34" rx="2" fill="#8A2638"/>
+<text x="57" y="56" font-size="32" font-weight="700" fill="#182C40" text-anchor="start">随机分配的是哪一步？</text>
+<text x="140" y="121" font-size="24" font-weight="700" fill="#4D6376" text-anchor="middle">共同热身</text>
+<text x="514" y="121" font-size="24" font-weight="700" fill="#4D6376" text-anchor="middle">学习 Trio　·　限时 35 分钟</text>
+<text x="890" y="121" font-size="24" font-weight="700" fill="#4D6376" text-anchor="middle">独立测验</text>
+<rect x="34" y="214" width="213" height="125" rx="10" fill="#F1F5F8"/>
+<text x="140.5" y="271.5" font-size="27" font-weight="700" fill="#182C40" text-anchor="middle">不用 AI</text>
+<text x="140.5" y="308.5" font-size="22" font-weight="500" fill="#182C40" text-anchor="middle">练习字符串操作</text>
+<path d="M247 277H275V198M275 277V356" fill="none" stroke="#4D6376" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M275 198H307m-10 -8 10 8 -10 8" fill="none" stroke="#4D6376" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M275 356H307m-10 -8 10 8 -10 8" fill="none" stroke="#4D6376" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="319" y="142" width="388" height="112" rx="10" fill="#E6F5F1"/>
+<text x="513.0" y="193.0" font-size="27" font-weight="700" fill="#006B66" text-anchor="middle">AI 组　26 人</text>
+<text x="513.0" y="230.0" font-size="22" font-weight="500" fill="#182C40" text-anchor="middle">说明、网页和 GPT-4o 助手</text>
+<path d="M707 198H743V277" fill="none" stroke="#4D6376" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="319" y="300" width="388" height="112" rx="10" fill="#F1F5F8"/>
+<text x="513.0" y="351.0" font-size="27" font-weight="700" fill="#182C40" text-anchor="middle">对照组　26 人</text>
+<text x="513.0" y="388.0" font-size="22" font-weight="500" fill="#182C40" text-anchor="middle">说明和网页</text>
+<path d="M707 356H743V277" fill="none" stroke="#4D6376" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M743 277H775m-10 -8 10 8 -10 8" fill="none" stroke="#4D6376" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="786" y="214" width="220" height="125" rx="10" fill="#F1F5F8"/>
+<text x="896.0" y="271.5" font-size="27" font-weight="700" fill="#182C40" text-anchor="middle">14 题 · 27 分</text>
+<text x="896.0" y="308.5" font-size="22" font-weight="500" fill="#182C40" text-anchor="middle">概念、读码、排错</text>
+<rect x="34" y="427" width="972" height="46" rx="10" fill="#182C40"/>
+<text x="520" y="458" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle">两组做相同的编程任务，随后在没有助手的条件下答题。</text>
+<path d="M36 488H1004" fill="none" stroke="#DAE3E8" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="526" font-size="21" font-weight="500" fill="#4D6376" text-anchor="start">Shen 与 Tamkin，v3，§§4–5　·　图中人数为主分析样本，53 人完成，排除 1 人。</text>
+</g></svg>

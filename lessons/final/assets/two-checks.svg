@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="535" viewBox="0 0 1040 535" role="img" aria-labelledby="title desc">
+<title id="title">同一次研究，留下两种可以检验的证据</title><desc id="desc">同时追踪研究结论和个人成长。用新样本检查结论，用未见过的错误检查独立判断。</desc>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect x="0" y="0" width="1040" height="535" rx="16" fill="#FAFBFC"/>
+<rect x="34" y="29" width="7" height="34" rx="2" fill="#8A2638"/>
+<text x="57" y="56" font-size="32" font-weight="700" fill="#182C40" text-anchor="start">同一次研究，留下两种可以检验的证据</text>
+<text x="310" y="120" font-size="25" font-weight="700" fill="#4D6376" text-anchor="middle">提出预测</text>
+<text x="592" y="120" font-size="25" font-weight="700" fill="#4D6376" text-anchor="middle">动手检查</text>
+<text x="874" y="120" font-size="25" font-weight="700" fill="#4D6376" text-anchor="middle">留下依据</text>
+<rect x="34" y="145" width="133" height="138" rx="10" fill="#006B66"/>
+<text x="100" y="222" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="middle">研究结论</text>
+<rect x="190" y="145" width="240" height="138" rx="10" fill="#E6F5F1"/>
+<text x="310.0" y="209.0" font-size="27" font-weight="700" fill="#006B66" text-anchor="middle">换一批输入</text>
+<text x="310.0" y="246.0" font-size="22" font-weight="500" fill="#182C40" text-anchor="middle">优势还能保留吗？</text>
+<path d="M435 214H465m-10 -8 10 8 -10 8" fill="none" stroke="#006B66" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="472" y="145" width="240" height="138" rx="10" fill="#E6F5F1"/>
+<text x="592.0" y="209.0" font-size="27" font-weight="700" fill="#006B66" text-anchor="middle">冻结提示</text>
+<text x="592.0" y="246.0" font-size="22" font-weight="500" fill="#182C40" text-anchor="middle">在新样本上比较</text>
+<path d="M717 214H747m-10 -8 10 8 -10 8" fill="none" stroke="#006B66" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="754" y="145" width="240" height="138" rx="10" fill="#E6F5F1"/>
+<text x="874.0" y="209.0" font-size="27" font-weight="700" fill="#006B66" text-anchor="middle">对照记录</text>
+<text x="874.0" y="246.0" font-size="22" font-weight="500" fill="#182C40" text-anchor="middle">说明适用范围</text>
+<rect x="34" y="308" width="133" height="138" rx="10" fill="#8A2638"/>
+<text x="100" y="385" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="middle">个人能力</text>
+<rect x="190" y="308" width="240" height="138" rx="10" fill="#FBEDEF"/>
+<text x="310.0" y="372.0" font-size="27" font-weight="700" fill="#8A2638" text-anchor="middle">换一个错误</text>
+<text x="310.0" y="409.0" font-size="22" font-weight="500" fill="#182C40" text-anchor="middle">我能独立找出吗？</text>
+<path d="M435 377H465m-10 -8 10 8 -10 8" fill="none" stroke="#8A2638" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="472" y="308" width="240" height="138" rx="10" fill="#FBEDEF"/>
+<text x="592.0" y="372.0" font-size="27" font-weight="700" fill="#8A2638" text-anchor="middle">先自己定位</text>
+<text x="592.0" y="409.0" font-size="22" font-weight="500" fill="#182C40" text-anchor="middle">再与 AI 诊断对照</text>
+<path d="M717 377H747m-10 -8 10 8 -10 8" fill="none" stroke="#8A2638" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="754" y="308" width="240" height="138" rx="10" fill="#FBEDEF"/>
+<text x="874.0" y="372.0" font-size="27" font-weight="700" fill="#8A2638" text-anchor="middle">分歧记录</text>
+<text x="874.0" y="409.0" font-size="22" font-weight="500" fill="#182C40" text-anchor="middle">说明如何改判</text>
+<path d="M36 475H1004" fill="none" stroke="#DAE3E8" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="513" font-size="21" font-weight="500" fill="#4D6376" text-anchor="start">课程练习　·　研究结果在新样本上成立，还需要另一项观察才能知道你学会了什么。</text>
+</g></svg>
